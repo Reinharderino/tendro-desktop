@@ -55,6 +55,18 @@ kilroy, parkrat, goretex-94, sub-bass), `--yes`, `--dry-run`.
 Se puede volver a correr para **actualizar**: respalda antes, copia encima y nunca toca
 tu capa personal.
 
+## Qué te va a preguntar
+
+Con `--yes` se responde lo de por defecto sin preguntar.
+
+| Pregunta | Por defecto | Qué hace si dices que sí |
+|---|---|---|
+| ¿Instalar también las apps del dock? | No | VS Code, Chrome, Vesktop, Telegram, Thunderbird, Steam y utilidades de terminal. Si dices que no, el dock muestra los íconos igual, pero las apps no abren hasta que las instales. |
+| ¿Configurar el sistema (login GDM con tema, red, bluetooth)? Pide sudo. | No | La única parte que toca el sistema fuera de tu home. Instala GDM y habilita NetworkManager y bluetooth. Responder **no** es seguro: el escritorio queda completo y el login queda como lo tienes. Se puede hacer después con `install.sh --system`. |
+| No hay gestor de login activo. ¿Habilitar GDM? | Sí | Solo aparece si no tienes ninguno. Si ya usas SDDM u otro, no se cambia. |
+| ¿Instalar el tema del login (GDM, capa hud)? | Sí | Pinta la pantalla de login de GDM con el estilo del escritorio. Solo se ve si usas GDM. |
+| ¿Permitir que cambiar de tema actualice el login sin pedir contraseña? | Sí | Agrega una regla en `/etc/sudoers.d/tendro-gdm` que permite **solo** ese comando, validada con `visudo`. Si dices que no, al cambiar de tema el login queda con el anterior hasta que lo actualices a mano. |
+
 ## Tu capa personal
 
 `~/.config/hypr/local.lua` es tuyo: monitores, binds y programas propios de esa máquina.
@@ -63,7 +75,9 @@ ahí falla, Hyprland lo ignora y sigue (nunca te deja sin sesión).
 
 ## Después de instalar
 
-1. Cerrar sesión y entrar a **Hyprland**.
+1. Cerrar sesión y elegir **Hyprland** en la pantalla de login (en GDM, el engranaje
+   abajo a la derecha; en SDDM, el menú de sesión). Si no tienes pantalla de login,
+   escribe `Hyprland` en la consola (TTY) después de entrar con tu usuario.
 2. Si no estaba corriendo durante la instalación: `~/.config/hypr/scripts/theme.sh whiteout`
    y `hyprpm update` (los plugins de hyprpm necesitan la sesión).
 3. SUPER+F1 muestra todos los atajos.
