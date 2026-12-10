@@ -79,6 +79,59 @@ Excluye la capa personal (`local.lua`, wallpapers, monitores), lo generado
 (`dynamic.json`, `hud_active.json`), respaldos y binarios, y cambia tu ruta de home por
 `@HOME@` (el instalador la reemplaza por la de cada usuario).
 
+## Preguntas frecuentes
+
+**¿Necesito tener Hyprland instalado?**
+No. La etapa base instala Hyprland, Quickshell y todo lo que el escritorio usa. Basta
+con un Arch o CachyOS con usuario, red y `sudo`. Si no tienes `paru`, el instalador lo
+compila desde el AUR.
+
+**¿Sirve sobre una instalación que ya uso, con KDE, GNOME u otro Hyprland?**
+Sí. Los paquetes se instalan al lado de los tuyos y no se quita nada. La config que se
+reemplaza (`~/.config/hypr`, `quickshell`, `waybar`, etc.) se respalda antes en
+`~/.local/state/tendro-desktop/backup-<fecha>/`. Tu escritorio anterior sigue
+disponible en el login.
+
+**¿Funciona en Ubuntu, Fedora u otra distro?**
+No. Usa `pacman` y `paru`, y paquetes que solo existen en los repos de Arch y el AUR.
+
+**Tengo NVIDIA, ¿hay que hacer algo?**
+Los drivers los instalas tú, como en cualquier Arch (en CachyOS ya vienen). El
+instalador detecta la tarjeta y agrega el ajuste que Quickshell necesita con NVIDIA.
+
+**¿Y el login?**
+En `--system`: si no tienes gestor de login, ofrece habilitar GDM con el tema hud. Si
+usas otro (SDDM, greetd…), no lo cambia: el tema se instala pero no se usará.
+
+**Un paquete falló o no existe.**
+El instalador revisa cada paquete antes de instalarlo y salta los que no están en los
+repos o en el AUR, con un aviso. El resto sigue. Puedes volver a correrlo cuando quieras.
+
+**¿Cómo cambio de tema?**
+`~/.config/hypr/scripts/theme.sh <tema>`, o desde TendroSettings. Temas: whiteout,
+freeride, valle-nevado, kilroy, parkrat, goretex-94, sub-bass.
+
+**¿Cómo veo los atajos?**
+SUPER+F1, o el botón del teclado en la barra. Los más usados: SUPER+SPACE lanzador,
+SUPER+N dashboard, SUPER+SHIFT+S captura, SUPER+SHIFT+B wallpaper, SUPER+L bloquear.
+
+**Después de actualizar Hyprland desaparecieron los efectos de ventana.**
+Los plugins se compilan para una versión exacta de Hyprland. Recompílalos:
+`hyprpm update` y `~/.config/hypr/scripts/install-extras.sh hyprmosaic`. Mientras
+tanto el escritorio funciona igual, solo sin esos efectos.
+
+**¿Cómo pongo mis monitores?**
+En `~/.config/hypr/local.lua`; la plantilla trae ejemplos. Ese archivo es solo tuyo y
+las actualizaciones no lo tocan.
+
+**¿Cómo lo desinstalo o vuelvo atrás?**
+Copia el respaldo de `~/.local/state/tendro-desktop/backup-<fecha>/` sobre tu home y
+elige tu escritorio anterior en el login. Los paquetes quedan instalados; quítalos con
+`paru -Rns` si quieres.
+
+**¿Cómo actualizo?**
+`cd ~/.local/share/tendro/tendro-desktop && git pull && ./install.sh --config --extras`.
+
 ## Repos relacionados
 
 - [TendroSettings](https://github.com/Reinharderino/tendrosettings): centro de ajustes
