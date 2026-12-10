@@ -127,7 +127,7 @@ freeride, valle-nevado, kilroy, parkrat, goretex-94, sub-bass.
 
 **¿Cómo veo los atajos?**
 SUPER+F1, o el botón del teclado en la barra. Los más usados: SUPER+SPACE lanzador,
-SUPER+N dashboard, SUPER+SHIFT+S captura, SUPER+SHIFT+B wallpaper, SUPER+L bloquear.
+SUPER+N dashboard, SUPER+E explorador (hyprfm), SUPER+SHIFT+S captura, SUPER+SHIFT+B wallpaper, SUPER+L bloquear.
 
 **Después de actualizar Hyprland desaparecieron los efectos de ventana.**
 Los plugins se compilan para una versión exacta de Hyprland. Recompílalos:

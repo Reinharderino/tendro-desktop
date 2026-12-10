@@ -414,7 +414,9 @@ else
     hl.bind(mainMod .. " + SPACE",  hl.dsp.exec_cmd("anyrun"),                                                       { description = "Lanzador de aplicaciones (estilo Spotlight)" })
 end
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("alacritty"),                                                        { description = "Abrir terminal (Alacritty)" })
-hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("dolphin"),                                                          { description = "Explorador de archivos (Dolphin)" })
+-- hyprfm (explorador propio): si su plugin está cargado alterna la ventana; si no, la abre.
+hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd([[sh -c "hyprctl dispatch 'hl.plugin.hyprfm.toggle()' 2>/dev/null | grep -qx ok || $HOME/.local/bin/hyprfm"]]), { description = "Explorador de archivos (hyprfm)" })
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("dolphin"),                                                       { description = "Explorador de archivos (Dolphin)" })
 -- SUPER+N: dashboard de Quickshell (calendario, medios, audio, toggles, historial)
 -- o el centro de control de swaync en modo legacy.
 if QS then
