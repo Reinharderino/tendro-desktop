@@ -5,7 +5,31 @@ Escritorio **Tendro** para Arch / CachyOS: Hyprland + Quickshell con la forma **
 (SUPER+F1), mosaico al abrir/enfocar y explosión al cerrar ventanas (plugin
 `hyprmosaic`), explorador `hyprfm` y centro de ajustes `TendroSettings`.
 
-![wallpaper por defecto](assets/wallpapers/tendro-grid.png)
+![Escritorio Tendro](assets/screenshots/01-escritorio.webp)
+
+<table>
+<tr>
+<td><img src="assets/screenshots/02-dashboard.webp" alt="Dashboard"><br><sub>Dashboard · SUPER+N</sub></td>
+<td><img src="assets/screenshots/03-bluetooth.webp" alt="Bluetooth"><br><sub>Bluetooth</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screenshots/04-mezclador.webp" alt="Mezclador"><br><sub>Mezclador de audio</sub></td>
+<td><img src="assets/screenshots/05-clima.webp" alt="Clima"><br><sub>Clima</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screenshots/06-lanzador.webp" alt="Lanzador"><br><sub>Lanzador en el notch · SUPER+SPACE</sub></td>
+<td><img src="assets/screenshots/07-atajos.webp" alt="Atajos"><br><sub>Todos los atajos · SUPER+F1</sub></td>
+</tr>
+<tr>
+<td><img src="assets/screenshots/08-captura.webp" alt="Captura"><br><sub>Captura y grabación · SUPER+SHIFT+S</sub></td>
+<td><img src="assets/screenshots/09-wallpapers.webp" alt="Wallpapers"><br><sub>Selector de wallpaper · SUPER+SHIFT+B</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="assets/screenshots/10-sesion.webp" alt="Sesión"><br><sub>Menú de sesión · SUPER+ESC</sub></td>
+</tr>
+</table>
+
+<sub>Tema parkrat. Las capturas se regeneran con <code>tools/screenshots.sh</code>.</sub>
 
 ## Instalar (en un Arch / CachyOS recién instalado)
 

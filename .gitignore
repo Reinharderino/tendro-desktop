@@ -1,3 +1,6 @@
 # compilaciones de los plugins si se prueban dentro del repo
 *.so
 config/.config/hypr/plugins/*/hyprmosaic.so
+
+# capturas en bruto (pueden tener datos personales); se suben las .webp revisadas
+assets/screenshots/*.png

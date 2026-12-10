@@ -25,6 +25,7 @@ Scope {
     property string current: ""   // wallpaper del monitor enfocado
     property var dirs: []         // [{ path, name, count }], la raíz primero
     property string dir: ""       // carpeta mostrada
+    property string only: ""      // si no está vacío, sólo se lista esa carpeta (capturas)
 
     function pickDir(i) {
         if (dirs.length) dir = dirs[(i + dirs.length) % dirs.length].path;
@@ -45,6 +46,10 @@ Scope {
                     return { path, count: +m[1], name: rel || r.split("/").pop() };
                 });
                 list.sort((a, b) => (roots.includes(b.path) - roots.includes(a.path)) || a.name.localeCompare(b.name));
+                if (root.only) {
+                    const sel = list.filter(d => d.name === root.only);
+                    if (sel.length) { root.dirs = sel; root.dir = sel[0].path; return; }
+                }
                 root.dirs = list;
                 const curDir = root.current.slice(0, root.current.lastIndexOf("/"));
                 root.dir = (list.find(d => d.path === curDir) ?? list[0])?.path ?? "";
@@ -80,8 +85,10 @@ Scope {
 
     IpcHandler {
         target: "wallpaper"
-        function toggle(): void { root.shown = !root.shown }
-        function close(): void { root.shown = false }
+        function toggle(): void { root.only = ""; root.shown = !root.shown }
+        function close(): void { root.shown = false; root.only = "" }
+        // Abre mostrando sólo una carpeta (p. ej. "andes"), para capturas sin lo personal.
+        function showOnly(name: string): void { root.only = name; root.shown = true }
     }
 
     FileView {
