@@ -1,0 +1,83 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Park Rat Neon
+   Notificación = tarjeta violeta con glow de lima. Radio 2.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink      #f2ecff;
+@define-color ink_soft #a99cc4;
+@define-color bg_alt   #2a1d4a;
+@define-color lima     #c6ff2e;
+@define-color magenta  #ff2ea6;
+@define-color on_neon  #111111;
+
+.notification {
+  border-radius: 2px;
+  background: @surface;
+  border: 3px solid @border;
+  /* Sin franja lateral, al revés que freeride/kilroy: acá el acento entra como
+     luz (glow), no como bloque. Dos acentos a la vez ensuciarían la tarjeta. */
+  box-shadow: 0 0 20px alpha(@lima, 0.32), 0 6px 16px rgba(0, 0, 0, 0.5);
+  /* el glow vive fuera del borde: sin margen queda recortado por el layer */
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Saira Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_muted;   /* #a99cc4: 7.0:1 sobre la superficie violeta */
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @magenta;
+  color: @on_neon;
+  border-radius: 2px;
+  border: 2px solid @border;
+}
+
+.control-center {
+  border-radius: 2px;
+  background: @bg;
+  border: 3px solid @border;
+  box-shadow: 0 0 26px alpha(@lima, 0.26), 0 8px 20px rgba(0, 0, 0, 0.55);
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Saira Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink_soft;
+  border-radius: 2px;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @lima;
+  color: @on_neon;
+  border-color: @border;
+}

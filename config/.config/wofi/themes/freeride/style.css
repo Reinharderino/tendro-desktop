@@ -1,0 +1,125 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   wofi · Freeride Bold (neo-brutalista)
+   Tarjeta blanca, borde tinta 2px, sombra dura pistacho, radio 0 — igual que las
+   tarjetas de https://tendrolapio.cl/nieve/.
+   Los 7 tokens llegan del design system; los complementarios se definen acá.
+   ponytail: wofi es GTK3 — no hay letter-spacing ni text-transform. Si el DS los
+   exige en el lanzador, el upgrade es cambiar de lanzador (walker/anyrun, GTK4).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink      #111111;
+@define-color ink_soft #6b6c6c;
+@define-color bg_alt   #e8ebec;
+
+window {
+    /* margen suficiente para que la sombra de 5px no quede recortada */
+    margin: 8px;
+    border: 2px solid @ink;
+    border-radius: 0;
+    background-color: @surface;
+    box-shadow: 5px 5px 0 @accent;
+    font-family: "Barlow Condensed", "Arial", sans-serif;
+    font-size: 15px;
+    color: @ink;
+}
+
+/* Barra de búsqueda: bloque de comando, no un input tímido */
+#input {
+    margin: 0;
+    padding: 10px 12px 10px 36px;
+    border: none;
+    border-bottom: 2px solid @ink;
+    border-radius: 0;
+    color: @ink;
+    background-color: @surface;
+    background-image: -gtk-icontheme("system-search-symbolic");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#input:focus {
+    /* el foco se marca con el trazo pistacho, no con un halo difuso */
+    border-bottom-color: @accent;
+    outline: none;
+}
+
+#input selection {
+    background-color: @accent;
+    color: @surface;
+}
+
+#outer-box {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: @surface;
+}
+
+#inner-box {
+    margin: 0;
+    padding: 8px;
+    border: none;
+    background-color: @surface;
+}
+
+#scroll {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Fila: borde fantasma para que el layout no salte al seleccionar */
+#entry {
+    margin: 0 0 4px 0;
+    padding: 7px 9px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background-color: @surface;
+    transition: background-color 80ms linear;
+}
+
+#entry:hover {
+    background-color: @bg_alt;
+    border-color: @ink;
+}
+
+#entry:selected {
+    background-color: @accent;
+    border-color: @ink;
+    /* sombra dura: la fila activa "sale" de la tarjeta, igual que los botones del DS */
+    box-shadow: 3px 3px 0 @ink;
+    outline: none;
+}
+
+#img {
+    margin-right: 10px;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+#text {
+    margin: 0;
+    border: none;
+    color: @ink;
+    font-weight: 600;
+}
+
+#entry:selected #text {
+    color: @surface;
+    font-weight: 700;
+}
+
+#unselected {
+    color: @ink;
+}
+
+scrollbar,
+scrollbar slider {
+    background-color: transparent;
+    border: none;
+    min-width: 0;
+}

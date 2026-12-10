@@ -1,0 +1,13 @@
+# Fuentes de los temas (las de Google para la forma hud se bajan aparte: fonts-google.txt)
+ttf-nerd-fonts-symbols
+ttf-ibmplex-mono-nerd
+ttf-jetbrains-mono-nerd
+ttf-mona-sans
+ttf-ibm-plex
+inter-font
+otf-saira
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+ttf-dejavu
+ttf-liberation

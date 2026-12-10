@@ -1,0 +1,135 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   wofi · Kilroy Hazard
+   Tarjeta negra, trazo negro de 3px, sombra dura hazard desplazada 6px, radio 0.
+   Misma tarjeta que freeride, invertida: acá el trazo casi no se ve contra el
+   fondo y quien define el borde es el salto de superficie + la sombra amarilla.
+   Los 7 tokens llegan del design system; los complementarios se definen acá.
+   ponytail: wofi es GTK3 — no hay letter-spacing, text-transform ni transform.
+   El tracking 0.12em y el skew del brief no se pueden pedir en CSS: la fila
+   seleccionada se inclina con un gradiente diagonal, igual que en waybar.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink        #f4f3ef;
+@define-color ink_soft   #9a968c;
+@define-color bg_alt     #262421;
+@define-color hazard     #f2c200;
+@define-color on_hazard  #111111;
+
+window {
+    /* margen suficiente para que la sombra de 6px no quede recortada */
+    margin: 9px;
+    border: 3px solid @border;
+    border-radius: 0;
+    background-color: @surface;
+    box-shadow: 6px 6px 0 @hazard;
+    font-family: "Saira Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: @ink;
+}
+
+/* Barra de búsqueda: bloque de comando, no un input tímido */
+#input {
+    margin: 0;
+    padding: 10px 12px 10px 36px;
+    border: none;
+    border-bottom: 3px solid @hazard;   /* la cinta de peligro corta la tarjeta */
+    border-radius: 0;
+    color: @ink;
+    background-color: @surface;
+    background-image: -gtk-icontheme("system-search-symbolic");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#input:focus {
+    border-bottom-color: @accent2;   /* naranja: el foco sube un tono, no se apaga */
+    outline: none;
+}
+
+#input selection {
+    background-color: @hazard;
+    color: @on_hazard;
+}
+
+#outer-box {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: @surface;
+}
+
+#inner-box {
+    margin: 0;
+    padding: 8px;
+    border: none;
+    background-color: @surface;
+}
+
+#scroll {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Fila: borde fantasma para que el layout no salte al seleccionar */
+#entry {
+    margin: 0 0 4px 0;
+    padding: 7px 9px;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background-color: @surface;
+    transition: background-color 80ms linear;
+}
+
+#entry:hover {
+    background-color: @bg_alt;
+    border-color: @ink_soft;
+}
+
+/* Seleccionada: bloque hazard inclinado (gradiente diagonal, no transform) +
+   sombra dura negra, para que la fila "salga" de la tarjeta. */
+#entry:selected {
+    background-image: linear-gradient(
+        100deg,
+        transparent 0%, transparent 3%,
+        @hazard 3%, @hazard 97%,
+        transparent 97%, transparent 100%
+    );
+    border-color: transparent;
+    box-shadow: 3px 3px 0 @border;
+    outline: none;
+}
+
+#img {
+    margin-right: 10px;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+#text {
+    margin: 0;
+    border: none;
+    color: @ink;
+    font-weight: 600;
+}
+
+#entry:selected #text {
+    color: @on_hazard;
+    font-weight: 800;
+}
+
+#unselected {
+    color: @ink;
+}
+
+scrollbar,
+scrollbar slider {
+    background-color: transparent;
+    border: none;
+    min-width: 0;
+}

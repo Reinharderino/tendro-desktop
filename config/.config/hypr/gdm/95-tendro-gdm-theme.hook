@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = gnome-shell
+
+[Action]
+Description = Reaplicando el tema activo al greeter de GDM...
+When = PostTransaction
+Exec = /usr/local/bin/tendro-gdm-theme

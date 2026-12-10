@@ -1,0 +1,85 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Sub-Bass Whiteroom
+   Notificación sostenida por peso azul abajo, radio 3. Es la única superficie
+   del tema que SÍ debe destacarse del fondo: una notificación que se disuelve
+   como una ventana sin foco no se ve, y ese no es el punto.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink        #e8eeff;   /* 16.3:1 sobre la superficie */
+@define-color ink_soft   #78859f;   /* 5.1:1 */
+@define-color bg_alt     #131b33;   /* hover: un escalón arriba de la superficie */
+@define-color bass       #5b78ff;   /* 5.0:1 — el 808 */
+@define-color clip       #ff4f83;   /* 6.0:1 — el pico que satura */
+@define-color on_accent  #111111;   /* texto sobre bass (5.0:1) y sobre clip (6.0:1) */
+
+.notification {
+  border-radius: 3px;
+  background: @surface;
+  border: 2px solid @border;
+  /* Sin franja lateral, al revés que freeride/kilroy: acá el acento entra como
+     luz (glow), no como bloque. Dos acentos a la vez ensuciarían la tarjeta. */
+  box-shadow: 0 12px 28px alpha(@bass, 0.30), 0 2px 0 alpha(@bass, 0.55);
+  /* el glow vive fuera del borde: sin margen queda recortado por el layer */
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Mona Sans Display", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_muted;   /* #78859f: 7.0:1 sobre la superficie violeta */
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @clip;
+  color: @on_accent;
+  border-radius: 3px;
+  border: 2px solid @border;
+}
+
+.control-center {
+  border-radius: 3px;
+  background: @bg;
+  border: 2px solid @border;
+  box-shadow: 0 14px 34px alpha(@bass, 0.28), 0 2px 0 alpha(@bass, 0.55);
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Mona Sans Display", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink_soft;
+  border-radius: 3px;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @bass;
+  color: @on_accent;
+  border-color: @border;
+}

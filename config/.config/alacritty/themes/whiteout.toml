@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Whiteout — INVERTIDO: superficie oscura dentro de un escritorio blanco.
+#   escritorio: bg #eef1f3 · surface #ffffff · ink #14171a · accent #1a63bd
+#   terminal:   background #14171a · foreground #eef1f3   (15.9:1)
+#
+# Es el único tema de la casa donde el terminal NO comparte superficie con el
+# resto del escritorio, y es a propósito: un día entero de blanco puro quema la
+# vista, y el terminal es la ventana que más rato se mira. La inversión es el
+# descanso. El resto del chrome (waybar, wofi, swaync) sigue blanco.
+#
+# Los ANSI son el set OSCURO, medidos contra #14171a: red 5.2, green 7.7,
+# yellow 8.6, blue 7.2, magenta 5.7, cyan 7.7, white 8.7. El `black` normal es
+# el slot oscuro de siempre: no es texto, es relleno.
+#
+# El azul del acento sirve como fondo de cursor y selección, no como texto: sobre
+# la superficie oscura da 5.2:1, justo, y el bloque con texto claro encima es más
+# legible que el azul sobre negro.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#14171a"
+foreground = "#eef1f3"
+
+[colors.cursor]
+text   = "#eef1f3"   # nieve sobre el bloque azul: 5.2:1
+cursor = "#1a63bd"
+
+[colors.selection]
+text       = "#eef1f3"
+background = "#162e4b"   # azul al 30% sobre la superficie; el azul sólido dejaría
+                         # el texto en 5.2:1 y la selección debe ser más legible
+
+[colors.normal]
+black   = "#2b3138"
+red     = "#ea5a4c"
+green   = "#7cba3f"
+yellow  = "#d9ae00"
+blue    = "#4ea8ff"   # aclarado: el #1a63bd del acento da 2.1:1 acá y no es texto
+magenta = "#c06fe8"
+cyan    = "#35bcb8"
+white   = "#b8b4ab"   # en tema oscuro el "blanco" ANSI es el gris de texto claro
+
+[colors.bright]
+black   = "#8d8981"   # 5.2:1, mismo piso que el ink_soft del chrome
+red     = "#ff6a4a"   # la baliza #d93c05 aclarada: sobre oscuro el original da 3.4:1
+green   = "#8fd14f"
+yellow  = "#f0c33a"
+blue    = "#7cc0ff"
+magenta = "#d98bff"
+cyan    = "#4fd6d2"
+white   = "#eef1f3"

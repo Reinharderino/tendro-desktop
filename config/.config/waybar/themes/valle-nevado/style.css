@@ -1,0 +1,328 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Waybar · Valle Nevado (hip-hop × snowboard)
+   Barra sólida de 34px, cero redondeo, franja de acento rojo abajo.
+   Tipografía: Barlow Condensed, la condensada del design system, con fallback
+   a Symbols Nerd Font para los glyphs del dock. Desvío deliberado del handoff,
+   que pedía monoespaciada en todo el chrome: Barlow Condensed trae 18 pesos
+   reales (700/800 de verdad, no sintetizados) y JetBrainsMono queda para la
+   terminal. Anton sigue reservado al wordmark del wallpaper.
+   Spec: ~/.config/hypr/docs/superpowers/specs/2026-07-26-valle-nevado-rice-design.md
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+/* Tokens de Valle Nevado redefinidos DESPUÉS del import: el archivo queda
+   autosuficiente y se ve igual aunque TendroSettings no haya aplicado el tema.
+   Mismo patrón que usa la variante freeride. */
+@define-color bg         #0a0908;
+@define-color surface    #161311;
+@define-color text       #eae6df;
+@define-color text_muted #8a8378;
+@define-color accent     #ee1e1e;
+@define-color accent2    #ff5a1f;
+@define-color border     #221f1b;
+
+/* Tokens del handoff que no entran en los 7 del design system */
+@define-color text_secondary #c9c3b8;
+@define-color text_faint #5c574c;
+@define-color success    #3fae5a;
+@define-color info       #3b7bd1;
+@define-color border_alt #2a2621;
+
+* {
+    font-family: "Barlow Condensed", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    /* tnum = dígitos de ancho fijo, el reloj y los % no bailan al cambiar */
+    font-feature-settings: "tnum";
+    min-height: 0;
+}
+
+/* ── Barra: sólida, borde de acento abajo. Nada flota ───────────────────────── */
+window#waybar {
+    background: @bg;
+    border-bottom: 2px solid @accent;
+    color: @text;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Sin islas: los tres grupos son parte de la misma barra */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+    box-shadow: none;
+}
+
+/* ── Título de ventana activa ────────────────────────────────────────────────
+   El truncado NO va acá: GTK CSS no soporta max-width (waybar muere con
+   "'max-width' is not a valid property name"). Va como "max-length" en
+   themes/valle-nevado/bar.jsonc, que es lo que waybar entiende. */
+#window {
+    padding: 0 12px;
+    color: @text;
+}
+
+#window.empty {
+    background: transparent;
+    padding: 0;
+}
+
+/* ── Base de todos los módulos ──────────────────────────────────────────────── */
+#clock,
+#battery,
+#battery.bat2,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#bluetooth,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-weather,
+#custom-launcher,
+#custom-power,
+#keyboard-state,
+#custom-sunset,
+#custom-theme,
+#mpd {
+    background: transparent;
+    padding: 0 8px;
+    color: @text;
+}
+
+/* ── Botones: cero redondeo en todos lados ──────────────────────────────────── */
+button {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+button:hover {
+    background: @surface;
+    box-shadow: none;
+}
+
+/* ── Launcher ───────────────────────────────────────────────────────────────── */
+#custom-launcher {
+    color: @accent;
+    font-size: 16px;
+    padding: 0 12px;
+    border-radius: 0;
+}
+#custom-launcher:hover {
+    background: @surface;
+}
+
+/* ── Workspaces: activo en bloque de acento, texto del color del fondo ──────── */
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 1px;
+    color: @text_secondary;
+    background: transparent;
+    border-radius: 0;
+}
+#workspaces button:hover {
+    background: @surface;
+    color: @text;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    background: @accent;
+    color: @bg;
+    font-weight: 800;
+}
+#workspaces button.urgent {
+    background: @accent2;
+    color: @bg;
+    font-weight: 800;
+}
+
+/* ── Dock ───────────────────────────────────────────────────────────────────
+   Estructura intocable (9 pins + separador + taskbar, definidos en
+   config.jsonc). Acá sólo la piel: cuadrados duros de 24×24 sobre surface. */
+#custom-dock-sep {
+    border-left: 1px solid @border_alt;
+    margin: 6px 6px;
+    padding: 0;
+}
+
+#taskbar {
+    margin: 0 2px;
+}
+#taskbar button {
+    padding: 0 5px;
+    margin: 3px 1px;
+    border-radius: 0;
+    background: transparent;
+}
+#taskbar button.active {
+    background: @surface;
+    box-shadow: inset 0 -2px 0 @accent;
+}
+#taskbar button:hover {
+    background: @surface;
+}
+#custom-pin-alacritty,
+#custom-pin-code,
+#custom-pin-dolphin,
+#custom-pin-hyprfm,
+#custom-pin-chrome,
+#custom-pin-mullvad,
+#custom-pin-vesktop,
+#custom-pin-whatsapp,
+#custom-pin-telegram,
+#custom-pin-thunderbird,
+#custom-pin-voice,
+#custom-pin-steam,
+#custom-pin-bloodborne,
+#custom-pin-lynx,
+#custom-pin-nanobot,
+#custom-pin-ds3,
+#custom-pin-ollama,
+#custom-pin-llama {
+    font-size: 18px;
+    padding: 0 6px;
+    margin: 3px 2px;
+    min-width: 24px;
+    border-radius: 0;
+    background: @surface;
+    color: @text;
+}
+#custom-pin-alacritty:hover,
+#custom-pin-code:hover,
+#custom-pin-dolphin:hover,
+#custom-pin-hyprfm:hover,
+#custom-pin-chrome:hover,
+#custom-pin-mullvad:hover,
+#custom-pin-vesktop:hover,
+#custom-pin-whatsapp:hover,
+#custom-pin-telegram:hover,
+#custom-pin-thunderbird:hover,
+#custom-pin-voice:hover,
+#custom-pin-steam:hover,
+#custom-pin-bloodborne:hover,
+#custom-pin-lynx:hover,
+#custom-pin-nanobot:hover,
+#custom-pin-ds3:hover,
+#custom-pin-ollama:hover,
+#custom-pin-llama:hover {
+    background: @accent;
+    color: @bg;
+}
+
+/* ── Reloj: el único con texto pleno, es el ancla de lectura ────────────────── */
+#clock {
+    color: @text;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+/* ── Estados semánticos ─────────────────────────────────────────────────────── */
+#battery.charging,
+#battery.plugged {
+    color: @success;
+}
+#battery.warning:not(.charging) {
+    color: @accent2;
+}
+#battery.critical:not(.charging) {
+    color: @accent;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink {
+    to { color: @text_faint; }
+}
+
+#network.disconnected  { color: @accent; }
+#temperature.critical  { color: @accent; }
+
+#pulseaudio.muted,
+#wireplumber.muted     { color: @text_faint; }
+
+#power-profiles-daemon.performance { color: @accent2; }
+#power-profiles-daemon.balanced    { color: @text_muted; }
+#power-profiles-daemon.power-saver { color: @success; }
+
+#idle_inhibitor.activated { color: @accent; }
+
+#mpd.disconnected { color: @text_faint; }
+#mpd.paused       { color: @text_muted; }
+#mpd.stopped      { color: @text_faint; }
+
+#custom-media {
+    color: @info;
+    min-width: 100px;
+}
+
+#keyboard-state > label {
+    padding: 0 6px;
+    color: @text_faint;
+}
+#keyboard-state > label.locked {
+    color: @accent;
+}
+
+/* ── Tray ───────────────────────────────────────────────────────────────────── */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @accent;
+}
+
+/* ── Power ──────────────────────────────────────────────────────────────────── */
+#custom-power {
+    color: @accent;
+    padding: 0 12px;
+    border-radius: 0;
+}
+#custom-power:hover {
+    background: @accent;
+    color: @bg;
+}
+
+/* ── Privacy ────────────────────────────────────────────────────────────────── */
+#privacy {
+    padding: 0;
+}
+#privacy-item {
+    padding: 0 6px;
+    color: @text;
+}
+#privacy-item.screenshare { color: @accent2; }
+#privacy-item.audio-in    { color: @info; }
+#privacy-item.audio-out   { color: @accent; }
+
+/* ── Filtro nocturno y switcher de tema ─────────────────────────────────────
+   El icono de la luna sólo se colorea cuando el filtro está FORZADO a mano; en
+   automático queda en tinta como cualquier otro indicador, porque "es de día y
+   no hay filtro" no es un estado que haya que señalar. */
+#custom-sunset.on {
+    color: @accent;
+}
+#custom-theme {
+    font-size: 15px;
+}
+#custom-pin-ollama.off { opacity: 0.35; }
+#custom-pin-ollama.idle { opacity: 0.6; }
+#custom-pin-llama.off { opacity: 0.35; }
+#custom-pin-llama.loading { opacity: 0.6; }

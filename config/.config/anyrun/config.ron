@@ -1,0 +1,41 @@
+// anyrun · lanzador principal (SUPER+SPACE) — reemplaza a wofi.
+// Motivo: anyrun es GTK4, así que el CSS soporta text-transform y letter-spacing,
+// que el design system Freeride Bold necesita para los rótulos en mayúscula.
+Config(
+  // Centrado horizontal, a la altura de Spotlight (tercio superior)
+  x: Fraction(0.5),
+  y: Fraction(0.28),
+
+  width: Absolute(700),
+  // 1 = crece según los resultados
+  height: Absolute(1),
+
+  hide_icons: false,
+  ignore_exclusive_zones: false,
+  layer: Overlay,
+
+  // el rótulo del plugin es el acento tipográfico del tema: se muestra
+  hide_plugin_info: false,
+
+  close_on_click: true,
+  show_results_immediately: false,
+  max_entries: Some(8),
+
+  // El orden define la prioridad en los resultados.
+  plugins: [
+    "libapplications.so",
+    "libshell.so",  // ejecutar comando suelto
+    // librink (calculadora) queda FUERA a propósito: sale a rinkcalc.app:443 al
+    // arrancar a buscar tipos de cambio (lo pilló OpenSnitch). Un lanzador no
+    // abre sockets. Si se quiere la calculadora, activarlo y denegar en OpenSnitch.
+  ],
+
+  keybinds: [
+    Keybind(key: "Return", action: Select),
+    Keybind(key: "Up",     action: Up),
+    Keybind(key: "Down",   action: Down),
+    Keybind(key: "ISO_Left_Tab", action: Up, shift: true),
+    Keybind(key: "Tab",    action: Down),
+    Keybind(key: "Escape", action: Close),
+  ],
+)

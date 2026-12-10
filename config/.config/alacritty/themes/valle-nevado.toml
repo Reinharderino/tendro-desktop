@@ -1,0 +1,42 @@
+# Terminal · Valle Nevado (hip-hop × snowboard)
+# Paleta derivada de los tokens del design system, no de un wallpaper:
+#   bg #0a0908 · surface #161311 · text #eae6df · secondary #c9c3b8
+#   muted #8a8378 · faint #5c574c · border #221f1b
+#   accent #ee1e1e · accent2 #ff5a1f · gold #c9a227 · violet #7a1fd9
+#   success #3fae5a · info #3b7bd1
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+
+
+[colors.primary]
+background = "#0a0908"
+foreground = "#eae6df"
+
+[colors.cursor]
+text   = "#0a0908"
+cursor = "#ee1e1e"
+
+[colors.selection]
+text       = "#0a0908"
+background = "#ee1e1e"
+
+# normal: los 8 del design system. cyan no existe en el handoff, así que sale de
+# mezclar success con info (verde teal) en vez de inventar un color ajeno.
+[colors.normal]
+black   = "#221f1b"
+red     = "#ee1e1e"
+green   = "#3fae5a"
+yellow  = "#c9a227"
+blue    = "#3b7bd1"
+magenta = "#7a1fd9"
+cyan    = "#2f8f7a"
+white   = "#c9c3b8"
+
+[colors.bright]
+black   = "#5c574c"
+red     = "#ff5a1f"
+green   = "#5fce7a"
+yellow  = "#e8c04a"
+blue    = "#5b9be8"
+magenta = "#9b4df0"
+cyan    = "#4fb39c"
+white   = "#f2ede4"

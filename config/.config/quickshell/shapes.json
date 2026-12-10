@@ -1,0 +1,279 @@
+{
+  "_comment": "Forma de tarjeta por tema, calcada de .notification en swaync/themes/*/style.css. Sin hex: los colores son nombres de token de Tokens.qml (accent, text, border...). shadow.blur 0 = sombra dura desplazada (firma del DS); > 0 = glow difuso. stripe = barra de acento a la izquierda (0 = sin barra). Tema nuevo = entrada nueva acá; si falta, se usa whiteout. bar = barra de Quickshell (Bar.qml), calcada de waybar/themes/*/style.css: islands (tarjetas flotantes, alpha < 1 deja ver el blur del layer_rule; top/bottom = margen, bottom incluye la sombra) o solid (franja de borde a borde con fill y un edge abajo: line o hazard). skew = workspace activo como paralelogramo (parkrat, kilroy). El alto sale del bar.jsonc del tema de waybar. bar.pin = glifo de los pins del dock (font-size, padding, margin de #custom-pin-* en waybar): waybar crece por contenido, así que la altura REAL de la barra sale de acá (whiteout: 42 en bar.jsonc pero 67 en pantalla). _soft = capa de forma \"suave\" (shell.json shape: soft) que pisa la del tema: radios concéntricos 14/8, vidrio al 82 % con blur, borde de un pelo (text al 12 %), sombra difusa con desplazamiento (alpha menor en temas claros), sin barra lateral ni paralelogramo; la barra siempre en islas. Conserva la paleta y bar.pin del tema. glass = el tema trae blur en Hyprland (goretex-94, parkrat, sub-bass): sólo ahí la capa suave usa vidrio (surfaceAlpha/bar.alpha 0.82); en los demás es opaca, porque prender el blur global rompe las barras de hyprbars.",
+  "freeride": {
+    "radius": 0,
+    "border": 2,
+    "borderColor": "text",
+    "stripe": 6,
+    "shadow": {
+      "x": 5,
+      "y": 5,
+      "blur": 0,
+      "color": "accent",
+      "alpha": 1.0
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 1.0,
+      "top": 6,
+      "bottom": 11,
+      "skew": false,
+      "pin": {
+        "size": 26,
+        "padX": 12,
+        "padY": 4,
+        "marginY": 2
+      }
+    }
+  },
+  "whiteout": {
+    "radius": 0,
+    "border": 2,
+    "borderColor": "text",
+    "stripe": 6,
+    "shadow": {
+      "x": 5,
+      "y": 5,
+      "blur": 0,
+      "color": "accent",
+      "alpha": 1.0
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 1.0,
+      "top": 6,
+      "bottom": 11,
+      "skew": false,
+      "pin": {
+        "size": 26,
+        "padX": 12,
+        "padY": 4,
+        "marginY": 2
+      }
+    }
+  },
+  "kilroy": {
+    "radius": 0,
+    "border": 3,
+    "borderColor": "border",
+    "stripe": 6,
+    "shadow": {
+      "x": 6,
+      "y": 6,
+      "blur": 0,
+      "color": "accent",
+      "alpha": 1.0
+    },
+    "bar": {
+      "style": "solid",
+      "fill": "surface",
+      "edge": "hazard",
+      "edgeSize": 3,
+      "skew": true,
+      "pin": {
+        "size": 22,
+        "padX": 10,
+        "padY": 0,
+        "marginY": 0
+      }
+    }
+  },
+  "valle-nevado": {
+    "radius": 0,
+    "border": 1,
+    "borderColor": "border",
+    "stripe": 3,
+    "shadow": {
+      "x": 3,
+      "y": 3,
+      "blur": 0,
+      "color": "black",
+      "alpha": 0.55
+    },
+    "bar": {
+      "style": "solid",
+      "fill": "bg",
+      "edge": "line",
+      "edgeSize": 2,
+      "skew": false,
+      "pin": {
+        "size": 18,
+        "padX": 6,
+        "padY": 0,
+        "marginY": 3
+      }
+    }
+  },
+  "goretex-94": {
+    "radius": 9,
+    "border": 2,
+    "borderColor": "border",
+    "stripe": 0,
+    "shadow": {
+      "x": 0,
+      "y": 6,
+      "blur": 18,
+      "color": "black",
+      "alpha": 0.5
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 0.88,
+      "top": 6,
+      "bottom": 6,
+      "skew": false,
+      "pin": {
+        "size": 26,
+        "padX": 12,
+        "padY": 2,
+        "marginY": 2
+      }
+    },
+    "glass": true
+  },
+  "parkrat": {
+    "radius": 2,
+    "border": 3,
+    "borderColor": "border",
+    "stripe": 0,
+    "shadow": {
+      "x": 0,
+      "y": 0,
+      "blur": 20,
+      "color": "accent",
+      "alpha": 0.32
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 0.88,
+      "top": 6,
+      "bottom": 6,
+      "skew": true,
+      "pin": {
+        "size": 26,
+        "padX": 12,
+        "padY": 2,
+        "marginY": 2
+      }
+    },
+    "glass": true
+  },
+  "sub-bass": {
+    "radius": 3,
+    "border": 2,
+    "borderColor": "border",
+    "stripe": 0,
+    "shadow": {
+      "x": 0,
+      "y": 12,
+      "blur": 28,
+      "color": "accent",
+      "alpha": 0.3
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 0.88,
+      "top": 4,
+      "bottom": 10,
+      "skew": false,
+      "pin": {
+        "size": 26,
+        "padX": 12,
+        "padY": 2,
+        "marginY": 2
+      }
+    },
+    "glass": true
+  },
+  "_soft": {
+    "radius": 14,
+    "innerRadius": 8,
+    "border": 1,
+    "borderColor": "text",
+    "borderAlpha": 0.12,
+    "stripe": 0,
+    "surfaceAlpha": 0.82,
+    "shadow": {
+      "x": 0,
+      "y": 8,
+      "blur": 24,
+      "color": "black",
+      "alpha": 0.32,
+      "alphaLight": 0.16
+    },
+    "bar": {
+      "style": "islands",
+      "alpha": 0.82,
+      "top": 8,
+      "bottom": 12,
+      "skew": false
+    }
+  },
+  "_hud": {
+    "_note": "Capa HUD claro (shell.json shape: hud). Paleta fija en hypr/settings/hud_palette.json. Marco: bisel 45° arriba-izq/abajo-der (no recorta contenido), borde estructural 2 px (token border), sombra de elevación 0 12 32 en tinta slate al 14 %, línea de acento arriba, escuadras. Paneles internos (Card flat): bisel innerBevel, relleno panel, borde 1 px, tic de acento lateral.",
+    "radius": 0,
+    "innerRadius": 0,
+    "border": 2,
+    "borderColor": "border",
+    "borderAlpha": 1.0,
+    "stripe": 0,
+    "bevel": 10,
+    "brackets": true,
+    "segments": true,
+    "shadow": {
+      "x": 0,
+      "y": 12,
+      "blur": 32,
+      "color": "text",
+      "alpha": 0.4,
+      "alphaLight": 0.14
+    },
+    "bar": {
+      "style": "islands",
+      "top": 7,
+      "bottom": 12,
+      "skew": true
+    },
+    "innerBevel": 6,
+    "accentLine": true,
+    "frame": {
+      "_note": "Capa de marco externo por rol (FrameLayer.qml). style: hud | hud-thin | skin. color = token. skin: file (relativo a quickshell/), slice [izq,arriba,der,abajo], tile repeat|stretch. Quitar un rol = sin marco.",
+      "panel": {
+        "style": "hud",
+        "color": "accent",
+        "outset": 10,
+        "thickness": 7
+      },
+      "notification": {
+        "style": "hud-thin",
+        "color": "accent2",
+        "outset": 6,
+        "thickness": 3
+      },
+      "osd": {
+        "style": "hud-thin",
+        "color": "accent",
+        "outset": 6,
+        "thickness": 3
+      },
+      "bar": {
+        "style": "hud-thin",
+        "color": "accent",
+        "outset": 5,
+        "thickness": 3
+      },
+      "dock": {
+        "style": "hud",
+        "color": "accent",
+        "outset": 8,
+        "thickness": 5
+      }
+    },
+    "fonts": {
+      "_note": "ui = texto de interfaz, data = números/datos, display = títulos grandes. Si no está instalada se usa la del tema.",
+      "ui": "Chakra Petch",
+      "data": "Share Tech Mono",
+      "display": "Orbitron"
+    }
+  }
+}

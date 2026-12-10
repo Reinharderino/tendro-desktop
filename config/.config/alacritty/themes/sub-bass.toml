@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Sub-Bass Whiteroom — superficie casi del color del fondo, acento 808.
+#   --surface #0b1020 · --ink #e8eeff · --accent #5b78ff · --accent2 #ff4f83
+#
+# La superficie está a 1.07:1 del fondo del escritorio: dentro del terminal eso
+# no importa (lo que se lee es texto contra superficie, 16.3:1), pero explica por
+# qué la ventana parece flotar sin caja. Es el mismo mecanismo del tema.
+#
+# Los ANSI son el set oscuro, medidos contra #0b1020: red 5.5, green 8.1,
+# yellow 9.0, blue 7.5, magenta 6.0, cyan 8.1, white 9.2 — todos más altos que en
+# los otros temas porque la superficie es la más oscura de la casa.
+#
+# El 808 (#5b78ff) da 5.0:1 como texto: pasa, pero justo, así que va en cursor y
+# selección y el slot `blue` usa la versión aclarada.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#0b1020"
+foreground = "#e8eeff"
+
+[colors.cursor]
+text   = "#111111"   # tinta sobre el bloque 808: 5.0:1
+cursor = "#5b78ff"
+
+[colors.selection]
+text       = "#e8eeff"
+background = "#232f63"   # 808 al 30% sobre la superficie; el azul sólido dejaría
+                         # el texto en 3.3:1
+
+[colors.normal]
+black   = "#212a44"
+red     = "#ea5a4c"
+green   = "#7cba3f"
+yellow  = "#d9ae00"
+blue    = "#4ea8ff"
+magenta = "#c06fe8"
+cyan    = "#35bcb8"
+white   = "#b8b4ab"   # en tema oscuro el "blanco" ANSI es el gris de texto claro
+
+[colors.bright]
+black   = "#78859f"   # 5.1:1, el mismo ink_soft del chrome
+red     = "#ff6b8f"   # el clip del tema
+green   = "#8fd14f"
+yellow  = "#ffcf5c"
+blue    = "#7ca6ff"
+magenta = "#d98bff"
+cyan    = "#4fd6d2"
+white   = "#e8eeff"

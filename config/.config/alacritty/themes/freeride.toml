@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Freeride Bold — superficie blanca, tinta, acento pistacho.
+# Paleta del design system de https://tendrolapio.cl/nieve/
+#   --surface #ffffff · --ink #111111 · --accent #7a9e4b · --clear #2a7ad6
+#
+# Los ANSI están OSCURECIDOS respecto de los clásicos: sobre blanco, un rojo o un
+# amarillo puros quedan bajo 3:1 y el texto se pierde. Todos los normales pasan
+# ~4.5:1 contra #ffffff, que es el piso legible.
+#
+# El pistacho del acento NO se usa como color de texto (3.0:1 sobre blanco, no
+# pasa): va sólo en cursor y selección, donde es fondo y el texto encima es tinta.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#ffffff"
+foreground = "#111111"
+
+[colors.cursor]
+text   = "#111111"   # tinta sobre el bloque pistacho: 5.6:1
+cursor = "#7a9e4b"
+
+[colors.selection]
+text       = "#111111"
+background = "#ffd9c8"   # acento al ~15% sobre blanco; el pistacho sólido dejaría el texto en 3:1
+
+[colors.normal]
+black   = "#111111"
+red     = "#c0261f"
+green   = "#1f7a3d"
+yellow  = "#8a6100"   # ámbar oscuro: el amarillo puro es ilegible sobre blanco
+blue    = "#1f5fa8"
+magenta = "#96328c"
+cyan    = "#10707a"
+white   = "#555555"   # en tema claro el "blanco" ANSI es el gris de texto secundario
+
+[colors.bright]
+black   = "#6b6c6c"
+red     = "#d92b2b"
+green   = "#2a8f4a"
+yellow  = "#a97a00"
+blue    = "#2a7ad6"   # --clear del sitio
+magenta = "#b04ba6"
+cyan    = "#158b96"
+white   = "#111111"

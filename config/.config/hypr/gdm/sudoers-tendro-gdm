@@ -1,0 +1,9 @@
+# Deja a tendro aplicar el tema del greeter de GDM sin contraseña.
+# Lo usa scripts/theme.sh con `sudo -n`. Cubre SÓLO este binario, que es de
+# root:root en /usr/local/bin (tu usuario no puede editarlo: si pudiera, esto
+# sería root para cualquiera que tome tu sesión). El script valida el nombre
+# de tema; sudo limpia TENDRO_GDM_SRC/SHARE (env_reset), así que corre con las
+# rutas reales.
+# Instalar:  sudo visudo -cf ~/.config/hypr/gdm/sudoers-tendro-gdm && \
+#            sudo install -m 0440 -o root -g root ~/.config/hypr/gdm/sudoers-tendro-gdm /etc/sudoers.d/tendro-gdm
+tendro ALL=(root) NOPASSWD: /usr/local/bin/tendro-gdm-theme

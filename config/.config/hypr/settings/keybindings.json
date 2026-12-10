@@ -1,0 +1,18 @@
+{
+  "binds": [
+    {
+      "id": "k1",
+      "mods": [
+        "CTRL",
+        "ALT"
+      ],
+      "key": "DELETE",
+      "action": {
+        "type": "exec",
+        "command": "plasma-systemmonitor"
+      },
+      "description": "",
+      "enabled": true
+    }
+  ]
+}

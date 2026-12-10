@@ -1,0 +1,133 @@
+/* tendro-greeter-hud:@sig@ · capa HUD (marca de idempotencia: firma de la paleta)
+   ───────────────────────────────────────────────────────────────────────────
+   Se apendea DESPUÉS del CSS del tema cuando la forma del escritorio es "hud"
+   (shell.json). Generado por tendro-gdm-hud.py con la misma paleta que Quickshell
+   (hud_palette.json: theme | dynamic | fixed). No editar el resultado: editar
+   ~/.config/hypr/gdm/hud/hud.css.in.
+   St no tiene clip-path: el bisel, el marco externo, las franjas y las escuadras
+   viven en tendro-hud-frame.svg, puesto con border-image (9-slice, como las skins
+   de Aston). Todo lo demás: recto, bordes estructurales, acento sólo en el foco.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+#lockDialogGroup {
+  background-color: @bg@; }
+
+/* Tipografía cyber (instalada para gdm por install.sh); Cantarell de respaldo */
+.login-dialog, #panel, .login-dialog-user-list-item, .login-dialog-button {
+  font-family: "Chakra Petch", "Cantarell", sans-serif; }
+
+/* Barra superior: superficie + regla de acento */
+#panel {
+  background-color: @surface@;
+  border-bottom: 2px solid @accent@;
+  font-weight: bold; }
+  #panel .panel-button {
+    color: @text@;
+    border-radius: 0; }
+  #panel .panel-button:hover,
+  #panel .panel-button:active,
+  #panel .panel-button:focus {
+    color: @on_accent@;
+    background-color: @accent@; }
+
+/* LA tarjeta: el marco HUD es la imagen; sin fondo ni borde propio */
+.login-dialog-user-selection-box {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  border-image: url("resource:///org/gnome/shell/theme/tendro-hud-frame.svg") 40 40 40 40;
+  box-shadow: 0 12px 32px 0 @shadow@;
+  padding: 3.2em 3.4em 3.4em 3.4em;
+  margin: 2em; }
+
+.login-dialog-banner-view .login-dialog-banner,
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-not-listed-label {
+  color: @text_muted@; }
+
+/* Usuarios: tarjetas tácticas; la seleccionada lleva barra lateral de acento */
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+  color: @text@;
+  background-color: @panel@;
+  border: 1px solid @border@;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 10px;
+  margin-bottom: 6px; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover {
+    color: @text@;
+    background-color: @hover@; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
+    color: @text@;
+    background-color: @surface@;
+    border: 2px solid @accent@;
+    border-left: 6px solid @accent@;
+    box-shadow: none !important; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .user-icon {
+    border: 2px solid @border@;
+    border-radius: 0; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .login-dialog-timed-login-indicator {
+    background-color: @accent@; }
+
+/* Contraseña: campo recto; foco = borde cian + halo suave */
+.login-dialog .login-dialog-prompt-entry {
+  font-family: "Share Tech Mono", "Chakra Petch", monospace;
+  background-color: @panel@;
+  color: @text@;
+  border: 2px solid @border@;
+  border-radius: 0;
+  padding: 8px 10px;
+  selected-color: @on_accent@;
+  selection-background-color: @accent@; }
+  .login-dialog .login-dialog-prompt-entry:hover {
+    background-color: @hover@;
+    color: @text@; }
+  .login-dialog .login-dialog-prompt-entry:focus {
+    background-color: @surface@;
+    color: @text@;
+    border: 2px solid @accent2@;
+    box-shadow: 0 0 10px 0 @focus_glow@ !important; }
+
+/* Botones: rectos; foco = relleno de acento */
+.login-dialog-button,
+.login-dialog-not-listed-button,
+.login-dialog-session-list-button,
+.modal-dialog-linked-button {
+  color: @text@;
+  background-color: @panel@;
+  border: 1px solid @border@;
+  border-radius: 0;
+  box-shadow: none; }
+  .login-dialog-button:hover,
+  .login-dialog-not-listed-button:hover,
+  .login-dialog-session-list-button:hover,
+  .modal-dialog-linked-button:hover {
+    color: @text@;
+    background-color: @hover@; }
+  .login-dialog-button:focus,
+  .login-dialog-not-listed-button:focus,
+  .login-dialog-session-list-button:focus,
+  .modal-dialog-linked-button:focus {
+    color: @on_accent@;
+    background-color: @accent@;
+    border: 1px solid @accent@;
+    box-shadow: none !important; }
+
+.login-dialog .login-dialog-auth-list-item {
+  color: @text@;
+  background-color: @panel@;
+  border: 1px solid @border@;
+  border-radius: 0; }
+  .login-dialog .login-dialog-auth-list-item:focus,
+  .login-dialog .login-dialog-auth-list-item:selected {
+    color: @text@;
+    background-color: @surface@;
+    border-left: 6px solid @accent@;
+    box-shadow: none !important; }
+
+.login-dialog-auth-list-title,
+.login-dialog-auth-list-label {
+  color: @text@; }

@@ -1,0 +1,17 @@
+# Apps del dock y previews de hyprfm (etapa opcional --apps)
+visual-studio-code-bin
+google-chrome
+vesktop
+telegram-desktop
+thunderbird
+steam
+btop
+fastfetch
+bat
+chafa
+eza
+glow
+poppler
+mediainfo
+hexyl
+p7zip

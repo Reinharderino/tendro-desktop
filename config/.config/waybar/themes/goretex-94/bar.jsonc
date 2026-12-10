@@ -1,0 +1,8 @@
+{
+    // Gore-Tex 94: islas flotantes de 32px con margin 6px arriba y 6 abajo
+    // para que la sombra difusa no quede recortada por el borde del layer → 44.
+    "height": 44,
+    // Truncado del título: sin esto un título largo empuja el dock fuera del
+    // centro. En waybar el truncado es "max-length" (en caracteres), no CSS.
+    "hyprland/window": { "max-length": 48 }
+}

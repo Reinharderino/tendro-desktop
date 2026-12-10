@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="rapido">
+        <property name="label">Rápido (Qwen3 4B, consultas y compu)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="codigo">
+        <property name="label">Código (Qwen3-Coder 30B, lento)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="close">
+        <property name="label">Cerrar</property>
+      </object>
+    </child>
+  </object>
+</interface>

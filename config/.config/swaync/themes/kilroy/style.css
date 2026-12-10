@@ -1,0 +1,93 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Kilroy Hazard
+   Notificación = tarjeta negra, trazo 3px, franja hazard a la izquierda marcando
+   el foco y sombra dura desplazada 6px. Radio 0.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink        #f4f3ef;
+@define-color ink_soft   #9a968c;
+@define-color bg_alt     #262421;
+@define-color hazard     #f2c200;
+@define-color on_hazard  #111111;
+
+.notification {
+  border-radius: 0;
+  background: @surface;
+  border: 3px solid @border;
+  /* franja de acento + sombra dura: las dos firmas del estilo */
+  border-left: 6px solid @hazard;
+  box-shadow: 6px 6px 0 @hazard;
+  /* la sombra vive fuera del borde: sin margen queda recortada por el layer */
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Saira Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_muted;   /* #9a968c: 5.9:1 sobre la superficie negra */
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @accent2;      /* naranja: el cierre no compite con el hazard */
+  color: @on_hazard;
+  border-radius: 0;
+  border: 2px solid @border;
+}
+
+.control-center {
+  border-radius: 0;
+  background: @bg;
+  border: 3px solid @border;
+  box-shadow: 6px 6px 0 @hazard;
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Saira Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+/* Cabecera del centro de notificaciones: cinta de peligro real, la misma que
+   corre por el borde inferior de waybar. */
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+  background-image: repeating-linear-gradient(
+      45deg,
+      @hazard 0px, @hazard 7px,
+      @border 7px, @border 14px
+  );
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 3px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink_soft;
+  border-radius: 0;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @hazard;
+  color: @on_hazard;
+  border-color: @border;
+}

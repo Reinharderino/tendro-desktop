@@ -1,0 +1,137 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   wofi · Sub-Bass Whiteroom
+   Tarjeta casi del color del fondo (1.07:1), sostenida por peso azul abajo en
+   vez de rodeada por glow. Radio 3 — el canto no debe leerse como objeto.
+   Los 7 tokens llegan del design system; los complementarios se definen acá.
+   ponytail: wofi es GTK3 — no hay letter-spacing, text-transform ni transform.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink        #e8eeff;   /* 16.3:1 sobre la superficie */
+@define-color ink_soft   #78859f;   /* 5.1:1 */
+@define-color bg_alt     #131b33;   /* hover: un escalón arriba de la superficie */
+@define-color bass       #5b78ff;   /* 5.0:1 — el 808 */
+@define-color clip       #ff4f83;   /* 6.0:1 — el pico que satura */
+@define-color on_accent  #111111;   /* texto sobre bass (5.0:1) y sobre clip (6.0:1) */
+
+window {
+    /* margen suficiente para que el glow de 16px no quede recortado */
+    margin: 12px;
+    border: 2px solid @border;
+    border-radius: 3px;
+    background-color: @surface;
+    box-shadow: 0 14px 34px alpha(@bass, 0.30), 0 2px 0 alpha(@bass, 0.55);
+    font-family: "Mona Sans Display", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: @ink;
+}
+
+/* Barra de búsqueda: bloque de comando, no un input tímido */
+#input {
+    margin: 0;
+    padding: 10px 12px 10px 36px;
+    border: none;
+    border-bottom: 2px solid @bass;
+    border-radius: 0;
+    color: @ink;
+    background-color: @surface;
+    background-image: -gtk-icontheme("system-search-symbolic");
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#input:focus {
+    border-bottom-color: @clip;   /* el foco cambia de neón, no se apaga */
+    outline: none;
+}
+
+#input selection {
+    background-color: @bass;
+    color: @on_accent;
+}
+
+#outer-box {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: @surface;
+}
+
+#inner-box {
+    margin: 0;
+    padding: 8px;
+    border: none;
+    background-color: @surface;
+}
+
+#scroll {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Fila: borde fantasma para que el layout no salte al seleccionar */
+#entry {
+    margin: 0 0 4px 0;
+    padding: 7px 9px;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    background-color: @surface;
+    transition: background-color 80ms linear;
+}
+
+#entry:hover {
+    background-color: @bg_alt;
+    border-color: @ink_soft;
+}
+
+/* Seleccionada: el acento entra como LUZ, no como bloque — misma regla que la
+   notificación de swaync en este tema. La plancha de bass a ancho completo que
+   había acá antes dejaba los íconos a color peleando contra el amarillo verdoso,
+   y el paralelogramo inclinado (recurso de kilroy, no de este tema) cortaba un
+   escalón contra el borde derecho.
+   Ahora: fondo apenas teñido, barra de bass a la izquierda y texto en bass. */
+#entry:selected {
+    /* El fondo se queda en la familia violeta (@bg_alt, el mismo del hover): la
+       bass al 12% sobre violeta daba un oliva sucio. El acento vive en la barra
+       y en el texto, donde va a plena saturación. */
+    background-color: @bg_alt;
+    border-color: transparent;
+    border-left: 4px solid @bass;
+    padding-left: 5px;            /* 9 - 4: el borde no debe correr el contenido */
+    box-shadow: inset 0 -2px 0 alpha(@bass, 0.22);
+    outline: none;
+}
+
+#img {
+    margin-right: 10px;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+#text {
+    margin: 0;
+    border: none;
+    color: @ink;
+    font-weight: 600;
+}
+
+#entry:selected #text {
+    color: @bass;                 /* 15:1 sobre la superficie: el acento como texto */
+    font-weight: 800;
+}
+
+#unselected {
+    color: @ink;
+}
+
+scrollbar,
+scrollbar slider {
+    background-color: transparent;
+    border: none;
+    min-width: 0;
+}

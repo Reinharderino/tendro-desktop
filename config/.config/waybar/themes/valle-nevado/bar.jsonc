@@ -1,0 +1,7 @@
+{
+    // Valle Nevado: barra sólida, 34px según el design system
+    "height": 34,
+    // Truncado del título: sin esto un título largo empuja el dock fuera del
+    // centro. En waybar el truncado es "max-length" (en caracteres), no CSS.
+    "hyprland/window": { "max-length": 48 }
+}

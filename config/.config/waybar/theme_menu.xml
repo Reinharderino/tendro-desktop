@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Menú del switcher de tema. Los ids tienen que coincidir con las claves de
+     "menu-actions" del módulo custom/theme en config.jsonc. Cada acción llama a
+     scripts/theme.sh, que ya reparte la paleta a todo (hyprland, waybar, wofi,
+     anyrun, swaync, hyprlock, starship, alacritty, konsole, GTK/Qt) y recarga
+     lo que se puede recargar en caliente. -->
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="freeride">
+        <property name="label">Freeride Bold — neo-brutalista claro</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="whiteout">
+        <property name="label">Whiteout — niebla total</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="valle-nevado">
+        <property name="label">Valle Nevado — hip-hop × snowboard</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="kilroy">
+        <property name="label">Kilroy Hazard — tabla utilitaria</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="parkrat">
+        <property name="label">Park Rat Neon — gráfica de park</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="goretex-94">
+        <property name="label">Gore-Tex 94 — shell técnico</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="sub-bass">
+        <property name="label">Sub-Bass Whiteroom — pow × 808</property>
+      </object>
+    </child>
+  </object>
+</interface>

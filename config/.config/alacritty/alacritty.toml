@@ -1,0 +1,57 @@
+# Los COLORES vienen del tema activo. La FUENTE no: vive acá.
+#
+# Motivo: fastfetch (y cualquier cosa que parsee este archivo) NO sigue el
+# `import` de alacritty. Con el bloque [font] en el archivo importado, fastfetch
+# reportaba `monospace (11.25pt)` — un default inventado — en vez de la fuente
+# real. Así que la familia se queda acá y la muta theme.sh, igual que hace con
+# la paleta de starship.
+#
+# theme-active.toml es un symlink a themes/<tema>.toml; lo mueve
+# ~/.config/hypr/scripts/theme.sh. Ruta absoluta a propósito: igual que el
+# `include` de waybar, el import no expande ~ ni $HOME de forma confiable.
+[general]
+import = ["@HOME@/.config/alacritty/theme-active.toml"]
+
+# La familia la reescribe theme.sh: BlexMono en Freeride, JetBrainsMono en Valle
+# Nevado. Los cuatro estilos van con la misma familia a propósito.
+[font]
+normal = { family = "BlexMono Nerd Font Mono", style = "Medium" }
+bold = { family = "BlexMono Nerd Font Mono", style = "Bold" }
+italic = { family = "BlexMono Nerd Font Mono", style = "Medium Italic" }
+bold_italic = { family = "BlexMono Nerd Font Mono", style = "Bold Italic" }
+size = 12.5
+# Legibilidad: Medium en vez de Regular (los trazos finos se pierden sobre fondo
+# oscuro sin subpíxel), +2 px de interlineado y el glifo centrado en la celda.
+# Fresh, yazi y todo lo que corre adentro lo heredan.
+offset = { x = 0, y = 2 }
+glyph_offset = { x = 0, y = 1 }
+
+[window]
+dimensions = { columns = 220, lines = 50 }
+position = "None"
+decorations = "full"
+startup_mode = "Windowed"
+# Fijo en 1.0 a propósito: la opacidad del terminal la decide Hyprland, no
+# Alacritty. Las dos se multiplican, así que tener valor acá daba 0.94 x 0.94 =
+# 0.884 efectivo con Park Rat. theme.sh ya no reescribe esta línea; para cambiar
+# la transparencia del terminal se toca la window_rule del tema en
+# ~/.config/hypr/themes/<tema>.lua.
+opacity = 1.0
+padding = { x = 10, y = 8 }
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\\u001B\\r"
+# Colores dinámicos (generados por yazi-theme.sh desde dynamic.json; no editar)
+[colors.primary]
+background = "#241d14"
+foreground = "#f2eee9"
+
+[colors.cursor]
+text = "#241d14"
+cursor = "#3edbea"
+
+[colors.selection]
+text = "#f2eee9"
+background = "#2b5654"

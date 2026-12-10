@@ -1,0 +1,60 @@
+#!/bin/bash
+# Reaplica el tema Freeride Bold sobre gnome-shell-theme.gresource.
+#
+# Lo corre el hook de pacman DESPUÉS de cada update de gnome-shell: en ese
+# momento el gresource en /usr/share es el pristino recién instalado, así que
+# el parche siempre se apoya en el CSS nuevo de upstream (no en uno viejo).
+# Idempotente: si el gresource ya trae la marca, no hace nada.
+#
+# Rescate: sudo pacman -S gnome-shell   (repone el archivo del paquete)
+#      o   sudo cp /usr/local/share/freeride-gdm/gnome-shell-theme.gresource.orig \
+#                  /usr/share/gnome-shell/gnome-shell-theme.gresource
+set -euo pipefail
+
+SRC=/usr/share/gnome-shell/gnome-shell-theme.gresource
+CSS=/usr/local/share/freeride-gdm/freeride-greeter.css
+ORIG=/usr/local/share/freeride-gdm/gnome-shell-theme.gresource.orig
+MARK=freeride-bold-greeter
+
+[[ -f $SRC ]] || { echo "freeride-gdm: no existe $SRC, nada que hacer"; exit 0; }
+[[ -f $CSS ]] || { echo "freeride-gdm: falta $CSS" >&2; exit 1; }
+
+if gresource extract "$SRC" /org/gnome/shell/theme/gnome-shell-dark.css 2>/dev/null | grep -q "$MARK"; then
+    echo "freeride-gdm: el gresource ya está parcheado"
+    exit 0
+fi
+
+# El gresource actual está limpio: sirve de respaldo (sólo la primera vez)
+[[ -f $ORIG ]] || install -Dm644 "$SRC" "$ORIG"
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+cd "$WORK"
+mkdir -p theme
+
+for f in $(gresource list "$SRC"); do
+    gresource extract "$SRC" "$f" > "theme/$(basename "$f")"
+done
+
+# El greeter puede cargar la variante clara o la oscura según el color-scheme
+# de la db dconf de gdm: se parchean las dos. high-contrast NO se toca (a11y).
+for v in dark light; do
+    cat "$CSS" >> "theme/gnome-shell-$v.css"
+done
+
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<gresources>'
+    echo '  <gresource prefix="/org/gnome/shell/theme">'
+    for f in theme/*; do
+        echo "    <file>$(basename "$f")</file>"
+    done
+    echo '  </gresource>'
+    echo '</gresources>'
+} > theme.gresource.xml
+
+glib-compile-resources --sourcedir=theme theme.gresource.xml \
+    --target=gnome-shell-theme.gresource
+
+install -Dm644 gnome-shell-theme.gresource "$SRC"
+echo "freeride-gdm: tema aplicado ($(stat -c%s "$SRC") bytes)"

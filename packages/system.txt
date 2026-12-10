@@ -1,0 +1,3 @@
+# Etapa de sistema (--system, pide sudo): login GDM y su tematizador
+gdm
+glib2

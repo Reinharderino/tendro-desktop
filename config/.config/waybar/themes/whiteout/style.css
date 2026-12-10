@@ -1,0 +1,336 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Waybar · Whiteout (niebla total × instrumental)
+   Misma osamenta que freeride: islas BLANCAS, borde de tinta 2px, sombra dura
+   desplazada 5px, radio 0. Lo que cambia es a qué apunta el color: la sombra
+   es azul bluebird y el naranjo de baliza queda SÓLO para urgencias.
+   Tipografía condensada: Mona Sans Display Condensed.
+   Sin blur: el layerrule de hyprland.lua es inocuo detrás de superficie opaca.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+/* Tokens del sitio que NO viajan en los 7 del design system. Los 7 (bg, surface,
+   text, text_muted, accent, accent2, border) llegan por el @import de arriba;
+   estos son los complementarios de la hoja original.
+   ponytail: si el tema DS activo deja de ser `whiteout`, waybar sale mal — es
+   deliberado, el switcher (scripts/theme.sh) mueve ambos a la vez. */
+@define-color ink        #14171a;
+/* El --text-tertiary #888888 del sitio da 3.5:1 sobre blanco, bajo el piso
+   legible de 4.5:1. #6b7480 da 4.7:1 y se sigue leyendo como gris secundario. */
+@define-color ink_soft   #6b7480;
+@define-color bg_alt     #e2e7ea;
+@define-color clear      #1a63bd;
+@define-color text_sec   #3d454d;
+@define-color warn       #f1c40f;
+@define-color danger     #d93c05;
+
+* {
+    /* Mona Sans Display Condensed (ttf-mona-sans): la condensada de este tema.
+       Cubre todo el chrome; si se desinstala el paquete cae a Iosevka, que es
+       la única otra cara con glifos Nerd instalada. */
+    font-family: "Mona Sans Display Condensed", "Iosevka Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    /* GTK3 sólo admite UNA feature por CSS; tnum = dígitos de ancho fijo
+       (reloj/% no bailan al cambiar de valor). */
+    font-feature-settings: "tnum";
+    min-height: 0;
+}
+
+/* ── Barra: transparente, las islas flotan encima ───────────────────────────── */
+window#waybar {
+    background: transparent;
+    color: @ink;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Las islas: tarjeta del sitio, 1:1 ──────────────────────────────────────── */
+/* .modules-center (el dock) TAMBIÉN es isla: sus pins son glifos en tinta y sobre
+   la barra transparente quedaban negro-sobre-wallpaper-negro = invisibles. */
+.modules-left,
+.modules-center,
+.modules-right,
+#window {
+    background: @surface;
+    border: 2px solid @ink;
+    border-radius: 0;
+    margin: 6px 0 11px 0;   /* 5px extra abajo para que la sombra no se corte */
+    padding: 0 6px;
+    box-shadow: 5px 5px 0 @accent;
+}
+
+.modules-left  { margin-left: 8px; }
+.modules-right { margin-right: 8px; }
+
+#window {
+    padding: 0 14px;
+    color: @ink;
+}
+
+/* Sin ventana enfocada: la isla central desaparece (no pill vacía) */
+#window.empty {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ── Base de todos los módulos: transparentes, tinta ────────────────────────── */
+#clock,
+#battery,
+#battery.bat2,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#bluetooth,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-weather,
+#custom-launcher,
+#custom-power,
+#keyboard-state,
+#custom-sunset,
+#custom-theme,
+#mpd {
+    background: transparent;
+    padding: 0 8px;
+    color: @ink;
+}
+
+/* botones: radio 0, sin sombra heredada del tema demo */
+button {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+button:hover {
+    background: @bg_alt;
+    box-shadow: none;
+}
+
+/* ── Launcher (Spotlight) ───────────────────────────────────────────────────── */
+#custom-launcher {
+    color: @accent;
+    font-size: 18px;
+    padding: 0 12px;
+}
+#custom-launcher:hover {
+    background: @bg_alt;
+}
+
+/* ── Workspaces: el activo es un bloque pistacho sólido ──────────────────────── */
+#workspaces button {
+    padding: 0 9px;
+    margin: 4px 2px;
+    color: @text_sec;
+    background: transparent;
+}
+#workspaces button:hover {
+    background: @bg_alt;
+    color: @ink;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    background: @accent;
+    color: @surface;
+    font-weight: 800;
+}
+#workspaces button.urgent {
+    background: @danger;
+    color: @surface;
+}
+
+/* ── Taskbar ────────────────────────────────────────────────────────────────── */
+/* separador entre pins y apps abiertas */
+#custom-dock-sep {
+    border-left: 2px solid @ink;
+    margin: 7px 6px;
+    padding: 0;
+}
+#taskbar {
+    margin: 0 2px;
+}
+#taskbar button {
+    padding: 0 5px;
+    margin: 4px 2px;
+    background: transparent;
+}
+/* Highlight invertido: la app enfocada es un bloque pistacho sólido, igual que el
+   workspace activo. Antes era fondo claro + subrayado, que sobre la isla blanca
+   casi no se distinguía del resto. */
+#taskbar button.active {
+    background: @accent;
+}
+#taskbar button:hover {
+    background: @bg_alt;
+}
+
+/* ── Pins del dock (favoritos anclados) ─────────────────────────────────────── */
+#custom-pin-alacritty,
+#custom-pin-code,
+#custom-pin-dolphin,
+#custom-pin-hyprfm,
+#custom-pin-chrome,
+#custom-pin-mullvad,
+#custom-pin-vesktop,
+#custom-pin-whatsapp,
+#custom-pin-telegram,
+#custom-pin-thunderbird,
+#custom-pin-voice,
+#custom-pin-steam,
+#custom-pin-bloodborne,
+#custom-pin-lynx,
+#custom-pin-nanobot,
+#custom-pin-ds3,
+#custom-pin-ollama,
+#custom-pin-llama {
+    font-size: 26px;
+    padding: 4px 12px;
+    margin: 2px 2px;
+    min-width: 18px;
+    background: transparent;
+    color: @ink;
+}
+#custom-pin-alacritty:hover,
+#custom-pin-code:hover,
+#custom-pin-dolphin:hover,
+#custom-pin-hyprfm:hover,
+#custom-pin-chrome:hover,
+#custom-pin-mullvad:hover,
+#custom-pin-vesktop:hover,
+#custom-pin-whatsapp:hover,
+#custom-pin-telegram:hover,
+#custom-pin-thunderbird:hover,
+#custom-pin-voice:hover,
+#custom-pin-steam:hover,
+#custom-pin-bloodborne:hover,
+#custom-pin-lynx:hover,
+#custom-pin-nanobot:hover,
+#custom-pin-ds3:hover,
+#custom-pin-ollama:hover,
+#custom-pin-llama:hover {
+    background: @bg_alt;
+}
+
+/* ── Reloj: mono del DS ─────────────────────────────────────────────────────── */
+#clock {
+    color: @ink;
+    font-family: "IBM Plex Mono", "BlexMono Nerd Font Mono", monospace;
+    font-weight: 600;
+}
+
+/* ── Estados semánticos (lo único que conserva color) ───────────────────────── */
+#battery.charging,
+#battery.plugged {
+    color: @clear;
+}
+#battery.warning:not(.charging) {
+    color: #a97a00;   /* @warn puro no pasa contraste sobre blanco; se oscurece */
+}
+#battery.critical:not(.charging) {
+    color: @danger;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink {
+    to { color: rgba(217, 43, 43, 0.25); }
+}
+
+#network.disconnected {
+    color: @danger;
+}
+
+#temperature.critical {
+    color: @danger;
+}
+
+#pulseaudio.muted,
+#wireplumber.muted {
+    color: @ink_soft;
+}
+
+#power-profiles-daemon.performance { color: @accent; }
+#power-profiles-daemon.balanced    { color: @ink; }
+#power-profiles-daemon.power-saver { color: @clear; }
+
+#idle_inhibitor.activated {
+    color: @accent;
+}
+
+#mpd.disconnected { color: @ink_soft; }
+#mpd.paused       { color: @text_sec; }
+#mpd.stopped      { color: @ink_soft; }
+
+#custom-media {
+    color: @clear;
+    min-width: 100px;
+}
+
+/* keyboard-state: num/caps lock */
+#keyboard-state > label {
+    padding: 0 6px;
+    color: @ink_soft;
+}
+#keyboard-state > label.locked {
+    color: @accent;
+}
+
+/* ── Tray ───────────────────────────────────────────────────────────────────── */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @danger;
+}
+
+/* ── Power (apagado) ────────────────────────────────────────────────────────── */
+#custom-power {
+    color: @danger;
+    padding: 0 12px;
+}
+#custom-power:hover {
+    background: @danger;
+    color: @surface;
+}
+
+/* ── Privacy (mic/cam/screenshare) ──────────────────────────────────────────── */
+#privacy {
+    padding: 0;
+}
+#privacy-item {
+    padding: 0 6px;
+    color: @ink;
+}
+#privacy-item.screenshare { color: @accent; }
+#privacy-item.audio-in    { color: @clear; }
+#privacy-item.audio-out   { color: @accent; }
+
+/* ── Filtro nocturno y switcher de tema ─────────────────────────────────────
+   El icono de la luna sólo se colorea cuando el filtro está FORZADO a mano; en
+   automático queda en tinta como cualquier otro indicador, porque "es de día y
+   no hay filtro" no es un estado que haya que señalar. */
+#custom-sunset.on {
+    color: @accent;
+}
+#custom-theme {
+    font-size: 15px;
+}
+#custom-pin-ollama.off { opacity: 0.35; }
+#custom-pin-ollama.idle { opacity: 0.6; }
+#custom-pin-llama.off { opacity: 0.35; }
+#custom-pin-llama.loading { opacity: 0.6; }

@@ -1,0 +1,14 @@
+{
+  "_note": "Paleta de la forma hud. source: \"theme\" (colores del tema activo; panel/track/borde se derivan de superficie y texto), \"dynamic\" (del wallpaper, dynamic.json) o \"fixed\" (los valores de abajo). Tokens.qml calcula la paleta efectiva y la escribe en hud_active.json, que es lo que lee hyprland.lua.",
+  "source": "theme",
+  "bg": "#EEF1F5",
+  "surface": "#FFFFFF",
+  "panel": "#F8FAFC",
+  "track": "#E2E8F0",
+  "border": "#CBD5E1",
+  "text": "#0F172A",
+  "text_muted": "#475569",
+  "accent": "#D97706",
+  "accent2": "#0284C7",
+  "shadow": "#0F172A"
+}

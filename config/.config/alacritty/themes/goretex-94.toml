@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Gore-Tex 94 — nylon teal, texto hueso frío, naranjo de seguridad.
+#   --surface #102226 · --ink #e6f2f0 · --accent #ff6b1a · --accent2 #17c2a4
+#
+# Los ANSI son el set oscuro, medidos contra #102226: red 4.7, green 7.0,
+# yellow 7.8, blue 6.5, magenta 5.2, cyan 7.1, white 7.9. El `black` normal es
+# el slot oscuro de siempre: no es texto, es relleno.
+#
+# El teal SÍ sirve como texto (7.3:1) y por eso es el cursor y el cyan brillante.
+# El naranjo del acento NO entra en los slots ANSI: en este tema es cinta de
+# seguridad, se reserva para lo puntual y saldría por todos lados como color de
+# error o de rama de git.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#102226"
+foreground = "#e6f2f0"
+
+[colors.cursor]
+text   = "#111111"   # tinta sobre el bloque teal: 8.4:1
+cursor = "#17c2a4"
+
+[colors.selection]
+text       = "#e6f2f0"
+background = "#12524c"   # teal al 30% sobre la superficie; el teal sólido dejaría
+                         # el texto hueso en 1.9:1
+
+[colors.normal]
+black   = "#24383c"
+red     = "#ea5a4c"
+green   = "#7cba3f"
+yellow  = "#d9ae00"
+blue    = "#4ea8ff"
+magenta = "#c06fe8"
+cyan    = "#17c2a4"   # el nylon del tema
+white   = "#b8b4ab"   # en tema oscuro el "blanco" ANSI es el gris de texto claro
+
+[colors.bright]
+black   = "#7e9a99"   # 5.4:1, el mismo ink_soft del chrome
+red     = "#ff7a6b"
+green   = "#8fd14f"
+yellow  = "#ffc74d"
+blue    = "#6bb6ff"
+magenta = "#d98bff"
+cyan    = "#4fd6d2"
+white   = "#e6f2f0"

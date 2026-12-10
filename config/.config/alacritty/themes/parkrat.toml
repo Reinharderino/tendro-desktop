@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Park Rat Neon — superficie violeta, texto lila claro, neones.
+#   --surface #1c1233 · --ink #f2ecff · --accent #c6ff2e (lima) · --accent2 #ff2ea6
+#
+# ANSI medidos contra la superficie VIOLETA, no contra negro: red 4.9, green 11.1,
+# yellow 9.2, blue 5.5, magenta 4.9, cyan 8.3, white 7.0. El `black` normal es el
+# slot oscuro de siempre (1.2:1): no es texto, es relleno.
+#
+# La lima sí sirve como texto (15:1); el magenta del accent2 apenas pasa (5.2:1)
+# y por eso va sólo en el slot brillante.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#1c1233"
+foreground = "#f2ecff"
+
+[colors.cursor]
+text   = "#111111"   # negro sobre el bloque lima: 16:1
+cursor = "#c6ff2e"
+
+[colors.selection]
+text       = "#f2ecff"
+background = "#551950"   # magenta al ~25% sobre la superficie; el neón sólido
+                         # dejaría el texto claro en 2.9:1
+
+[colors.normal]
+black   = "#2e2350"
+red     = "#f0485f"
+green   = "#9ee02a"
+yellow  = "#e0b62a"
+blue    = "#6b8ce8"
+magenta = "#e6489f"
+cyan    = "#2fc4c0"
+white   = "#a99cc4"   # en tema oscuro el "blanco" ANSI es el gris de texto claro
+
+[colors.bright]
+black   = "#8d81ab"   # 5.0:1, mismo piso que el ink_soft de waybar
+red     = "#ff5c7a"
+green   = "#c6ff2e"   # la lima
+yellow  = "#ffd93d"
+blue    = "#7aa2ff"
+magenta = "#ff2ea6"   # el magenta del acento
+cyan    = "#4fe8e0"
+white   = "#f2ecff"

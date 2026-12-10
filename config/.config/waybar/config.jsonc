@@ -1,0 +1,309 @@
+// -*- mode: jsonc -*-
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    // alto: NO se fija acá. Viene del archivo por tema que se incluye abajo
+    // (freeride 42px con pills flotantes de 30px; valle-nevado 34px barra sólida),
+    // así el alto sigue al tema sin duplicar este archivo, que define el dock.
+    "include": ["@HOME@/.config/waybar/theme-active.jsonc"],
+    // "width": 1280, // Waybar width
+    "spacing": 0, // huecos entre módulos los da el padding del CSS
+    // Choose the order of the modules
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window",
+        "custom/media"
+    ],
+    // ─── DOCK: favoritos anclados + apps abiertas, todo junto ───────────────
+    "group/dock": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/pin-alacritty",
+            "custom/pin-code",
+            "custom/pin-dolphin",
+            "custom/pin-hyprfm",
+            "custom/pin-chrome",
+            "custom/pin-mullvad",
+            "custom/pin-vesktop",
+            "custom/pin-whatsapp",
+            "custom/pin-telegram",
+            "custom/pin-thunderbird",
+            "custom/pin-lynx",
+            "custom/pin-steam",
+            "custom/pin-bloodborne",
+            "custom/pin-ds3",
+            "custom/pin-ollama",
+            "custom/pin-llama",
+            "custom/pin-nanobot",
+            "custom/dock-sep",
+            "wlr/taskbar"
+        ]
+    },
+    "custom/pin-alacritty": { "format": "󰆍", "tooltip-format": "Terminal", "on-click": "alacritty", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "alacritty", "close": "$HOME/.config/waybar/dock-close.sh alacritty" } },
+    "custom/pin-code":      { "format": "󰨞", "tooltip-format": "VS Code", "on-click": "code", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "code -n", "close": "$HOME/.config/waybar/dock-close.sh code" } },
+    "custom/pin-dolphin":   { "format": "󰉋", "tooltip-format": "Archivos", "on-click": "dolphin", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "dolphin", "close": "$HOME/.config/waybar/dock-close.sh dolphin" } },
+    "custom/pin-hyprfm":    { "format": "󰙅", "tooltip-format": "hyprfm", "on-click": "hyprctl dispatch 'hl.plugin.hyprfm.toggle()' 2>/dev/null | grep -qx ok || $HOME/.local/bin/hyprfm", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "$HOME/.local/bin/hyprfm", "close": "$HOME/.config/waybar/dock-close.sh hyprfm" } },
+    "custom/pin-chrome":    { "format": "󰊯", "tooltip-format": "Chrome", "on-click": "google-chrome-stable", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu_chrome.xml", "menu-actions": { "launch": "google-chrome-stable --new-window", "incognito": "google-chrome-stable --incognito", "close": "$HOME/.config/waybar/dock-close.sh google-chrome" } },
+    "custom/pin-mullvad":   { "format": "󰒃", "tooltip-format": "Mullvad Browser", "on-click": "flatpak run net.mullvad.MullvadBrowser", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "flatpak run net.mullvad.MullvadBrowser", "close": "$HOME/.config/waybar/dock-close.sh mullvad" } },
+    "custom/pin-vesktop":   { "format": "󰙯", "tooltip-format": "Vesktop", "on-click": "vesktop", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "vesktop", "close": "$HOME/.config/waybar/dock-close.sh vesktop" } },
+    "custom/pin-whatsapp":  { "format": "", "tooltip-format": "WhatsApp Web", "on-click": "google-chrome-stable --app=https://web.whatsapp.com", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "google-chrome-stable --app=https://web.whatsapp.com", "close": "$HOME/.config/waybar/dock-close.sh whatsapp" } },
+    "custom/pin-telegram":  { "format": "", "tooltip-format": "Telegram", "on-click": "Telegram", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "Telegram", "close": "$HOME/.config/waybar/dock-close.sh telegram" } },
+    "custom/pin-thunderbird":{ "format": "", "tooltip-format": "Thunderbird", "on-click": "thunderbird", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "thunderbird", "close": "$HOME/.config/waybar/dock-close.sh thunderbird" } },
+    // LYNX SHARE (DAW estilo FL, alpha) instalado con su install.sh en ~/.local/opt/LYNX.
+    "custom/pin-lynx":      { "format": "󰝚", "tooltip-format": "LYNX", "on-click": "$HOME/.local/bin/LYNX", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "$HOME/.local/bin/LYNX", "close": "$HOME/.config/waybar/dock-close.sh lynx" } },
+    "custom/pin-steam":     { "format": "󰓓", "tooltip-format": "Steam", "on-click": "steam", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "steam", "close": "$HOME/.config/waybar/dock-close.sh steam" } },
+    // Bloodborne nativo (bbport, ~/Games/bbport): el AppImage abre su launcher GTK; "bbport" matchea
+    // la clase del launcher (io.github.bbport.Launcher) y la ventana del juego para dock-close.
+    "custom/pin-bloodborne":{ "format": "󰚌", "tooltip-format": "Bloodborne", "on-click": "$HOME/.config/waybar/bloodborne.sh", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "$HOME/.config/waybar/bloodborne.sh", "close": "$HOME/.config/waybar/dock-close.sh bbport" } },
+    // Archthrones (mod DS3) en copia aislada ~/Games/ds3-archthrones; exige Steam offline salvo primera descarga.
+    "custom/pin-ds3":       { "format": "󰓥", "tooltip-format": "Archthrones", "on-click": "$HOME/.config/waybar/ds3-archthrones.sh", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu.xml", "menu-actions": { "launch": "$HOME/.config/waybar/ds3-archthrones.sh", "close": "$HOME/.config/waybar/dock-close.sh steam_app_374320" } },
+    "custom/pin-ollama":    { "exec": "$HOME/.config/waybar/ollama-ctl.sh status", "return-type": "json", "interval": 15, "signal": 9, "on-click": "$HOME/.config/waybar/ollama-ctl.sh unload", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu_ollama.xml", "menu-actions": { "unload": "$HOME/.config/waybar/ollama-ctl.sh unload", "stop": "$HOME/.config/waybar/ollama-ctl.sh stop", "start": "$HOME/.config/waybar/ollama-ctl.sh start" } },
+    // Qwen3-Coder-30B en llama.cpp: servicio --user llama-coder; click = prender/apagar.
+    "custom/pin-llama":     { "exec": "$HOME/.config/waybar/llama-ctl.sh status", "return-type": "json", "interval": 15, "signal": 10, "on-click": "$HOME/.config/waybar/llama-ctl.sh toggle" },
+    // nanobot WebUI: click = modo rápido (4B en ollama), menú = rápido/código (30B). Al cerrar la ventana apaga su backend.
+    "custom/pin-nanobot":   { "format": "󰚩", "tooltip-format": "nanobot\nClick: rápido (4B) · Derecho: elegir modo", "on-click": "$HOME/.config/waybar/nanobot.sh rapido", "menu": "on-click-right", "menu-file": "$HOME/.config/waybar/dock_menu_nanobot.xml", "menu-actions": { "rapido": "$HOME/.config/waybar/nanobot.sh rapido", "codigo": "$HOME/.config/waybar/nanobot.sh codigo", "close": "$HOME/.config/waybar/dock-close.sh chrome-127.0.0.1" } },
+    // Push-to-talk: no lanza nada, escribe el prompt en la ventana enfocada.
+    // waybar es layer-shell y no roba el foco de teclado, asi que wtype cae en la terminal.
+    "custom/pin-voice":     { "format": "󰍬", "tooltip-format": "Hablar con Claude", "on-click": "sleep 0.2; wtype 'hablemos por voz'; wtype -k Return" },
+    "custom/dock-sep":      { "format": " ", "tooltip": false },
+    "modules-center": [
+        "group/dock" // ← dock centrado estilo macOS
+    ],
+    "modules-right": [
+        "mpd",
+        "idle_inhibitor",
+        "pulseaudio",
+        "bluetooth",       // ← NUEVO
+        "network",
+        "power-profiles-daemon",
+        "cpu",
+        "memory",
+        "temperature",
+        "keyboard-state",
+        "custom/weather",
+        "custom/sunset",
+        "custom/theme",
+        "clock",
+        "privacy",
+        "tray",
+        "custom/power"
+    ],
+    // Modules configuration
+    "hyprland/workspaces": {
+        // scroll → cambiar de workspace. El fork Lua no acepta el dispatch clásico
+        // que waybar manda por dentro, así que usamos hl.dsp.focus vía hyprctl.
+        "on-scroll-up":   "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})'"
+    },
+    // ─── LANZADOR DE APPS (menú estilo KDE) ─────────────────────────────────
+    "custom/launcher": {
+        "format": "󰀻",
+        "tooltip-format": "Lanzador de aplicaciones",
+        "on-click": "wofi --show drun"
+    },
+    // ─── TASKBAR (apps abiertas con icono, como el task manager de KDE) ─────
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 24,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "on-click-right": "minimize"
+    },
+    // ─── CLIMA (wttr.in, actualiza cada 30 min) ─────────────────────────────
+    "custom/weather": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 1800,
+        "exec": "$HOME/.config/waybar/weather.py",
+        "on-click": "alacritty --hold -e curl -s 'https://wttr.in/?lang=es'"
+    },
+    "keyboard-state": {
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "",
+            "unlocked": ""
+        }
+    },
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 5,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    // ─── FILTRO NOCTURNO (hyprsunset) ───────────────────────────────────────
+    // El horario lo maneja hyprsunset.conf solo; este modulo es el override
+    // manual. signal 7 = SIGRTMIN+7, que el script dispara al togglear para que
+    // el icono cambie al toque en vez de esperar un intervalo.
+    "custom/sunset": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "$HOME/.config/hypr/scripts/sunset-toggle.sh status",
+        "on-click": "$HOME/.config/hypr/scripts/sunset-toggle.sh toggle",
+        "signal": 7,
+        "interval": "once"
+    },
+    // ─── SWITCHER DE TEMA ───────────────────────────────────────────────────
+    // theme.sh es el motor y ya existia; esto es solo la puerta. Mismo patron de
+    // menu GTK que custom/power y los pins del dock.
+    "custom/theme": {
+        "format": "󰏘",
+        "tooltip-format": "Cambiar el tema del escritorio",
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/theme_menu.xml",
+        "menu-actions": {
+            "freeride":     "$HOME/.config/hypr/scripts/theme.sh freeride",
+            "whiteout":     "$HOME/.config/hypr/scripts/theme.sh whiteout",
+            "valle-nevado": "$HOME/.config/hypr/scripts/theme.sh valle-nevado",
+            "kilroy":       "$HOME/.config/hypr/scripts/theme.sh kilroy",
+            "parkrat":      "$HOME/.config/hypr/scripts/theme.sh parkrat",
+            "goretex-94":   "$HOME/.config/hypr/scripts/theme.sh goretex-94",
+            "sub-bass":     "$HOME/.config/hypr/scripts/theme.sh sub-bass"
+        }
+    },
+    // Indicador de privacidad: se muestra SOLO cuando algo esta capturando.
+    // El CSS de los 7 temas ya estilaba #privacy-item.screenshare/.audio-in desde
+    // siempre; faltaba declarar el modulo, asi que nunca se renderizaba nada.
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 6,
+        "transition-duration": 200,
+        "modules": [
+            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 20 },
+            { "type": "audio-in",    "tooltip": true, "tooltip-icon-size": 20 }
+        ]
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10
+    },
+    "clock": {
+        // "timezone": "America/New_York",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        // CPU real (coretemp Package id 0); ruta estable entre reinicios
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": ["", "", ""]
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+    // ─── AUDIO ───────────────────────────────────────────────────────────────
+    "pulseaudio": {
+        "scroll-step": 5,                          // ← scroll sube/baja volumen 5%
+        "format": "{volume}% {icon} {format_source}",
+        "format-bluetooth": "{volume}% 󰂱 {format_source}",  // ← ícono BT
+        "format-bluetooth-muted": "󰂯 {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",                 // clic izq → mixer completo
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" // clic der → mutear
+    },
+    // ─── BLUETOOTH ───────────────────────────────────────────────────────────
+    // Requiere: blueman instalado + exec-once = blueman-applet en hyprland.conf
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\n{num_connections} conectado(s)",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "  {device_alias}",
+        "on-click": "qs ipc call dashboard bluetooth || blueman-manager"   // página BT de Quickshell; blueman si qs no corre
+    },
+    // ─────────────────────────────────────────────────────────────────────────
+    "custom/media": {
+        "format": "{icon} {text}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+            "spotify": "",
+            "default": "🎜"
+        },
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null"
+    },
+    "custom/power": {
+        "format": "⏻ ",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power_menu.xml",
+        "menu-actions": {
+            "shutdown": "systemctl poweroff",
+            "reboot": "systemctl reboot",
+            "suspend": "systemctl suspend",
+            "hibernate": "systemctl hibernate"
+        }
+    }
+}

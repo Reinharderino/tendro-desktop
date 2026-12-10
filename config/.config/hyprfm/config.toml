@@ -1,0 +1,274 @@
+# hyprfm configuration — edits are hot-reloaded while hyprfm runs.
+# Colours: #rrggbb or #rrggbbaa (alpha on `background` = translucency for Hyprland blur).
+# Previewers: first match whose program is installed wins. Placeholders: {path} {w} {h} {mime} {ext}
+# theme_file = "~/.config/hyprfm/themes/nord.toml"   # optional: load [theme] from another file
+
+[theme]
+background = "#1e1e2ee6"
+surface = "#181825f0"
+text = "#cdd6f4"
+muted = "#7f849c"
+accent = "#cba6f7"
+selection = "#45475a"
+border = "#313244"
+dir = "#89b4fa"
+exec = "#a6e3a1"
+link = "#94e2d5"
+error = "#f38ba8"
+success = "#a6e3a1"
+ansi = [
+    "#45475a",
+    "#f38ba8",
+    "#a6e3a1",
+    "#f9e2af",
+    "#89b4fa",
+    "#f5c2e7",
+    "#94e2d5",
+    "#bac2de",
+    "#585b70",
+    "#f38ba8",
+    "#a6e3a1",
+    "#f9e2af",
+    "#89b4fa",
+    "#f5c2e7",
+    "#94e2d5",
+    "#a6adc8",
+]
+font_size = 14.0
+mono_size = 13.0
+row_height = 28.0
+rounding = 10.0
+
+[layout]
+show_places = true
+show_preview = true
+show_terminal = true
+places_width = 190.0
+preview_width = 520.0
+terminal_height = 200.0
+window_width = 1400.0
+window_height = 860.0
+show_size = true
+show_modified = true
+terminal_mode = "docked"
+
+[behavior]
+show_hidden = false
+sort = "name"
+dirs_first = true
+opener = "xdg-open"
+terminal = "kitty --directory {cwd}"
+terminal_exec = "kitty --directory {cwd} -e bash -c {cmd}"
+tui_commands = [
+    "vim",
+    "nvim",
+    "vi",
+    "nano",
+    "micro",
+    "helix",
+    "hx",
+    "emacs",
+    "htop",
+    "btop",
+    "top",
+    "less",
+    "more",
+    "man",
+    "ssh",
+    "lazygit",
+    "tig",
+    "ncdu",
+    "yazi",
+    "ranger",
+    "nnn",
+    "lf",
+    "mc",
+    "python",
+    "python3",
+    "ipython",
+    "node",
+    "irb",
+    "sudo",
+]
+trash_cmd = "gio trash --"
+source_bashrc = true
+preview_timeout_ms = 3000
+preview_max_bytes = 524288
+terminal_scrollback = 3000
+
+[icons]
+dir = "📁"
+file = "📄"
+link = "🔗"
+exec = "⚙"
+image = "🖼"
+video = "🎬"
+audio = "🎵"
+archive = "📦"
+code = "📝"
+doc = "📕"
+
+[[bookmark]]
+name = "Config"
+path = "~/.config"
+icon = "⚙"
+
+[[previewer]]
+name = "eza"
+dirs = true
+extensions = []
+mime = []
+command = "eza -la --color=always --icons=always --group-directories-first --git {path}"
+
+[[previewer]]
+name = "ls"
+dirs = true
+extensions = []
+mime = []
+command = "ls -lAh --color=always --group-directories-first {path}"
+
+[[previewer]]
+name = "chafa"
+dirs = false
+extensions = []
+mime = ["image/"]
+command = "chafa -f symbols --colors=full --animate=off --size={w}x{h} {path}"
+
+[[previewer]]
+name = "glow"
+dirs = false
+extensions = [
+    "md",
+    "markdown",
+]
+mime = []
+command = "glow -s dark -w {w} {path}"
+
+[[previewer]]
+name = "jq"
+dirs = false
+extensions = ["json"]
+mime = []
+command = "jq -C . {path}"
+
+[[previewer]]
+name = "pdftotext"
+dirs = false
+extensions = ["pdf"]
+mime = ["application/pdf"]
+command = "pdftotext -l 10 -layout {path} -"
+
+[[previewer]]
+name = "unzip"
+dirs = false
+extensions = [
+    "zip",
+    "jar",
+    "apk",
+    "whl",
+]
+mime = ["application/zip"]
+command = "unzip -l {path}"
+
+[[previewer]]
+name = "tar"
+dirs = false
+extensions = [
+    "tar",
+    "gz",
+    "tgz",
+    "xz",
+    "txz",
+    "bz2",
+    "zst",
+]
+mime = [
+    "application/x-tar",
+    "application/gzip",
+]
+command = "tar tvf {path}"
+
+[[previewer]]
+name = "7z"
+dirs = false
+extensions = [
+    "7z",
+    "rar",
+]
+mime = []
+command = "7z l {path}"
+
+[[previewer]]
+name = "mediainfo"
+dirs = false
+extensions = []
+mime = [
+    "video/",
+    "audio/",
+]
+command = "mediainfo {path}"
+
+[[previewer]]
+name = "ffprobe"
+dirs = false
+extensions = []
+mime = [
+    "video/",
+    "audio/",
+]
+command = "ffprobe -hide_banner {path} 2>&1"
+
+[[previewer]]
+name = "bat"
+dirs = false
+extensions = []
+mime = [
+    "text/",
+    "application/json",
+    "application/xml",
+    "application/javascript",
+    "application/x-shellscript",
+    "application/toml",
+    "application/x-yaml",
+    "inode/x-empty",
+]
+command = "bat --color=always --theme=ansi --style=numbers,changes --paging=never --wrap=never {path}"
+
+[[previewer]]
+name = "highlight"
+dirs = false
+extensions = []
+mime = [
+    "text/",
+    "application/json",
+    "application/xml",
+    "application/javascript",
+    "application/x-shellscript",
+    "application/toml",
+    "application/x-yaml",
+    "inode/x-empty",
+]
+command = "highlight -O ansi --force {path}"
+
+[[previewer]]
+name = "head"
+dirs = false
+extensions = []
+mime = [
+    "text/",
+    "application/json",
+    "application/xml",
+    "application/javascript",
+    "application/x-shellscript",
+    "application/toml",
+    "application/x-yaml",
+    "inode/x-empty",
+]
+command = "head -c 200000 {path}"
+
+[[previewer]]
+name = "hexyl"
+dirs = false
+extensions = []
+mime = ["application/octet-stream"]
+command = "hexyl -n 4096 {path}"

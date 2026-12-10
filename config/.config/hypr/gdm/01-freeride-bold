@@ -1,0 +1,20 @@
+# GDM greeter · Freeride Bold
+# Se instala en /etc/dconf/db/gdm.d/ y se compila con `dconf update`.
+# Sobrevive a las actualizaciones de GNOME (no toca archivos del paquete).
+# Límite conocido: el shell del greeter es oscuro por diseño; el blanco
+# brutalista del DS exige recompilar gnome-shell-theme.gresource (+ hook de
+# pacman), que es la otra pasada. Acá va sólo lo que no se rompe solo.
+
+[org/gnome/desktop/interface]
+font-name='Barlow Condensed 12'
+document-font-name='Barlow Condensed 12'
+monospace-font-name='BlexMono Nerd Font Mono 10'
+# GNOME 47+; 'green' es el enum más cercano al pistacho #7a9e4b del DS
+accent-color='green'
+icon-theme='Papirus'
+cursor-size=24
+
+[org/gnome/login-screen]
+logo='/usr/local/share/pixmaps/freeride-logo.svg'
+disable-user-list=false
+banner-message-enable=false

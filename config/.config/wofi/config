@@ -1,0 +1,20 @@
+
+width=560
+height=440
+location=center
+show=drun
+# El placeholder lo pinta GTK en #808080 opaco y no hay selector CSS que lo
+# alcance (probados `#input placeholder` y `#input:placeholder-shown`). Ese gris
+# da 4.5:1 en parkrat, 4.4 en kilroy y 3.9 en freeride: falla el piso en los tres.
+# Sin prompt no hay texto que falle; la lupa del #input ya dice qué hacer.
+prompt=
+filter_rate=100
+allow_images=true
+image_size=26
+mode=drun
+term=alacritty
+insensitive=true
+matching=fuzzy
+no_actions=true
+hide_scroll=true
+gtk_dark=false

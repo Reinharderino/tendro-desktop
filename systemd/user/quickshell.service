@@ -1,0 +1,15 @@
+# Quickshell del rice (OSD, notificaciones, dashboard: ~/.config/quickshell).
+# Unidad y no `exec` pelado para que se levante sola si se cae: sin ella, un
+# crash dejaba la sesión sin notificaciones ni OSD y nadie se enteraba.
+# NO tiene [Install]: la arranca hyprland.lua sólo en modo quickshell
+# (settings/shell.json) y la para scripts/shell-mode.sh al pasar a legacy.
+# PartOf: cae con la sesión gráfica al cerrar Hyprland.
+[Unit]
+Description=Quickshell (OSD, notificaciones, dashboard)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs
+Restart=on-failure
+RestartSec=1

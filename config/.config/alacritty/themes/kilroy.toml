@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal · Kilroy Hazard — superficie negra, texto hueso, acento amarillo peligro.
+#   --surface #1a1a18 · --ink #f4f3ef · --accent #f2c200 · --accent2 #ff5c1f
+#
+# Los ANSI están ACLARADOS respecto de freeride, que es su espejo: aquellos
+# estaban oscurecidos para pasar 4.5:1 sobre BLANCO y acá el fondo es negro, así
+# que sobre #1a1a18 quedaban en 2-3:1. Todos los normales medidos contra la
+# superficie: red 5.0, green 7.4, yellow 8.3, blue 5.4, magenta 5.5, cyan 7.5,
+# white 8.4. El `black` normal es el slot oscuro de siempre (1.5:1): no es texto,
+# es relleno.
+#
+# El hazard SÍ sirve como texto acá (10.4:1), a diferencia del pistacho sobre
+# blanco. Igual se reserva para cursor, selección y el amarillo brillante.
+#
+# La fuente NO va acá: vive en alacritty.toml para que fastfetch la vea.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = "#1a1a18"
+foreground = "#f4f3ef"
+
+[colors.cursor]
+text   = "#111111"   # negro sobre el bloque hazard: 11.2:1
+cursor = "#f2c200"
+
+[colors.selection]
+text       = "#f4f3ef"
+background = "#493f13"   # hazard al ~22% sobre la superficie; el amarillo sólido
+                         # dejaría el texto hueso en 1.5:1
+
+[colors.normal]
+black   = "#3a3833"
+red     = "#ea5a4c"
+green   = "#7cba3f"
+yellow  = "#d9ae00"
+blue    = "#3d92e8"
+magenta = "#c06fe8"
+cyan    = "#35bcb8"
+white   = "#b8b4ab"   # en tema oscuro el "blanco" ANSI es el gris de texto claro
+
+[colors.bright]
+black   = "#8d8981"   # 5.0:1, mismo piso que el ink_soft de waybar
+red     = "#ff5c4d"
+green   = "#8fd14f"
+yellow  = "#f2c200"   # el hazard
+blue    = "#4ea8ff"
+magenta = "#d98bff"
+cyan    = "#4fd6d2"
+white   = "#f4f3ef"

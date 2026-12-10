@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="launch">
+        <property name="label">Nueva ventana</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="incognito">
+        <property name="label">Ventana incógnito</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="close">
+        <property name="label">Cerrar</property>
+      </object>
+    </child>
+  </object>
+</interface>

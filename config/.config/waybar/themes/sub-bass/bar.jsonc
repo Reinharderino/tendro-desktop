@@ -1,0 +1,9 @@
+{
+    // Sub-Bass Whiteroom: la sombra cae ABAJO (0 10px 24px), no alrededor, así
+    // que el margen de abajo tiene que ser mayor que el de arriba o el peso azul
+    // queda recortado por el borde del layer. 32px de isla + 4 arriba + 10 abajo.
+    "height": 46,
+    // Truncado del título: sin esto un título largo empuja el dock fuera del
+    // centro. En waybar el truncado es "max-length" (en caracteres), no CSS.
+    "hyprland/window": { "max-length": 48 }
+}

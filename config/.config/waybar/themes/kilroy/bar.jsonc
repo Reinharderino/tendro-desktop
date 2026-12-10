@@ -1,0 +1,9 @@
+{
+    // Kilroy Hazard: barra sólida de borde a borde, 34px. Sin islas ni margen,
+    // así que el alto de la barra ES el alto del módulo (freeride usaba 42 = 30
+    // de isla + 12 de margen/sombra).
+    "height": 34,
+    // Truncado del título: sin esto un título largo empuja el dock fuera del
+    // centro. En waybar el truncado es "max-length" (en caracteres), no CSS.
+    "hyprland/window": { "max-length": 48 }
+}

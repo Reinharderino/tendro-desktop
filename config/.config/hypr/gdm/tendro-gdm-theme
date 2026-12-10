@@ -1,0 +1,125 @@
+#!/bin/bash
+# Aplica el tema del escritorio sobre el greeter de GDM (gnome-shell-theme.gresource).
+#
+# Uso:  tendro-gdm-theme [tema]
+#       sin argumento reusa el tema guardado en $SHARE/active
+#
+# Dos disparadores:
+#   · scripts/theme.sh, al cambiar de tema (pasa el nombre como argumento)
+#   · el hook de pacman, DESPUÉS de cada update de gnome-shell (sin argumento)
+#
+# Idempotente: si el gresource ya trae la marca de ESTE tema, no hace nada.
+#
+# Rescate: sudo pacman -S gnome-shell   (repone el archivo del paquete)
+#      o   sudo cp $SHARE/gnome-shell-theme.gresource.orig \
+#                  /usr/share/gnome-shell/gnome-shell-theme.gresource
+set -euo pipefail
+
+# Las dos rutas se pueden pisar por entorno: es lo que permite probar el script
+# con un gresource de mentira (ver gdm/test_tendro_gdm_theme.sh).
+SRC="${TENDRO_GDM_SRC:-/usr/share/gnome-shell/gnome-shell-theme.gresource}"
+SHARE="${TENDRO_GDM_SHARE:-/usr/local/share/tendro-gdm}"
+ORIG="$SHARE/gnome-shell-theme.gresource.orig"
+ACTIVE="$SHARE/active"
+
+THEME="${1:-}"
+[[ -n $THEME ]] || THEME=$(cat "$ACTIVE" 2>/dev/null || echo "")
+[[ -n $THEME ]] || { echo "tendro-gdm: no hay tema activo ni argumento" >&2; exit 1; }
+# Corre como root sin contraseña (sudoers-tendro-gdm): el nombre arma una ruta, así
+# que nada de "/" ni "..". Sólo minúsculas, dígitos y guiones, como los temas.
+[[ $THEME =~ ^[a-z0-9-]+$ ]] || { echo "tendro-gdm: nombre de tema inválido: '$THEME'" >&2; exit 1; }
+
+CSS="$SHARE/themes/$THEME.css"
+MARK="tendro-greeter:$THEME"
+
+[[ -f $SRC ]] || { echo "tendro-gdm: no existe $SRC, nada que hacer"; exit 0; }
+# Un tema del escritorio sin CSS de greeter (kilroy, valle-nevado hoy) no es un
+# error: se deja el gresource como está y el greeter queda con el look de GNOME.
+[[ -f $CSS ]] || { echo "tendro-gdm: no hay CSS de greeter para '$THEME', se deja el gresource sin tocar"; exit 0; }
+
+# ── Capa HUD (forma "hud" del escritorio) ─────────────────────────────────────
+# tendro-gdm-hud.py lee shell.json / hud_palette.json / theme.css del usuario y rinde
+# $SHARE/hud/*.in -> hud-overlay.css + tendro-hud-frame.svg (o los borra si la forma
+# no es hud). El usuario es SUDO_USER (theme.sh y shell-mode.sh llaman con sudo -n);
+# desde el hook de pacman no hay usuario: se reusa la última capa generada.
+# TENDRO_GDM_HOME es sólo para el test (sudo la limpia con env_reset, como SRC/SHARE).
+HUD_CSS="$SHARE/hud-overlay.css"
+HUD_SVG="$SHARE/tendro-hud-frame.svg"
+HUD_HOME="${TENDRO_GDM_HOME:-}"
+if [[ -z $HUD_HOME && -n ${SUDO_USER:-} ]]; then
+    HUD_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
+fi
+if [[ -n $HUD_HOME && -f "$SHARE/tendro-gdm-hud.py" && -d "$SHARE/hud" ]]; then
+    python3 -I "$SHARE/tendro-gdm-hud.py" "$HUD_HOME" "$SHARE/hud" "$HUD_CSS" "$HUD_SVG" >/dev/null \
+        || { echo "tendro-gdm: falló la capa HUD, se aplica sólo el tema" >&2; rm -f "$HUD_CSS" "$HUD_SVG"; }
+fi
+HUDMARK=""
+if [[ -f $HUD_CSS && -f $HUD_SVG ]]; then
+    HUDMARK=$(grep -o 'tendro-greeter-hud:[0-9a-f]*' "$HUD_CSS" | head -1 || true)
+fi
+
+current=$(gresource extract "$SRC" /org/gnome/shell/theme/gnome-shell-dark.css 2>/dev/null || true)
+
+# Al día = trae la marca del tema Y la capa HUD que corresponde (o ninguna si no hay).
+up_to_date() {
+    grep -q "$MARK" <<<"$current" || return 1
+    if [[ -n $HUDMARK ]]; then grep -q "$HUDMARK" <<<"$current"
+    else ! grep -q "tendro-greeter-hud:" <<<"$current"; fi
+}
+
+if up_to_date; then
+    echo "tendro-gdm: el gresource ya está en '$THEME'"
+    printf '%s\n' "$THEME" > "$ACTIVE"
+    exit 0
+fi
+
+# De dónde parte el parche:
+#   · gresource SIN marca  = recién instalado por pacman  -> parte de él y
+#     refresca el respaldo, así el parche se apoya en el CSS nuevo de upstream.
+#   · gresource CON otra marca = cambio de tema, sin update -> parte del
+#     respaldo pristino, o los overrides se apilarían uno sobre otro.
+# `freeride-bold-greeter` es la marca de la instalación vieja, de una sola
+# pasada: cuenta como parcheado, o el parche nuevo se apilaría encima.
+if grep -qE "tendro-greeter:|freeride-bold-greeter" <<<"$current"; then
+    [[ -f $ORIG ]] || { echo "tendro-gdm: falta el respaldo $ORIG; corré 'sudo pacman -S gnome-shell' y reintentá" >&2; exit 1; }
+    BASE="$ORIG"
+else
+    install -Dm644 "$SRC" "$ORIG"
+    BASE="$SRC"
+fi
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+cd "$WORK"
+mkdir -p theme
+
+for f in $(gresource list "$BASE"); do
+    gresource extract "$BASE" "$f" > "theme/$(basename "$f")"
+done
+
+# El greeter puede cargar la variante clara o la oscura según el color-scheme
+# de la db dconf de gdm: se parchean las dos. high-contrast NO se toca (a11y).
+for v in dark light; do
+    cat "$CSS" >> "theme/gnome-shell-$v.css"
+    [[ -z $HUDMARK ]] || cat "$HUD_CSS" >> "theme/gnome-shell-$v.css"
+done
+# El marco HUD va DENTRO del gresource: la capa lo pide como resource:///org/gnome/shell/theme/...
+[[ -z $HUDMARK ]] || install -m644 "$HUD_SVG" theme/tendro-hud-frame.svg
+
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<gresources>'
+    echo '  <gresource prefix="/org/gnome/shell/theme">'
+    for f in theme/*; do
+        echo "    <file>$(basename "$f")</file>"
+    done
+    echo '  </gresource>'
+    echo '</gresources>'
+} > theme.gresource.xml
+
+glib-compile-resources --sourcedir=theme theme.gresource.xml \
+    --target=gnome-shell-theme.gresource
+
+install -Dm644 gnome-shell-theme.gresource "$SRC"
+printf '%s\n' "$THEME" > "$ACTIVE"
+echo "tendro-gdm: greeter en '$THEME'${HUDMARK:+ + capa hud} ($(stat -c%s "$SRC") bytes)"

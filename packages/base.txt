@@ -1,0 +1,67 @@
+# Escritorio base: compositor, shell, portales, utilidades que llaman los scripts.
+# Una entrada por línea; "#" comenta. Se instala con paru (repos + AUR).
+hyprland
+hyprpm
+hyprlock
+hypridle
+hyprpaper
+hyprsunset
+hyprpicker
+quickshell
+xdg-desktop-portal
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xorg-xwayland
+xorg-xrandr
+polkit-kde-agent
+gnome-keyring
+libsecret
+# barra/notificaciones del modo "legacy" (shell-mode.sh) y lanzadores
+waybar
+swaync
+swayosd
+wofi
+anyrun
+# portapapeles, captura, grabación, OCR
+wl-clipboard
+cliphist
+wtype
+grim
+slurp
+satty
+tesseract
+tesseract-data-eng
+tesseract-data-spa
+gpu-screen-recorder
+# audio, red, bluetooth, brillo
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+networkmanager
+blueman
+bluez
+bluez-utils
+brightnessctl
+# wallpaper (estáticos: hyprpaper; animados: awww)
+awww
+# utilidades de los scripts
+libnotify
+jq
+curl
+imagemagick
+python
+python-pillow
+python-gobject
+cava
+xdg-utils
+# apariencia Qt/GTK
+qt5ct
+qt6ct
+nwg-look
+# terminal, archivos, prompt
+alacritty
+konsole
+dolphin
+yazi
+starship

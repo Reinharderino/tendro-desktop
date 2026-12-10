@@ -1,0 +1,368 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Waybar · Kilroy Hazard (marca de tabla utilitaria)
+   Barra SÓLIDA de borde a borde, negra, con una cinta de peligro de 3px abajo.
+   Nada flota: al revés que freeride, donde cada grupo era una isla con sombra.
+   El amarillo hazard sólo aparece como BLOQUE (workspace/app activa) o como
+   cinta; nunca como texto largo.
+
+   Dos límites de GTK3 que mandan sobre el diseño (waybar es GTK3, no CSS web):
+     · no hay `letter-spacing` ni `text-transform`  -> el tracking de 0.12em y las
+       MAYÚSCULAS del brief no se pueden pedir acá. Lo que es texto estático se
+       escribe ya en mayúscula en config.jsonc; el título de ventana lo manda la
+       app y se deja como viene.
+     · no hay `transform`                            -> el bloque inclinado del
+       workspace activo se hace con un linear-gradient en diagonal, no con skew.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+/* Tokens que NO viajan en los 7 del design system. Los 7 (bg, surface, text,
+   text_muted, accent, accent2, border) llegan por el @import de arriba.
+   ponytail: si el tema DS activo deja de ser `kilroy`, waybar sale mal — es
+   deliberado, el switcher (scripts/theme.sh) mueve ambos a la vez. */
+@define-color ink        #f4f3ef;   /* hueso: 15.7:1 sobre la superficie */
+@define-color ink_soft   #9a968c;   /* 5.9:1 — sigue siendo gris secundario legible */
+@define-color bg_alt     #262421;   /* hover: un escalón arriba de la superficie */
+@define-color hazard     #f2c200;
+@define-color clear      #4ea8ff;   /* 7.0:1 */
+@define-color warn       #f2c200;   /* sobre negro el amarillo puro SÍ pasa (10.4:1) */
+@define-color danger     #ff5c4d;   /* 5.7:1 */
+@define-color on_hazard  #111111;   /* texto sobre el bloque amarillo: 11.2:1 */
+
+* {
+    /* Saira Condensed (otf-saira, AUR): la condensada técnica de Omnibus-Type
+       que pedía el brief. Fira Sans Condensed (ttf-fira-sans) de fallback. */
+    font-family: "Saira Condensed", "Fira Sans Condensed", "BlexMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 700;      /* utilitario: más peso que freeride (600) */
+    /* GTK3 sólo admite UNA feature por CSS; tnum = dígitos de ancho fijo
+       (reloj/% no bailan al cambiar de valor). */
+    font-feature-settings: "tnum";
+    min-height: 0;
+}
+
+/* ── Barra: sólida, borde a borde, cinta de peligro abajo ───────────────────── */
+/* La cinta va como background-image posicionado abajo, no como border-image
+   (GTK3 no soporta border-image). background-size lo recorta a 3px de alto. */
+window#waybar {
+    background-color: @surface;
+    background-image: repeating-linear-gradient(
+        45deg,
+        @hazard 0px, @hazard 7px,
+        @border 7px, @border 14px
+    );
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 3px;
+    color: @ink;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Los grupos NO son islas en este tema: sin fondo, sin borde, sin sombra.
+   La barra entera es la superficie. */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 4px;
+}
+
+.modules-left  { padding-left: 8px; }
+.modules-right { padding-right: 10px; }
+
+#window {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 14px;
+    color: @ink;
+    font-weight: 600;
+}
+
+/* Sin ventana enfocada no queda ningún rastro (acá no había pill que ocultar) */
+#window.empty {
+    background: transparent;
+    padding: 0;
+}
+
+/* ── Base de todos los módulos ──────────────────────────────────────────────── */
+#clock,
+#battery,
+#battery.bat2,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#bluetooth,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-weather,
+#custom-launcher,
+#custom-power,
+#keyboard-state,
+#custom-sunset,
+#custom-theme,
+#mpd {
+    background: transparent;
+    padding: 0 8px;
+    color: @ink;
+}
+
+button {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+button:hover {
+    background: @bg_alt;
+    box-shadow: none;
+}
+
+/* ── Launcher ───────────────────────────────────────────────────────────────── */
+#custom-launcher {
+    color: @hazard;
+    font-size: 18px;
+    padding: 0 12px;
+}
+#custom-launcher:hover {
+    background: @bg_alt;
+}
+
+/* ── Workspaces: el activo es un bloque hazard INCLINADO ─────────────────────── */
+/* GTK3 no tiene transform, así que el paralelogramo se dibuja con un gradiente
+   diagonal: transparente hasta el 14%, amarillo hasta el 86%, transparente
+   después. El ángulo (100deg) es el que da la inclinación aparente. */
+#workspaces button {
+    padding: 0 11px;
+    margin: 0 1px;
+    color: @ink_soft;
+    background: transparent;
+}
+#workspaces button:hover {
+    background: @bg_alt;
+    color: @ink;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    background-image: linear-gradient(
+        100deg,
+        transparent 0%, transparent 13%,
+        @hazard 13%, @hazard 87%,
+        transparent 87%, transparent 100%
+    );
+    color: @on_hazard;
+    font-weight: 800;
+}
+#workspaces button.urgent {
+    background: @danger;
+    color: @on_hazard;
+}
+
+/* ── Taskbar ────────────────────────────────────────────────────────────────── */
+/* separador entre pins y apps abiertas: trocito de cinta de peligro */
+#custom-dock-sep {
+    background-image: repeating-linear-gradient(
+        45deg,
+        @hazard 0px, @hazard 5px,
+        @border 5px, @border 10px
+    );
+    background-size: 3px 60%;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 7px;
+    padding: 0;
+}
+#taskbar {
+    margin: 0 2px;
+}
+#taskbar button {
+    padding: 0 5px;
+    margin: 0 2px;
+    background: transparent;
+}
+/* La app enfocada repite el bloque inclinado del workspace activo. */
+#taskbar button.active {
+    background-image: linear-gradient(
+        100deg,
+        transparent 0%, transparent 10%,
+        @hazard 10%, @hazard 90%,
+        transparent 90%, transparent 100%
+    );
+}
+#taskbar button:hover {
+    background: @bg_alt;
+}
+
+/* ── Pins del dock (favoritos anclados) ─────────────────────────────────────── */
+#custom-pin-alacritty,
+#custom-pin-code,
+#custom-pin-dolphin,
+#custom-pin-hyprfm,
+#custom-pin-chrome,
+#custom-pin-mullvad,
+#custom-pin-vesktop,
+#custom-pin-whatsapp,
+#custom-pin-telegram,
+#custom-pin-thunderbird,
+#custom-pin-voice,
+#custom-pin-steam,
+#custom-pin-bloodborne,
+#custom-pin-lynx,
+#custom-pin-nanobot,
+#custom-pin-ds3,
+#custom-pin-ollama,
+#custom-pin-llama {
+    font-size: 22px;          /* la barra bajó de 42 a 34: los glifos también */
+    padding: 0 10px;
+    margin: 0 1px;
+    min-width: 18px;
+    background: transparent;
+    color: @ink;
+}
+#custom-pin-alacritty:hover,
+#custom-pin-code:hover,
+#custom-pin-dolphin:hover,
+#custom-pin-hyprfm:hover,
+#custom-pin-chrome:hover,
+#custom-pin-mullvad:hover,
+#custom-pin-vesktop:hover,
+#custom-pin-whatsapp:hover,
+#custom-pin-telegram:hover,
+#custom-pin-thunderbird:hover,
+#custom-pin-voice:hover,
+#custom-pin-steam:hover,
+#custom-pin-bloodborne:hover,
+#custom-pin-lynx:hover,
+#custom-pin-nanobot:hover,
+#custom-pin-ds3:hover,
+#custom-pin-ollama:hover,
+#custom-pin-llama:hover {
+    background: @bg_alt;
+}
+
+/* ── Reloj ──────────────────────────────────────────────────────────────────── */
+#clock {
+    color: @ink;
+    font-family: "BlexMono Nerd Font Mono", "IBM Plex Mono", monospace;
+    font-weight: 600;
+}
+
+/* ── Estados semánticos (lo único que conserva color) ───────────────────────── */
+/* Todos recalculados contra la superficie NEGRA: sobre #1a1a18 los oscuros de
+   freeride (#a97a00, #1f5fa8) quedaban en 2-3:1. Acá van los claros. */
+#battery.charging,
+#battery.plugged {
+    color: @clear;
+}
+#battery.warning:not(.charging) {
+    color: @warn;
+}
+#battery.critical:not(.charging) {
+    color: @danger;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink {
+    to { color: rgba(255, 92, 77, 0.25); }
+}
+
+#network.disconnected {
+    color: @danger;
+}
+
+#temperature.critical {
+    color: @danger;
+}
+
+#pulseaudio.muted,
+#wireplumber.muted {
+    color: @ink_soft;
+}
+
+#power-profiles-daemon.performance { color: @hazard; }
+#power-profiles-daemon.balanced    { color: @ink; }
+#power-profiles-daemon.power-saver { color: @clear; }
+
+#idle_inhibitor.activated {
+    color: @hazard;
+}
+
+#mpd.disconnected { color: @ink_soft; }
+#mpd.paused       { color: @text_muted; }
+#mpd.stopped      { color: @ink_soft; }
+
+#custom-media {
+    color: @clear;
+    min-width: 100px;
+}
+
+/* keyboard-state: num/caps lock */
+#keyboard-state > label {
+    padding: 0 6px;
+    color: @ink_soft;
+}
+#keyboard-state > label.locked {
+    color: @hazard;
+}
+
+/* ── Tray ───────────────────────────────────────────────────────────────────── */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @danger;
+}
+
+/* ── Power (apagado) ────────────────────────────────────────────────────────── */
+#custom-power {
+    color: @danger;
+    padding: 0 12px;
+}
+#custom-power:hover {
+    background: @danger;
+    color: @on_hazard;
+}
+
+/* ── Privacy (mic/cam/screenshare) ──────────────────────────────────────────── */
+#privacy {
+    padding: 0;
+}
+#privacy-item {
+    padding: 0 6px;
+    color: @ink;
+}
+#privacy-item.screenshare { color: @hazard; }
+#privacy-item.audio-in    { color: @clear; }
+#privacy-item.audio-out   { color: @accent2; }
+
+/* ── Filtro nocturno y switcher de tema ─────────────────────────────────────
+   El icono de la luna sólo se colorea cuando el filtro está FORZADO a mano; en
+   automático queda en tinta como cualquier otro indicador, porque "es de día y
+   no hay filtro" no es un estado que haya que señalar. */
+#custom-sunset.on {
+    color: @accent;
+}
+#custom-theme {
+    font-size: 15px;
+}
+#custom-pin-ollama.off { opacity: 0.35; }
+#custom-pin-ollama.idle { opacity: 0.6; }
+#custom-pin-llama.off { opacity: 0.35; }
+#custom-pin-llama.loading { opacity: 0.6; }

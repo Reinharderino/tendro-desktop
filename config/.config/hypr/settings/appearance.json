@@ -1,0 +1,14 @@
+{
+  "gaps_in": 6,
+  "gaps_out": 10,
+  "border_size": 3,
+  "rounding": 4,
+  "blur_enabled": true,
+  "blur_size": 4,
+  "blur_passes": 4,
+  "animations_enabled": true,
+  "active_color_1": "rgba(c6ff2eee)",
+  "active_color_2": "rgba(ff2ea6ee)",
+  "gradient_angle": 45,
+  "inactive_color": "rgba(000000aa)"
+}

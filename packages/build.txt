@@ -1,0 +1,11 @@
+# Para compilar los extras (hyprfm, hyprmosaic, plugins de hyprpm) y TendroSettings
+base-devel
+git
+cmake
+meson
+ninja
+pkgconf
+rust
+python-pipx
+gtk4
+libadwaita

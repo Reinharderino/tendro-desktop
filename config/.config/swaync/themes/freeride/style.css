@@ -1,0 +1,81 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Freeride Bold (neo-brutalista)
+   Notificación = tarjeta del sitio: blanca, borde tinta 2px, sombra dura pistacho
+   desplazada 5px, radio 0. https://tendrolapio.cl/nieve/
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink      #111111;
+@define-color ink_soft #6b6c6c;
+@define-color bg_alt   #e8ebec;
+@define-color text_sec #555555;
+
+.notification {
+  border-radius: 0;
+  background: @surface;
+  border: 2px solid @ink;
+  /* la barra de acento a la izquierda + la sombra dura: las dos firmas del DS */
+  border-left: 6px solid @accent;
+  box-shadow: 5px 5px 0 @accent;
+  /* la sombra vive fuera del borde: sin margen queda recortada por el layer */
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Barlow Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_sec;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @accent;
+  color: @surface;
+  border-radius: 0;
+  border: 2px solid @ink;
+}
+
+.control-center {
+  border-radius: 0;
+  background: @bg;
+  border: 2px solid @ink;
+  box-shadow: 5px 5px 0 @accent;
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Barlow Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink;
+  border-radius: 0;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @accent;
+  color: @surface;
+}

@@ -1,0 +1,65 @@
+{
+  "active": "parkrat",
+  "themes": {
+    "valle-nevado": {
+      "label": "Valle Nevado (hip-hop × snowboard)",
+      "bg": "#0a0908",
+      "surface": "#161311",
+      "text": "#eae6df",
+      "text_muted": "#8a8378",
+      "accent": "#ee1e1e",
+      "accent2": "#ff5a1f",
+      "border": "#221f1b"
+    },
+    "kilroy": {
+      "label": "Kilroy Hazard (marca de tabla utilitaria)",
+      "bg": "#101010",
+      "surface": "#1a1a18",
+      "text": "#f4f3ef",
+      "text_muted": "#9a968c",
+      "accent": "#f2c200",
+      "accent2": "#ff5c1f",
+      "border": "#000000"
+    },
+    "parkrat": {
+      "label": "Park Rat Neon (gráfica de park)",
+      "bg": "#120c22",
+      "surface": "#1c1233",
+      "text": "#f2ecff",
+      "text_muted": "#a99cc4",
+      "accent": "#c6ff2e",
+      "accent2": "#ff2ea6",
+      "border": "#000000"
+    },
+    "whiteout": {
+      "label": "Whiteout (niebla total × instrumental)",
+      "bg": "#eef1f3",
+      "surface": "#ffffff",
+      "text": "#14171a",
+      "text_muted": "#6b7480",
+      "accent": "#1a63bd",
+      "accent2": "#d93c05",
+      "border": "#14171a"
+    },
+    "goretex-94": {
+      "label": "Gore-Tex 94 (shell técnico × bomber noventero)",
+      "bg": "#0a1416",
+      "surface": "#102226",
+      "text": "#e6f2f0",
+      "text_muted": "#7e9a99",
+      "accent": "#ff6b1a",
+      "accent2": "#17c2a4",
+      "border": "#041012"
+    },
+    "sub-bass": {
+      "label": "Sub-Bass Whiteroom (pow profundo × 808)",
+      "bg": "#04060c",
+      "surface": "#0b1020",
+      "text": "#e8eeff",
+      "text_muted": "#78859f",
+      "accent": "#5b78ff",
+      "accent2": "#ff4f83",
+      "border": "#0b1020"
+    }
+  }
+}

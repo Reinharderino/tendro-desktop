@@ -1,0 +1,161 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   anyrun · Whiteout (niebla total × instrumental)
+   Tarjeta blanca, borde tinta 2px, sombra dura AZUL, radio 0. La misma
+   osamenta que freeride; cambia a qué apunta el color.
+   GTK4: acá SÍ hay text-transform y letter-spacing (wofi/GTK3 no tenía el
+   primero), así que los rótulos van en mayúscula condensada como el DS manda.
+   Los 7 tokens llegan del design system; los complementarios se definen acá.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink      #14171a;
+@define-color ink_soft #6b7480;
+@define-color bg_alt   #e2e7ea;
+
+window {
+  background: transparent;
+  font-family: "Mona Sans Display Condensed", "Arial", sans-serif;
+  font-size: 15px;
+  color: @ink;
+}
+
+/* Tarjeta: margen suficiente para que la sombra de 5px no quede recortada */
+box.main {
+  margin: 8px;
+  padding: 0;
+  border: 2px solid @ink;
+  border-radius: 0;
+  background-color: @surface;
+  box-shadow: 5px 5px 0 @accent;
+}
+
+/* ── Barra de búsqueda: bloque de comando, no un input tímido ─────────────
+   OJO: el campo NO es un GtkEntry, es un nodo `text` suelto (por eso el CSS
+   de fábrica de anyrun sólo estiliza `text`). Las reglas sobre `entry` no
+   aplican a nada. El `min-height` es lo que centra el texto verticalmente. */
+text {
+  min-height: 46px;
+  padding: 6px 14px;
+  border: none;
+  border-bottom: 2px solid @ink;
+  border-radius: 0;
+  background: @surface;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+  color: @ink;
+  font-size: 22px;
+  font-weight: 700;
+  caret-color: @accent;
+}
+
+text:focus,
+text:focus-within {
+  border-bottom-color: @accent;
+  outline: none;
+  box-shadow: none;
+}
+
+text selection {
+  background-color: @accent;
+  color: @surface;
+}
+
+/* ── Lista de resultados ─────────────────────────────────────────────────── */
+.matches {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 8px;
+}
+
+list.plugin {
+  background-color: transparent;
+}
+
+box.plugin:first-child {
+  margin-top: 0;
+}
+
+/* Rótulo del plugin: la pieza tipográfica del DS — condensada, en mayúscula */
+box.plugin.info {
+  min-width: 128px;
+  padding: 0;
+}
+
+label.plugin.info {
+  margin: 8px 10px 0 2px;
+  padding: 2px 6px;
+  border: 2px solid @ink;
+  border-radius: 0;
+  background-color: @accent;
+  color: @surface;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+
+/* Fila: borde fantasma para que el layout no salte al seleccionar */
+row,
+list.plugin > row {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.match {
+  min-height: 0;
+  margin: 0 0 3px 0;
+  padding: 4px 8px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 80ms linear;
+}
+
+.match image {
+  margin-right: 6px;
+  -gtk-icon-size: 28px;
+}
+
+.match:hover {
+  background-color: @bg_alt;
+  border-color: @ink;
+}
+
+/* Fila activa: bloque pistacho que "sale" de la tarjeta, como los botones del DS */
+.match:selected {
+  background-color: @accent;
+  border-color: @ink;
+  box-shadow: 3px 3px 0 @ink;
+}
+
+label.match {
+  color: @ink;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* La descripción va en caja baja a propósito: son frases largas y en mayúscula
+   se leen peor. El gesto tipográfico del DS vive en el rótulo del plugin. */
+label.match.description {
+  color: @ink_soft;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.match:selected label.match,
+.match:selected label.match.description,
+row:selected label.match,
+row:selected label.match.description {
+  color: @surface;
+  font-weight: 700;
+}
+
+scrollbar,
+scrollbar slider {
+  background-color: transparent;
+  border: none;
+  min-width: 0;
+}

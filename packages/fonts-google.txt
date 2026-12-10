@@ -1,0 +1,7 @@
+# Fuentes cyber de la forma hud (Google Fonts, OFL). Ruta dentro de github.com/google/fonts (rama main).
+ofl/chakrapetch/ChakraPetch-Regular.ttf
+ofl/chakrapetch/ChakraPetch-Medium.ttf
+ofl/chakrapetch/ChakraPetch-SemiBold.ttf
+ofl/chakrapetch/ChakraPetch-Bold.ttf
+ofl/sharetechmono/ShareTechMono-Regular.ttf
+ofl/orbitron/Orbitron%5Bwght%5D.ttf

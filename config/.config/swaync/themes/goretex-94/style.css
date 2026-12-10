@@ -1,0 +1,84 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Gore-Tex 94
+   Notificación = tarjeta de nylon: radio 9, borde teal 2px, keyline interior.
+   El naranjo entra sólo en la urgencia, que es su único trabajo en este tema.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink        #e6f2f0;   /* 14.3:1 sobre la superficie de nylon */
+@define-color ink_soft   #7e9a99;   /* 5.4:1 */
+@define-color bg_alt     #17323a;   /* hover: un escalón arriba de la superficie */
+@define-color teal       #17c2a4;   /* 7.3:1 — el color de la prenda */
+@define-color naranjo    #ff6b1a;   /* 5.8:1 — cinta de seguridad, uso puntual */
+@define-color on_accent  #111111;   /* texto sobre teal (8.4:1) y sobre naranjo (6.6:1) */
+
+.notification {
+  border-radius: 9px;
+  background: @surface;
+  border: 2px solid @border;
+  /* Sin franja lateral, al revés que freeride/kilroy: acá el acento entra como
+     luz (glow), no como bloque. Dos acentos a la vez ensuciarían la tarjeta. */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.50), inset 0 0 0 1px alpha(@ink, 0.20);
+  /* el glow vive fuera del borde: sin margen queda recortado por el layer */
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Mona Sans Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_muted;   /* #7e9a99: 7.0:1 sobre la superficie violeta */
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @naranjo;
+  color: @on_accent;
+  border-radius: 9px;
+  border: 2px solid @border;
+}
+
+.control-center {
+  border-radius: 9px;
+  background: @bg;
+  border: 2px solid @border;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px alpha(@ink, 0.20);
+  margin: 8px 14px 14px 8px;
+  color: @ink;
+  font-family: "Mona Sans Condensed", "Fira Sans Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink_soft;
+  border-radius: 9px;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @teal;
+  color: @on_accent;
+  border-color: @border;
+}

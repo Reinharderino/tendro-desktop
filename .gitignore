@@ -1,0 +1,3 @@
+# compilaciones de los plugins si se prueban dentro del repo
+*.so
+config/.config/hypr/plugins/*/hyprmosaic.so

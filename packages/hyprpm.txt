@@ -1,0 +1,3 @@
+# Plugins de Hyprland vía hyprpm: "<url-del-repo> <plugin> [<plugin>...]"
+https://github.com/hyprwm/hyprland-plugins hyprbars borders-plus-plus
+# TODO(tendro): completar con los repos exactos de `hyprpm list` (hyprexpo fork sandwichfarm, hyprfocus)

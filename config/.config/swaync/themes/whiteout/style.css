@@ -1,0 +1,82 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   swaync · Whiteout (niebla total × instrumental)
+   Notificación = tarjeta del sitio: blanca, borde tinta 2px, sombra dura azul
+   desplazada 5px, radio 0. El naranjo de baliza SÍ entra acá: una
+   notificación urgente es exactamente para lo que se reservó.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+@define-color ink      #14171a;
+@define-color ink_soft #6b7480;
+@define-color bg_alt   #e2e7ea;
+@define-color text_sec #3d454d;
+
+.notification {
+  border-radius: 0;
+  background: @surface;
+  border: 2px solid @ink;
+  /* la barra de acento a la izquierda + la sombra dura: las dos firmas del DS */
+  border-left: 6px solid @accent;
+  box-shadow: 5px 5px 0 @accent;
+  /* la sombra vive fuera del borde: sin margen queda recortada por el layer */
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Mona Sans Display Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.notification-content {
+  padding: 10px;
+  color: @ink;
+}
+
+.summary {
+  font-weight: 800;
+  font-size: 15px;
+  color: @ink;
+}
+
+.body {
+  color: @text_sec;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: @bg_alt;
+}
+
+.close-button {
+  background: @accent;
+  color: @surface;
+  border-radius: 0;
+  border: 2px solid @ink;
+}
+
+.control-center {
+  border-radius: 0;
+  background: @bg;
+  border: 2px solid @ink;
+  box-shadow: 5px 5px 0 @accent;
+  margin: 6px 12px 12px 6px;
+  color: @ink;
+  font-family: "Mona Sans Display Condensed", "Symbols Nerd Font", sans-serif;
+}
+
+.widget-title {
+  font-weight: 800;
+  color: @ink;
+  padding: 8px;
+}
+
+.widget-title > button {
+  background: @surface;
+  border: 2px solid @ink;
+  border-radius: 0;
+  color: @ink;
+  padding: 2px 10px;
+}
+
+.widget-title > button:hover {
+  background: @accent;
+  color: @surface;
+}

@@ -1,0 +1,345 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Waybar · Sub-Bass Whiteroom (pow profundo × 808)
+   El acento NO rodea la isla, la sostiene: la sombra azul va ABAJO
+   (`0 10px 24px`) más una línea de 2px pegada al canto inferior. Es un cono de
+   subwoofer visto de perfil — todo el peso debajo, nada de brillo arriba.
+
+   El fondo (#04060c) y la superficie (#0b1020) están a 1.07:1: el límite entre
+   isla y escritorio casi no existe, que es exactamente lo que pasa dentro de un
+   white room. Lo que separa una isla del fondo es su peso, no su contorno.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+/* Tokens que NO viajan en los 7 del design system. Los 7 (bg, surface, text,
+   text_muted, accent, accent2, border) llegan por el @import de arriba.
+   ponytail: si el tema DS activo deja de ser `sub-bass`, waybar sale mal — es
+   deliberado, el switcher (scripts/theme.sh) mueve ambos a la vez. */
+@define-color ink        #e8eeff;   /* 16.3:1 sobre la superficie */
+@define-color ink_soft   #78859f;   /* 5.1:1 */
+@define-color bg_alt     #131b33;   /* hover: un escalón arriba de la superficie */
+@define-color bass       #5b78ff;   /* 5.0:1 — el 808 */
+@define-color clip       #ff4f83;   /* 6.0:1 — el pico que satura */
+@define-color clear      #7ca6ff;   /* 7.9:1 */
+@define-color warn       #ffcf5c;   /* 12.9:1 */
+@define-color danger     #ff6b8f;   /* 7.0:1 */
+@define-color on_accent  #111111;   /* texto sobre bass (5.0:1) y sobre clip (6.0:1) */
+
+* {
+    /* Mona Sans Display (ttf-mona-sans), tracking cerrado. Fira Sans Condensed
+       (ttf-fira-sans) de fallback. */
+    font-family: "Mona Sans Display", "Fira Sans Condensed", "BlexMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    /* GTK3 sólo admite UNA feature por CSS; tnum = dígitos de ancho fijo
+       (reloj/% no bailan al cambiar de valor). */
+    font-feature-settings: "tnum";
+    min-height: 0;
+}
+
+/* ── Barra transparente; las islas flotan encima ────────────────────────────── */
+window#waybar {
+    background: transparent;
+    color: @ink;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Las islas: violeta translúcido + glow de bass ──────────────────────────── */
+/* .modules-center (el dock) también es isla: sus pins son glifos claros y sobre
+   la barra transparente quedarían flotando sin superficie. */
+.modules-left,
+.modules-center,
+.modules-right,
+#window {
+    background: alpha(@surface, 0.88);   /* el blur del layerrule se ve a través */
+    border: 2px solid @border;
+    border-radius: 3px;
+    margin: 4px 0 10px 0;   /* más abajo que arriba: el peso azul cae hacia abajo */
+    padding: 0 6px;
+    /* peso abajo, no glow alrededor: la firma de este tema */
+    box-shadow: 0 10px 24px alpha(@bass, 0.32), 0 2px 0 alpha(@bass, 0.55);
+}
+
+.modules-left  { margin-left: 8px; }
+.modules-right { margin-right: 8px; }
+
+#window {
+    padding: 0 14px;
+    color: @ink;
+    font-weight: 600;
+}
+
+/* Sin ventana enfocada: la isla central desaparece (no pill vacía) */
+#window.empty {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ── Base de todos los módulos ──────────────────────────────────────────────── */
+#clock,
+#battery,
+#battery.bat2,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#bluetooth,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-weather,
+#custom-launcher,
+#custom-power,
+#keyboard-state,
+#custom-sunset,
+#custom-theme,
+#mpd {
+    background: transparent;
+    padding: 0 8px;
+    color: @ink;
+}
+
+button {
+    border: none;
+    border-radius: 3px;
+    box-shadow: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+button:hover {
+    background: @bg_alt;
+    box-shadow: none;
+}
+
+/* ── Launcher ───────────────────────────────────────────────────────────────── */
+#custom-launcher {
+    color: @bass;
+    font-size: 18px;
+    padding: 0 12px;
+}
+#custom-launcher:hover {
+    background: @bg_alt;
+}
+
+/* ── Workspaces: el activo es un bloque bass INCLINADO ───────────────────────── */
+#workspaces button {
+    padding: 0 11px;
+    margin: 5px 1px;
+    color: @ink_soft;
+    background: transparent;
+}
+#workspaces button:hover {
+    background: @bg_alt;
+    color: @ink;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    background-image: linear-gradient(
+        100deg,
+        transparent 0%, transparent 13%,
+        @bass 13%, @bass 87%,
+        transparent 87%, transparent 100%
+    );
+    color: @on_accent;
+    font-weight: 800;
+}
+#workspaces button.urgent {
+    background: @clip;
+    color: @on_accent;
+}
+
+/* ── Taskbar ────────────────────────────────────────────────────────────────── */
+#custom-dock-sep {
+    border-left: 2px solid alpha(@bass, 0.5);
+    margin: 9px 6px;
+    padding: 0;
+}
+#taskbar {
+    margin: 0 2px;
+}
+#taskbar button {
+    padding: 0 5px;
+    margin: 5px 2px;
+    background: transparent;
+}
+/* La app enfocada repite el bloque inclinado del workspace activo. */
+#taskbar button.active {
+    background-image: linear-gradient(
+        100deg,
+        transparent 0%, transparent 10%,
+        @bass 10%, @bass 90%,
+        transparent 90%, transparent 100%
+    );
+}
+#taskbar button:hover {
+    background: @bg_alt;
+}
+
+/* ── Pins del dock (favoritos anclados) ─────────────────────────────────────── */
+#custom-pin-alacritty,
+#custom-pin-code,
+#custom-pin-dolphin,
+#custom-pin-hyprfm,
+#custom-pin-chrome,
+#custom-pin-mullvad,
+#custom-pin-vesktop,
+#custom-pin-whatsapp,
+#custom-pin-telegram,
+#custom-pin-thunderbird,
+#custom-pin-voice,
+#custom-pin-steam,
+#custom-pin-bloodborne,
+#custom-pin-lynx,
+#custom-pin-nanobot,
+#custom-pin-ds3,
+#custom-pin-ollama,
+#custom-pin-llama {
+    font-size: 26px;
+    padding: 2px 12px;
+    margin: 2px;
+    min-width: 18px;
+    background: transparent;
+    color: @ink;
+}
+#custom-pin-alacritty:hover,
+#custom-pin-code:hover,
+#custom-pin-dolphin:hover,
+#custom-pin-hyprfm:hover,
+#custom-pin-chrome:hover,
+#custom-pin-mullvad:hover,
+#custom-pin-vesktop:hover,
+#custom-pin-whatsapp:hover,
+#custom-pin-telegram:hover,
+#custom-pin-thunderbird:hover,
+#custom-pin-voice:hover,
+#custom-pin-steam:hover,
+#custom-pin-bloodborne:hover,
+#custom-pin-lynx:hover,
+#custom-pin-nanobot:hover,
+#custom-pin-ds3:hover,
+#custom-pin-ollama:hover,
+#custom-pin-llama:hover {
+    background: @bg_alt;
+}
+
+/* ── Reloj ──────────────────────────────────────────────────────────────────── */
+#clock {
+    color: @ink;
+    font-family: "BlexMono Nerd Font Mono", "IBM Plex Mono", monospace;
+    font-weight: 600;
+}
+
+/* ── Estados semánticos (lo único que conserva color) ───────────────────────── */
+/* Medidos contra la superficie violeta #1c1233, no contra negro ni blanco. */
+#battery.charging,
+#battery.plugged {
+    color: @clear;
+}
+#battery.warning:not(.charging) {
+    color: @warn;
+}
+#battery.critical:not(.charging) {
+    color: @danger;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink {
+    to { color: rgba(255, 92, 122, 0.25); }
+}
+
+#network.disconnected {
+    color: @danger;
+}
+
+#temperature.critical {
+    color: @danger;
+}
+
+#pulseaudio.muted,
+#wireplumber.muted {
+    color: @ink_soft;
+}
+
+#power-profiles-daemon.performance { color: @bass; }
+#power-profiles-daemon.balanced    { color: @ink; }
+#power-profiles-daemon.power-saver { color: @clear; }
+
+#idle_inhibitor.activated {
+    color: @bass;
+}
+
+#mpd.disconnected { color: @ink_soft; }
+#mpd.paused       { color: @text_muted; }
+#mpd.stopped      { color: @ink_soft; }
+
+#custom-media {
+    color: @clear;
+    min-width: 100px;
+}
+
+/* keyboard-state: num/caps lock */
+#keyboard-state > label {
+    padding: 0 6px;
+    color: @ink_soft;
+}
+#keyboard-state > label.locked {
+    color: @bass;
+}
+
+/* ── Tray ───────────────────────────────────────────────────────────────────── */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @danger;
+}
+
+/* ── Power (apagado) ────────────────────────────────────────────────────────── */
+#custom-power {
+    color: @danger;
+    padding: 0 12px;
+}
+#custom-power:hover {
+    background: @danger;
+    color: @on_accent;
+}
+
+/* ── Privacy (mic/cam/screenshare) ──────────────────────────────────────────── */
+#privacy {
+    padding: 0;
+}
+#privacy-item {
+    padding: 0 6px;
+    color: @ink;
+}
+#privacy-item.screenshare { color: @bass; }
+#privacy-item.audio-in    { color: @clear; }
+#privacy-item.audio-out   { color: @clip; }
+
+/* ── Filtro nocturno y switcher de tema ─────────────────────────────────────
+   El icono de la luna sólo se colorea cuando el filtro está FORZADO a mano; en
+   automático queda en tinta como cualquier otro indicador, porque "es de día y
+   no hay filtro" no es un estado que haya que señalar. */
+#custom-sunset.on {
+    color: @accent;
+}
+#custom-theme {
+    font-size: 15px;
+}
+#custom-pin-ollama.off { opacity: 0.35; }
+#custom-pin-ollama.idle { opacity: 0.6; }
+#custom-pin-llama.off { opacity: 0.35; }
+#custom-pin-llama.loading { opacity: 0.6; }

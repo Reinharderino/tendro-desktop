@@ -1,0 +1,134 @@
+/* tendro-greeter:kilroy · marca de idempotencia (el script busca esta cadena)
+   ───────────────────────────────────────────────────────────────────────────
+   Overrides del greeter de GDM al tema Kilroy Hazard, en la forma SUAVE de
+   Quickshell (capa _soft de quickshell/shapes.json): la misma estructura que
+   goretex-94.css, del que se generó, con la paleta de este tema.
+   Se APENDEA al final de gnome-shell-{dark,light}.css dentro del gresource; donde
+   el CSS de fábrica usa !important (los :focus), acá también.
+
+   Forma: radio 14 (tarjeta) / 8 (adentro), borde de un pelo (text al 12 %),
+   sombra difusa neutra. Sin vidrio: el greeter no tiene blur.
+   ponytail: sigue la capa suave aunque shell.json pase a classic; para la forma
+   clásica del tema (radio 0, sombra dura) el modelo es freeride.css.
+
+     --bg #101010 · --surface #1a1a18 · --ink #f4f3ef · --muted #9a968c
+     --foco #f2c200 · --error #ff5c1f · hover #292927 · texto sobre foco #111111
+     contraste: ink 15.7 · muted 5.9 · foco 11.2 · error 5.6 (:1)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Fondo del greeter: fondo plano del tema, igual que hyprlock */
+#lockDialogGroup {
+  background-color: #101010; }
+
+/* Barra superior: sin regla dura, sólo el pelo */
+#panel {
+  background-color: #1a1a18;
+  border-bottom: 1px solid rgba(244, 243, 239, 0.12); }
+  #panel .panel-button {
+    color: #f4f3ef;
+    border-radius: 8px; }
+  #panel .panel-button:hover,
+  #panel .panel-button:active,
+  #panel .panel-button:focus {
+    color: #111111;
+    background-color: #f2c200; }
+
+/* LA tarjeta: radio 14, pelo y sombra difusa neutra */
+.login-dialog-user-selection-box {
+  background-color: #1a1a18;
+  border: 1px solid rgba(244, 243, 239, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.32);
+  padding: 2em 2.5em 2.5em 2.5em;
+  margin: 2em; }
+
+.login-dialog-logo-bin {
+  margin: 1.5em 0 1em 0; }
+
+.login-dialog-banner-view .login-dialog-banner,
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-not-listed-label {
+  color: #9a968c; }
+
+/* accent2 del tema: color de baliza, reservado para el error */
+.login-dialog-message-warning {
+  color: #ff5c1f; }
+
+/* Fila de usuario: radio interior 8; la activa se enciende en el acento */
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+  color: #f4f3ef;
+  background-color: #1a1a18;
+  border: 1px solid rgba(244, 243, 239, 0.12);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover {
+    color: #f4f3ef;
+    background-color: #292927; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
+    color: #111111;
+    background-color: #f2c200;
+    border: 1px solid #f2c200;
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.32) !important; }
+  .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .login-dialog-timed-login-indicator {
+    background-color: #f2c200; }
+
+/* Campo de contraseña: como el input-field de hyprlock, con radio interior 8 */
+.login-dialog .login-dialog-prompt-entry {
+  background-color: #101010;
+  color: #f4f3ef;
+  border: 1px solid rgba(244, 243, 239, 0.12);
+  border-radius: 8px;
+  padding: 8px 10px;
+  selected-color: #111111;
+  selection-background-color: #f2c200; }
+  .login-dialog .login-dialog-prompt-entry:hover {
+    background-color: #292927;
+    color: #f4f3ef; }
+  .login-dialog .login-dialog-prompt-entry:focus {
+    background-color: #101010;
+    color: #f4f3ef;
+    border: 2px solid #f2c200;
+    box-shadow: none !important; }
+
+/* Botones (cancelar, cambiar usuario, sesión, a11y, "no aparece en la lista") */
+.login-dialog-button,
+.login-dialog-not-listed-button,
+.login-dialog-session-list-button,
+.modal-dialog-linked-button {
+  color: #f4f3ef;
+  background-color: #1a1a18;
+  border: 1px solid rgba(244, 243, 239, 0.12);
+  border-radius: 8px; }
+  .login-dialog-button:hover,
+  .login-dialog-not-listed-button:hover,
+  .login-dialog-session-list-button:hover,
+  .modal-dialog-linked-button:hover {
+    color: #f4f3ef;
+    background-color: #292927; }
+  .login-dialog-button:focus,
+  .login-dialog-not-listed-button:focus,
+  .login-dialog-session-list-button:focus,
+  .modal-dialog-linked-button:focus {
+    color: #111111;
+    background-color: #f2c200;
+    box-shadow: none !important; }
+
+/* Lista de autenticación (huella, smartcard, etc.) */
+.login-dialog .login-dialog-auth-list-item {
+  color: #f4f3ef;
+  background-color: #1a1a18;
+  border: 1px solid rgba(244, 243, 239, 0.12);
+  border-radius: 8px; }
+  .login-dialog .login-dialog-auth-list-item:focus,
+  .login-dialog .login-dialog-auth-list-item:selected {
+    color: #111111;
+    background-color: #f2c200;
+    box-shadow: none !important; }
+
+.login-dialog-auth-list-title,
+.login-dialog-auth-list-label {
+  color: #f4f3ef; }

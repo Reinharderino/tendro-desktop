@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Playground · Hyprland tendro</title>
+<style>
+:root{
+  --ui-bg:#0e0f10; --ui-panel:#17191b; --ui-line:#2a2e31; --ui-text:#e6e8ea;
+  --ui-dim:#8b9298; --ui-hi:#9ecb5f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--ui-bg); color:var(--ui-text);
+  font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid; grid-template-columns:330px 1fr; height:100vh; overflow:hidden;
+}
+
+/* ── Panel de controles ─────────────────────────────────────────── */
+#panel{border-right:1px solid var(--ui-line);overflow-y:auto;padding:14px 14px 40px}
+#panel h1{font-size:19px;margin:0 0 3px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+#panel .sub{color:var(--ui-dim);font-size:10px;margin-bottom:14px}
+fieldset{border:1px solid var(--ui-line);border-radius:4px;margin:0 0 12px;padding:9px 10px 11px}
+legend{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ui-dim);padding:0 5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.row label{font-size:13px;color:var(--ui-text)}
+.row .val{font:10px ui-monospace,monospace;color:var(--ui-dim);min-width:46px;text-align:right}
+input[type=range]{flex:1;accent-color:var(--ui-hi);min-width:90px}
+input[type=color]{width:34px;height:22px;padding:0;border:1px solid var(--ui-line);background:none;border-radius:3px}
+select{background:#101214;color:var(--ui-text);border:1px solid var(--ui-line);border-radius:3px;padding:3px 5px;font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.seg button{
+  flex:1 1 auto;background:#101214;color:var(--ui-dim);border:1px solid var(--ui-line);
+  border-radius:3px;padding:5px 7px;font-size:13px;cursor:pointer;letter-spacing:.03em;
+}
+.seg button[aria-pressed=true]{background:var(--ui-hi);border-color:var(--ui-hi);color:#111;font-weight:700}
+#presets button{display:block;width:100%;text-align:left;margin:4px 0;padding:7px 9px;border-radius:4px;
+  background:#101214;border:1px solid var(--ui-line);color:var(--ui-text);cursor:pointer;font-size:13px}
+#presets button:hover{border-color:var(--ui-hi)}
+#presets button b{display:block;font-size:13px}
+#presets button i{display:block;font-style:normal;font-size:10px;color:var(--ui-dim);margin-top:2px}
+#presets button .sw{display:inline-flex;gap:3px;margin-top:5px}
+#presets button .sw i{width:15px;height:9px;border:1px solid #0006;border-radius:1px}
+.chk{display:flex;align-items:center;gap:7px;margin:6px 0;font-size:13px;cursor:pointer}
+.chk input{accent-color:var(--ui-hi)}
+
+/* ── Escenario ──────────────────────────────────────────────────── */
+#stage{display:grid;grid-template-rows:1fr auto;overflow:hidden}
+#screen{overflow:hidden;position:relative;padding:18px;display:flex}
+#desk{
+  flex:1;position:relative;overflow:hidden;border-radius:6px;
+  box-shadow:0 12px 40px #000a; container-type:inline-size;
+}
+#wall{position:absolute;inset:0}
+#wall .sky{position:absolute;inset:0}
+#wall .peak{position:absolute;left:0;right:0;bottom:0}
+#tex{position:absolute;inset:0;pointer-events:none}
+
+/* barra */
+#bar{position:absolute;left:0;right:0;display:flex;align-items:stretch;z-index:4;pointer-events:none}
+#bar.top{top:0}#bar.bottom{bottom:0}
+.isl{display:flex;align-items:center;gap:2px;padding:0 6px}
+#barL{margin-right:auto}#barR{margin-left:auto}
+#barC{margin:0 auto}
+.mod{padding:0 8px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.ws{padding:0 9px;display:flex;align-items:center;height:66%;position:relative}
+.ws.on{font-weight:800}
+
+/* ventana */
+.win{position:absolute;display:flex;flex-direction:column;overflow:hidden;z-index:3}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex:0 0 auto}
+.tb .dots{display:flex;gap:5px}
+.tb .dots i{width:13px;height:13px;display:block}
+.body{flex:1;padding:11px 13px;overflow:hidden;font:12.5px/1.6 ui-monospace,"BlexMono Nerd Font Mono",monospace}
+.win.term .body span{display:block;white-space:pre}
+
+/* launcher */
+#wofi{position:absolute;z-index:5;display:flex;flex-direction:column;overflow:hidden}
+#wofi .q{padding:9px 12px;font-weight:700}
+#wofi .list{padding:7px}
+#wofi .it{padding:6px 9px;display:flex;align-items:center;gap:9px;margin-bottom:3px}
+#wofi .it .ic{width:17px;height:17px;flex:0 0 auto;display:block}
+
+/* notificación */
+#notif{position:absolute;z-index:5;padding:10px 12px;width:250px}
+#notif .t{font-weight:700;margin-bottom:3px}
+#notif .d{font-size:11.5px;opacity:.75}
+
+/* ── Prompt ─────────────────────────────────────────────────────── */
+#out{border-top:1px solid var(--ui-line);background:var(--ui-panel);padding:10px 14px 12px;max-height:31vh;display:flex;flex-direction:column;gap:7px}
+#out .hd{display:flex;align-items:center;justify-content:space-between}
+#out .hd h2{margin:0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ui-dim)}
+#copy{background:var(--ui-hi);color:#111;border:0;border-radius:4px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+#prompt{margin:0;overflow-y:auto;white-space:pre-wrap;font:13px/1.55 ui-monospace,monospace;color:#cfd4d8}
+@media(max-width:900px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}#panel{max-height:42vh}}
+</style>
+</head>
+<body>
+
+<div id="panel">
+  <h1>Rice Playground</h1>
+  <div class="sub">Hyprland · waybar · wofi · swaync · alacritty — tendro</div>
+
+  <fieldset id="presets"><legend>Direcciones</legend></fieldset>
+
+  <fieldset><legend>Paleta</legend>
+    <div class="row"><label>Fondo</label><input type="color" id="c_bg"></div>
+    <div class="row"><label>Superficie</label><input type="color" id="c_surface"></div>
+    <div class="row"><label>Tinta / texto</label><input type="color" id="c_ink"></div>
+    <div class="row"><label>Acento</label><input type="color" id="c_accent"></div>
+    <div class="row"><label>Acento 2</label><input type="color" id="c_accent2"></div>
+    <div class="row"><label>Borde</label><input type="color" id="c_border"></div>
+  </fieldset>
+
+  <fieldset><legend>Forma</legend>
+    <div class="row"><label>Borde</label><input type="range" id="s_border" min="0" max="6" step="1"><span class="val" id="v_border"></span></div>
+    <div class="row"><label>Radio</label><input type="range" id="s_radius" min="0" max="20" step="1"><span class="val" id="v_radius"></span></div>
+    <div class="row"><label>Gaps in</label><input type="range" id="s_gapsIn" min="0" max="20" step="1"><span class="val" id="v_gapsIn"></span></div>
+    <div class="row"><label>Gaps out</label><input type="range" id="s_gapsOut" min="0" max="40" step="2"><span class="val" id="v_gapsOut"></span></div>
+    <div class="row"><label>Opacidad</label><input type="range" id="s_opacity" min="0.7" max="1" step="0.02"><span class="val" id="v_opacity"></span></div>
+    <label class="chk"><input type="checkbox" id="k_blur"> Blur detrás de superficies</label>
+    <label class="chk"><input type="checkbox" id="k_titlebar"> Barra de título (hyprbars)</label>
+  </fieldset>
+
+  <fieldset><legend>Sombra</legend>
+    <div class="seg" id="g_shadow"></div>
+    <div class="row"><label>Desplazamiento</label><input type="range" id="s_shOff" min="0" max="14" step="1"><span class="val" id="v_shOff"></span></div>
+  </fieldset>
+
+  <fieldset><legend>Barra</legend>
+    <div class="seg" id="g_barShape"></div>
+    <div class="seg" id="g_barPos"></div>
+    <div class="row"><label>Alto</label><input type="range" id="s_barH" min="26" max="52" step="2"><span class="val" id="v_barH"></span></div>
+    <div class="seg" id="g_ws"></div>
+  </fieldset>
+
+  <fieldset><legend>Tipografía</legend>
+    <div class="row"><label>Familia</label>
+      <select id="d_font">
+        <option value="condensed">Barlow Condensed</option>
+        <option value="display">Anton / display</option>
+        <option value="grotesk">Archivo / grotesk</option>
+        <option value="mono">IBM Plex Mono</option>
+        <option value="stencil">Stencil / técnica</option>
+      </select></div>
+    <div class="row"><label>Tracking</label><input type="range" id="s_track" min="0" max="20" step="1"><span class="val" id="v_track"></span></div>
+    <label class="chk"><input type="checkbox" id="k_caps"> MAYÚSCULAS en chrome</label>
+  </fieldset>
+
+  <fieldset><legend>Textura y detalle</legend>
+    <div class="seg" id="g_tex"></div>
+    <label class="chk"><input type="checkbox" id="k_stripe"> Franja de acento en foco</label>
+    <label class="chk"><input type="checkbox" id="k_sticker"> Chips tipo sticker (skew)</label>
+  </fieldset>
+</div>
+
+<div id="stage">
+  <div id="screen">
+    <div id="desk">
+      <div id="wall"><div class="sky"></div><svg class="peak" viewBox="0 0 800 260" preserveAspectRatio="none"></svg></div>
+      <div id="tex"></div>
+
+      <div id="bar" class="top">
+        <div class="isl" id="barL">
+          <span class="mod" id="m_launch">󰣇</span>
+          <span class="ws on" id="ws1">1</span><span class="ws">2</span><span class="ws">3</span><span class="ws">4</span>
+        </div>
+        <div class="isl" id="barC"><span class="mod">alacritty — ~/.config/hypr</span></div>
+        <div class="isl" id="barR">
+          <span class="mod">󰍛 34%</span><span class="mod">󰖐 -4°</span><span class="mod" id="m_clock">21:47</span>
+        </div>
+      </div>
+
+      <div class="win term" id="win1">
+        <div class="tb"><span id="tbT">alacritty</span><span class="dots"><i id="d1"></i><i id="d2"></i></span></div>
+        <div class="body" id="body1"></div>
+      </div>
+
+      <div class="win" id="win2">
+        <div class="tb"><span>btop</span><span class="dots"><i id="d3"></i><i id="d4"></i></span></div>
+        <div class="body" id="body2"></div>
+      </div>
+
+      <div id="wofi">
+        <div class="q" id="wofiQ">fire█</div>
+        <div class="list" id="wofiL"></div>
+      </div>
+
+      <div id="notif"><div class="t">Valle Nevado</div><div class="d">25 cm nieve nueva · viento 18 km/h</div></div>
+    </div>
+  </div>
+
+  <div id="out">
+    <div class="hd"><h2>Prompt para Claude</h2><button id="copy">Copiar</button></div>
+    <pre id="prompt"></pre>
+  </div>
+</div>
+
+<script>
+/* ── Presets ─────────────────────────────────────────────────────── */
+const PRESETS = {
+  freeride:{
+    _label:"Freeride Bold", _desc:"Actual. Neo-brutalista claro, sombra dura pistacho, radio 0.",
+    bg:"#f2f4f5",surface:"#ffffff",ink:"#111111",accent:"#7a9e4b",accent2:"#a3c47a",border:"#111111",
+    border_w:2,radius:0,gapsIn:6,gapsOut:10,opacity:1,blur:false,titlebar:true,
+    shadow:"hard",shOff:5,barShape:"islands",barPos:"top",barH:42,ws:"block",
+    font:"condensed",track:4,caps:false,tex:"none",stripe:false,sticker:false},
+
+  valle:{
+    _label:"Valle Nevado", _desc:"Alterno ya existente. Oscuro, rojo/naranja, hip-hop × snowboard.",
+    bg:"#0a0908",surface:"#161311",ink:"#eae6df",accent:"#ee1e1e",accent2:"#ff5a1f",border:"#221f1b",
+    border_w:3,radius:4,gapsIn:6,gapsOut:10,opacity:0.92,blur:true,titlebar:true,
+    shadow:"soft",shOff:4,barShape:"islands",barPos:"top",barH:42,ws:"block",
+    font:"condensed",track:6,caps:true,tex:"grain",stripe:true,sticker:true},
+
+  kilroy:{
+    _label:"Kilroy Hazard", _desc:"Marca de tabla utilitaria: negro mate, amarillo peligro, stencil, cinta.",
+    bg:"#101010",surface:"#1a1a18",ink:"#f4f3ef",accent:"#f2c200",accent2:"#ff5c1f",border:"#000000",
+    border_w:3,radius:0,gapsIn:4,gapsOut:8,opacity:1,blur:false,titlebar:true,
+    shadow:"hard",shOff:6,barShape:"edge",barPos:"top",barH:34,ws:"skew",
+    font:"stencil",track:12,caps:true,tex:"tape",stripe:true,sticker:true},
+
+  topo:{
+    _label:"Backcountry Topo", _desc:"Freeride serio: carbón cálido, arena y óxido, curvas de nivel.",
+    bg:"#181614",surface:"#221f1c",ink:"#e8e1d6",accent:"#c96a2b",accent2:"#7d8a63",border:"#3a352f",
+    border_w:1,radius:6,gapsIn:8,gapsOut:16,opacity:0.96,blur:true,titlebar:false,
+    shadow:"soft",shOff:3,barShape:"islands",barPos:"bottom",barH:38,ws:"dot",
+    font:"grotesk",track:2,caps:false,tex:"topo",stripe:false,sticker:false},
+
+  parkrat:{
+    _label:"Park Rat Neon", _desc:"Gráfica de park: violeta profundo, lima ácida, todo inclinado y ruidoso.",
+    bg:"#120c22",surface:"#1c1233",ink:"#f2ecff",accent:"#c6ff2e",accent2:"#ff2ea6",border:"#000000",
+    border_w:3,radius:2,gapsIn:6,gapsOut:12,opacity:0.94,blur:true,titlebar:true,
+    shadow:"glow",shOff:6,barShape:"islands",barPos:"top",barH:44,ws:"skew",
+    font:"display",track:8,caps:true,tex:"grain",stripe:true,sticker:true},
+
+  alpine:{
+    _label:"Alpine Race", _desc:"Técnico de competición: grafito frío, blanco reflectante, un solo azul señal.",
+    bg:"#0d1113",surface:"#151b1f",ink:"#dfe6ea",accent:"#2ac9ff",accent2:"#8ea3ad",border:"#26313a",
+    border_w:1,radius:3,gapsIn:5,gapsOut:10,opacity:0.97,blur:true,titlebar:false,
+    shadow:"none",shOff:0,barShape:"bar",barPos:"top",barH:30,ws:"underline",
+    font:"mono",track:6,caps:true,tex:"none",stripe:true,sticker:false},
+};
+
+const FONTS = {
+  condensed:'"Barlow Condensed","Fira Sans Condensed",sans-serif',
+  display:'"Anton","Archivo Black","Barlow Condensed",sans-serif',
+  grotesk:'"Archivo","Inter",system-ui,sans-serif',
+  mono:'"IBM Plex Mono","BlexMono Nerd Font Mono",ui-monospace,monospace',
+  stencil:'"Saira Stencil One","Barlow Condensed",sans-serif',
+};
+const FONT_PKG = {
+  condensed:"ttf-barlow (ya instalada)", display:"ttf-anton", grotesk:"ttf-archivo",
+  mono:"ttf-ibm-plex (ya instalada)", stencil:"otf-saira, AUR (ya instalada)",
+};
+
+const DEFAULTS = PRESETS.freeride;
+let state = {...DEFAULTS}, activePreset = "freeride";
+
+/* ── Utilidades ──────────────────────────────────────────────────── */
+const $ = s => document.querySelector(s);
+const mix = (a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const [r1,g1,b1]=p(a),[r2,g2,b2]=p(b);
+  return "#"+[r1+(r2-r1)*t,g1+(g2-g1)*t,b1+(b2-b1)*t].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");};
+const lum = h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)
+  .map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)); return .2126*r+.7152*g+.0722*b;};
+const contrast=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05);};
+const alpha=(h,a)=>h+Math.round(a*255).toString(16).padStart(2,"0");
+const on = bg => contrast(bg,"#ffffff") >= contrast(bg,"#111111") ? "#ffffff" : "#111111";
+
+/* ── Construcción de controles segmentados ───────────────────────── */
+const SEGS = {
+  g_shadow:{key:"shadow",opts:[["hard","Dura"],["soft","Suave"],["glow","Glow"],["none","Sin sombra"]]},
+  g_barShape:{key:"barShape",opts:[["islands","Islas"],["bar","Barra"],["edge","Borde a borde"]]},
+  g_barPos:{key:"barPos",opts:[["top","Arriba"],["bottom","Abajo"]]},
+  g_ws:{key:"ws",opts:[["block","WS bloque"],["skew","WS skew"],["underline","WS subrayado"],["dot","WS punto"]]},
+  g_tex:{key:"tex",opts:[["none","Lisa"],["topo","Topo"],["tape","Cinta"],["grain","Grano"]]},
+};
+for(const [id,cfg] of Object.entries(SEGS)){
+  $("#"+id).innerHTML = cfg.opts.map(([v,l])=>`<button data-k="${cfg.key}" data-v="${v}">${l}</button>`).join("");
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{set(b.dataset.k,b.dataset.v)});
+
+$("#presets").insertAdjacentHTML("beforeend", Object.entries(PRESETS).map(([k,p])=>
+  `<button data-p="${k}"><b>${p._label}</b><i>${p._desc}</i>
+   <span class="sw"><i style="background:${p.bg}"></i><i style="background:${p.surface}"></i>
+   <i style="background:${p.accent}"></i><i style="background:${p.accent2}"></i></span></button>`).join(""));
+document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{
+  activePreset=b.dataset.p; state={...PRESETS[b.dataset.p]}; syncControls(); render();});
+
+const BIND = {
+  c_bg:"bg",c_surface:"surface",c_ink:"ink",c_accent:"accent",c_accent2:"accent2",c_border:"border",
+  s_border:"border_w",s_radius:"radius",s_gapsIn:"gapsIn",s_gapsOut:"gapsOut",s_opacity:"opacity",
+  s_shOff:"shOff",s_barH:"barH",s_track:"track",d_font:"font",
+  k_blur:"blur",k_titlebar:"titlebar",k_caps:"caps",k_stripe:"stripe",k_sticker:"sticker",
+};
+for(const [id,key] of Object.entries(BIND)){
+  const el=$("#"+id);
+  el.addEventListener("input",()=>set(key, el.type==="checkbox"?el.checked : el.type==="range"?parseFloat(el.value) : el.value));
+}
+function set(k,v){state[k]=v;render();}
+
+function syncControls(){
+  for(const [id,key] of Object.entries(BIND)){
+    const el=$("#"+id);
+    if(el.type==="checkbox") el.checked=state[key]; else el.value=state[key];
+  }
+  document.querySelectorAll(".seg button").forEach(b=>
+    b.setAttribute("aria-pressed", state[b.dataset.k]===b.dataset.v));
+  const V={v_border:state.border_w+"px",v_radius:state.radius+"px",v_gapsIn:state.gapsIn+"px",
+    v_gapsOut:state.gapsOut+"px",v_opacity:state.opacity.toFixed(2),v_shOff:state.shOff+"px",
+    v_barH:state.barH+"px",v_track:(state.track/100).toFixed(2)+"em"};
+  for(const [id,txt] of Object.entries(V)) $("#"+id).textContent=txt;
+}
+
+/* ── Render del escritorio ───────────────────────────────────────── */
+function shadowCSS(color){
+  const o=state.shOff;
+  if(state.shadow==="none"||o===0) return "none";
+  if(state.shadow==="hard") return `${o}px ${o}px 0 ${color}`;
+  if(state.shadow==="soft") return `0 ${o}px ${o*3}px rgba(0,0,0,.45)`;
+  return `0 0 ${o*3}px ${alpha(color,.55)}, 0 ${o}px ${o*2}px rgba(0,0,0,.5)`;
+}
+function texCSS(){
+  const c = alpha(state.ink,.07);
+  if(state.tex==="topo") return {backgroundImage:
+    `repeating-radial-gradient(circle at 72% 26%, transparent 0 17px, ${c} 17px 18px)`,opacity:1};
+  if(state.tex==="tape") return {backgroundImage:
+    `repeating-linear-gradient(45deg, ${alpha(state.accent,.10)} 0 14px, transparent 14px 34px)`,opacity:1};
+  if(state.tex==="grain") return {backgroundImage:
+    `repeating-linear-gradient(0deg, ${c} 0 1px, transparent 1px 3px)`,opacity:.55};
+  return {backgroundImage:"none",opacity:0};
+}
+
+function surfaceStyle(el,{shadow=true}={}){
+  el.style.background   = alpha(state.surface, state.opacity);
+  el.style.border       = state.border_w ? `${state.border_w}px solid ${state.border}` : "none";
+  el.style.borderRadius = state.radius+"px";
+  el.style.color        = state.ink;
+  el.style.boxShadow    = shadow ? shadowCSS(state.accent) : "none";
+  el.style.backdropFilter = state.blur ? "blur(7px)" : "none";
+}
+
+function render(){
+  syncControls();
+  const d=$("#desk"), skew = state.sticker ? "skewX(-8deg)" : "none";
+  d.style.fontFamily = FONTS[state.font];
+  d.style.letterSpacing = (state.track/100)+"em";
+  d.style.textTransform = state.caps ? "uppercase" : "none";
+
+  /* wallpaper: silueta de montaña derivada de la paleta */
+  $("#wall .sky").style.background =
+    `linear-gradient(170deg, ${mix(state.bg,state.accent2,.20)} 0%, ${state.bg} 55%, ${mix(state.bg,state.ink,.35)} 100%)`;
+  $("#wall .peak").innerHTML =
+    `<polygon points="0,260 0,150 130,58 250,140 340,96 470,196 560,150 690,72 800,168 800,260"
+       fill="${mix(state.bg,state.ink,.55)}"/>
+     <polygon points="0,260 0,205 120,150 260,214 400,158 540,220 680,166 800,222 800,260"
+       fill="${mix(state.bg,state.ink,.78)}"/>`;
+  Object.assign($("#tex").style, texCSS());
+
+  /* barra */
+  const bar=$("#bar");
+  bar.className = state.barPos;
+  bar.style.height = state.barH+"px";
+  const edge = state.barShape==="edge", solid = state.barShape!=="islands";
+  bar.style.padding = edge ? "0" : `${Math.max(3,state.gapsOut/2)}px ${state.gapsOut/2}px`;
+  bar.style.background = solid ? alpha(state.surface,state.opacity) : "transparent";
+  bar.style.borderBottom = (solid && state.barPos==="top" && state.border_w)
+    ? `${state.border_w}px solid ${state.border}` : "none";
+  bar.style.borderTop = (solid && state.barPos==="bottom" && state.border_w)
+    ? `${state.border_w}px solid ${state.border}` : "none";
+  bar.style.boxShadow = (solid && state.shadow==="hard") ? "none" : (solid?shadowCSS(state.accent):"none");
+  document.querySelectorAll(".isl").forEach(i=>{
+    if(state.barShape==="islands"){ surfaceStyle(i); i.style.margin="0"; }
+    else { i.style.cssText=""; i.style.color=state.ink; i.style.padding="0 10px"; }
+    i.style.display="flex"; i.style.alignItems="center";
+  });
+  $("#barL").style.marginRight="auto"; $("#barR").style.marginLeft="auto";
+  $("#m_launch").style.color=state.accent;
+  $("#m_launch").style.fontSize=Math.round(state.barH*.42)+"px";
+  $("#m_clock").style.fontFamily=FONTS.mono;
+
+  /* workspaces */
+  document.querySelectorAll(".ws").forEach(w=>{
+    const act=w.classList.contains("on");
+    w.style.cssText+=";";
+    w.style.background="transparent";w.style.color=alpha(state.ink,.6);
+    w.style.borderBottom="none";w.style.transform="none";w.style.borderRadius=state.radius+"px";
+    if(!act) return;
+    if(state.ws==="block"||state.ws==="skew"){
+      w.style.background=state.accent; w.style.color=on(state.accent);
+      if(state.ws==="skew") w.style.transform="skewX(-12deg)";
+    } else if(state.ws==="underline"){
+      w.style.color=state.ink; w.style.borderBottom=`3px solid ${state.accent}`;
+    } else {
+      w.style.color=state.ink;
+      w.style.background=`radial-gradient(circle at 50% 88%, ${state.accent} 0 3px, transparent 3px)`;
+    }
+  });
+
+  /* ventanas */
+  const g=state.gapsOut, gi=state.gapsIn, barSpace=state.barH+g;
+  const top = state.barPos==="top" ? barSpace : g;
+  const bot = state.barPos==="bottom" ? barSpace : g;
+  const w1=$("#win1"), w2=$("#win2");
+  w1.style.cssText=`position:absolute;left:${g}px;top:${top}px;bottom:${bot}px;width:calc(56% - ${g}px);`;
+  /* la ventana derecha no llega al piso: deja ver el wallpaper y la textura */
+  w2.style.cssText=`position:absolute;right:${g}px;top:${top}px;height:52%;width:calc(44% - ${g+gi}px);`;
+  [w1,w2].forEach((w,idx)=>{
+    surfaceStyle(w);
+    w.style.display="flex";w.style.flexDirection="column";w.style.overflow="hidden";
+    if(idx===1){ /* inactiva */
+      w.style.boxShadow = state.shadow==="none"?"none":`${state.shadow==="hard"?state.shOff+"px "+state.shOff+"px 0 ":"0 2px 8px "}${alpha(state.ink,.2)}`;
+      w.style.borderColor = state.border_w? mix(state.border,state.bg,.45) : "transparent";
+    }
+    if(state.stripe && idx===0) w.style.borderTop = `${Math.max(3,state.border_w)}px solid ${state.accent}`;
+  });
+  document.querySelectorAll(".tb").forEach((tb,i)=>{
+    tb.style.display = state.titlebar ? "flex" : "none";
+    tb.style.height="24px";
+    tb.style.background = mix(state.surface,state.ink,.06);
+    tb.style.borderBottom = state.border_w?`${state.border_w}px solid ${alpha(state.border,.55)}`:"none";
+    tb.style.fontSize="11.5px"; tb.style.fontWeight="700";
+    tb.style.color = i===0?state.ink:alpha(state.ink,.55);
+  });
+  [["#d1",state.accent],["#d2",state.accent2],["#d3",alpha(state.ink,.3)],["#d4",alpha(state.ink,.3)]]
+    .forEach(([id,c])=>{const e=$(id);e.style.background=c;e.style.transform=skew;e.style.borderRadius=state.radius>8?"50%":"0";});
+
+  $("#body1").innerHTML = [
+    ["#7 ",state.accent,"~/.config/hypr"],["$ ",state.ink,"hyprctl reload"],
+    ["ok ",state.accent2,"tema aplicado"],["$ ",state.ink,"waybar -c theme-active.jsonc"],
+  ].map(([p,c,t])=>`<span style="color:${alpha(state.ink,.85)}"><b style="color:${c}">${p}</b>${t}</span>`).join("");
+  $("#body1").style.textTransform="none"; $("#body1").style.letterSpacing="0";
+  $("#body2").innerHTML = [72,41,88,26,59].map(v=>
+    `<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+       <span style="font:11px ui-monospace,monospace;opacity:.7;min-width:26px">${v}%</span>
+       <span style="flex:1;height:8px;background:${alpha(state.ink,.12)};border-radius:${Math.min(state.radius,4)}px;overflow:hidden">
+         <span style="display:block;height:100%;width:${v}%;background:${v>70?state.accent2:state.accent}"></span></span></div>`).join("");
+  $("#body2").style.textTransform="none";
+
+  /* wofi */
+  const wf=$("#wofi");
+  wf.style.cssText=`position:absolute;z-index:5;display:flex;flex-direction:column;overflow:hidden;
+    left:50%;top:26%;transform:translateX(-50%);width:min(60%,340px);`;
+  surfaceStyle(wf);
+  $("#wofiQ").style.borderBottom=`${Math.max(2,state.border_w)}px solid ${state.accent}`;
+  $("#wofiQ").style.fontSize="17px";
+  $("#wofiL").innerHTML=["firefox","firewall-config","firmware"].map((n,i)=>{
+    const sel=i===0;
+    return `<div class="it" style="
+      background:${sel?state.accent:"transparent"};
+      color:${sel?on(state.accent):state.ink};
+      border:${state.border_w?state.border_w+"px solid "+(sel?state.border:"transparent"):"none"};
+      border-radius:${state.radius}px;
+      box-shadow:${sel&&state.shadow==="hard"?`3px 3px 0 ${state.border}`:"none"};
+      transform:${sel?skew:"none"};font-weight:${sel?700:600}">
+      <span class="ic" style="background:${sel?on(state.accent):state.accent};border-radius:${state.radius>8?"50%":"0"}"></span>${n}</div>`;
+  }).join("");
+
+  /* notificación */
+  const nt=$("#notif");
+  nt.style.cssText=`position:absolute;z-index:5;width:250px;padding:10px 12px;
+    right:${g}px;${state.barPos==="top"?`top:${barSpace+g}px`:`bottom:${barSpace+g}px`};`;
+  surfaceStyle(nt);
+  if(state.stripe) nt.style.borderLeft=`4px solid ${state.accent}`;
+
+  updatePrompt();
+}
+
+/* ── Prompt ──────────────────────────────────────────────────────── */
+const NAMES={hard:"dura desplazada (box-shadow Npx Npx 0)",soft:"suave difusa",glow:"glow de acento",none:"sin sombra"};
+const WSN={block:"bloque sólido de acento",skew:"bloque de acento inclinado (skewX -12deg)",underline:"subrayado de acento",dot:"punto de acento debajo"};
+const BSN={islands:"islas flotantes independientes",bar:"una barra sólida",edge:"barra sólida de borde a borde, sin margen"};
+const TXN={none:"sin textura",topo:"curvas de nivel topográficas al 7%",tape:"franjas diagonales tipo cinta",grain:"scanlines/grano fino"};
+
+function updatePrompt(){
+  const base = PRESETS[activePreset], d = [];
+  const changed = k => state[k] !== base[k];
+  const diffFromFreeride = k => state[k] !== PRESETS.freeride[k];
+
+  const pal = ["bg","surface","ink","accent","accent2","border"].filter(diffFromFreeride);
+  if(pal.length) d.push(`Paleta (7 tokens del design system): ${pal.map(k=>`${k} ${state[k]}`).join(", ")}.`);
+
+  const shape=[];
+  if(diffFromFreeride("border_w")) shape.push(`border_size ${state.border_w}`);
+  if(diffFromFreeride("radius")) shape.push(`rounding ${state.radius}`);
+  if(diffFromFreeride("gapsIn")) shape.push(`gaps_in ${state.gapsIn}`);
+  if(diffFromFreeride("gapsOut")) shape.push(`gaps_out ${state.gapsOut}`);
+  if(diffFromFreeride("opacity")) shape.push(`opacidad de ventana ${state.opacity}`);
+  if(diffFromFreeride("blur")) shape.push(state.blur?"blur activado":"blur apagado");
+  if(diffFromFreeride("titlebar")) shape.push(state.titlebar?"hyprbars visible":"sin hyprbars");
+  if(shape.length) d.push(`Geometría: ${shape.join(", ")}.`);
+
+  if(diffFromFreeride("shadow")||diffFromFreeride("shOff"))
+    d.push(`Sombra ${NAMES[state.shadow]}${state.shadow!=="none"?`, offset ${state.shOff}px`:""} — misma regla en Hyprland (decoration:shadow) y en el CSS de waybar/wofi/swaync.`);
+
+  const bar=[];
+  if(diffFromFreeride("barShape")) bar.push(BSN[state.barShape]);
+  if(diffFromFreeride("barPos")) bar.push(`posicionada ${state.barPos==="top"?"arriba":"abajo"}`);
+  if(diffFromFreeride("barH")) bar.push(`alto ${state.barH}px`);
+  if(diffFromFreeride("ws")) bar.push(`workspace activo como ${WSN[state.ws]}`);
+  if(bar.length) d.push(`Waybar: ${bar.join(", ")}.`);
+
+  const typ=[];
+  if(diffFromFreeride("font")) typ.push(`${$("#d_font").selectedOptions[0].textContent} (paquete: ${FONT_PKG[state.font]})`);
+  if(diffFromFreeride("track")) typ.push(`letter-spacing ${(state.track/100).toFixed(2)}em`);
+  if(diffFromFreeride("caps")) typ.push(state.caps?"chrome en MAYÚSCULAS":"sin uppercase");
+  if(typ.length) d.push(`Tipografía: ${typ.join(", ")}.`);
+
+  const det=[];
+  if(diffFromFreeride("tex")) det.push(TXN[state.tex]);
+  if(diffFromFreeride("stripe")) det.push(state.stripe?"franja de acento marcando el foco":"sin franja de foco");
+  if(diffFromFreeride("sticker")) det.push(state.sticker?"chips inclinados tipo sticker":"chips rectos");
+  if(det.length) d.push(`Detalle: ${det.join(", ")}.`);
+
+  /* contraste medido, no supuesto */
+  const warn=[];
+  const cText=contrast(state.surface,state.ink);
+  if(cText<4.5) warn.push(`texto sobre superficie ${cText.toFixed(1)}:1 (<4.5 — subí el contraste de ink)`);
+  const cAcc=contrast(state.accent,on(state.accent));
+  if(cAcc<4.5) warn.push(`texto sobre acento ${cAcc.toFixed(1)}:1 (<4.5 — el acento sólo sirve de fondo con texto ajustado)`);
+  const cBar=contrast(state.surface,state.accent);
+  if(cBar<3) warn.push(`acento vs superficie ${cBar.toFixed(1)}:1 (<3 — no lo uses para glifos, sólo como bloque)`);
+
+  const body = d.length
+    ? `Quiero mover el rice de Hyprland desde "Freeride Bold" hacia la dirección "${PRESETS[activePreset]._label}" (${PRESETS[activePreset]._desc})\n\n${d.map(x=>"- "+x).join("\n")}`
+    : `Dejar el rice como está: "Freeride Bold" tal cual, sin cambios.`;
+
+  const files = d.length ? `\n\nArchivos que toca:\n`+
+`- ~/.config/hypr/themes/<tema>.lua        (border_size, rounding, shadow, opacity, hyprbars, hyprexpo bg)
+- ~/.config/hypr/settings/themes.json     (7 tokens; TendroSettings regenera theme.css/kdeglobals/gsettings)
+- ~/.config/waybar/themes/<tema>/style.css + bar.jsonc  (islas, alto, workspaces, taskbar)
+- ~/.config/wofi/themes/<tema>/style.css
+- ~/.config/swaync/themes/<tema>/style.css
+- ~/.config/alacritty/themes/<tema>.toml  (ANSI recalculados contra el nuevo fondo)
+- ~/.config/hypr/themes/hyprlock/<tema>.conf
+- ~/.config/hypr/scripts/theme.sh         (registrar el tema nuevo en el case + STARSHIP_PALETTE + TERM_FONT)
+- ~/.config/starship.toml                 (paleta nueva con los mismos nombres semánticos)
+
+Mantener el patrón actual: tema nuevo como archivos hermanos, sin tocar freeride, y switch con \`theme.sh <nombre>\`.` : "";
+
+  const w = warn.length ? `\n\nContraste medido en el playground: ${warn.join("; ")}.` : "";
+  $("#prompt").textContent = body + files + w;
+}
+
+$("#copy").onclick=async()=>{
+  await navigator.clipboard.writeText($("#prompt").textContent);
+  $("#copy").textContent="¡Copiado!"; setTimeout(()=>$("#copy").textContent="Copiar",1200);
+};
+
+/* #kilroy en la URL abre directo esa dirección (útil para comparar de a dos) */
+const fromHash = location.hash.slice(1);
+if(PRESETS[fromHash]){ activePreset=fromHash; state={...PRESETS[fromHash]}; }
+syncControls(); render();
+</script>
+</body>
+</html>

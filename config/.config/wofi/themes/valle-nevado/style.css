@@ -1,0 +1,57 @@
+/* Wofi · Valle Nevado — superficie oscura, selección en acento rojo, cero radio.
+   Spec: ~/.config/hypr/docs/superpowers/specs/2026-07-26-valle-nevado-rice-design.md */
+@import url("file://@HOME@/.config/hypr/settings/theme.css");
+
+/* Autosuficiente: mismos tokens que la variante de waybar */
+@define-color bg         #0a0908;
+@define-color surface    #161311;
+@define-color text       #eae6df;
+@define-color text_muted #8a8378;
+@define-color accent     #ee1e1e;
+@define-color border     #221f1b;
+
+window {
+    margin: 5px;
+    border: 2px solid @accent;
+    background-color: @bg;
+    border-radius: 0;
+    font-family: "Barlow Condensed", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+#input {
+    margin: 5px;
+    border: 1px solid @border;
+    border-radius: 0;
+    color: @text;
+    background-color: @surface;
+}
+
+#inner-box,
+#outer-box {
+    margin: 5px;
+    border: none;
+    background-color: @bg;
+}
+
+#scroll {
+    margin: 0px;
+    border: none;
+}
+
+#text {
+    margin: 5px;
+    border: none;
+    color: @text_muted;
+}
+
+#entry:selected {
+    background-color: @accent;
+    border-radius: 0;
+    outline: none;
+}
+
+#entry:selected #text {
+    color: @bg;
+    font-weight: 700;
+}
