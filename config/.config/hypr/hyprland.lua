@@ -81,6 +81,9 @@ local QS_BAR = QS and SHELL_CFG.bar == "quickshell"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpm reload -n") -- carga los plugins habilitados; dispara reloadConfig() tras el init de cada plugin
+    -- hyprmosaic (plugin propio, no va por hyprpm): se carga desde su carpeta si está
+    -- compilado, y un reload aplica su bloque de config (su init no recarga solo).
+    hl.exec_cmd([[sh -c 'P="$HOME/.config/hypr/plugins/hyprmosaic/hyprmosaic.so"; [ -f "$P" ] || exit 0; hyprctl plugins list | grep -q hyprmosaic || hyprctl plugin load "$P" && sleep 1 && hyprctl reload']])
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE QT_QPA_PLATFORMTHEME")
     -- xdg-desktop-portal 1.22 exige graphical-session.target activo (Requisite=);
     -- GDM no lo activa para sesiones no-systemd como esta, así que lo hacemos vía
