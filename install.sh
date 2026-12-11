@@ -44,6 +44,7 @@ preflight() {
     [[ $EUID -ne 0 ]] || die "no lo corras como root: usa tu usuario (pide sudo cuando hace falta)"
     command -v pacman >/dev/null || die "esto es para Arch / CachyOS (no hay pacman)"
     ok "Arch-based, usuario $USER"
+    [[ $DRY_RUN == 1 ]] || wait_pacman_lock
     if ! command -v paru >/dev/null; then
         step "Instalando paru (AUR)"
         run sudo pacman -S --needed --noconfirm base-devel git

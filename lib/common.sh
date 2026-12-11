@@ -41,3 +41,24 @@ install_pkgs() {
 }
 
 is_nvidia() { [[ -e /proc/driver/nvidia/version ]] || lspci 2>/dev/null | grep -qi 'vga.*nvidia'; }
+
+# pacman deja /var/lib/pacman/db.lck mientras trabaja. En un sistema recién
+# iniciado suele haber otro pacman (actualizador automático): se espera hasta 3 min.
+# Si el bloqueo quedó huérfano (sin pacman corriendo), se explica cómo quitarlo.
+wait_pacman_lock() {
+    local lock=/var/lib/pacman/db.lck i
+    [[ -e $lock ]] || return 0
+    for i in $(seq 90); do
+        if ! pgrep -x 'pacman|paru|yay|makepkg|pamac|packagekitd' >/dev/null; then
+            [[ -e $lock ]] || return 0
+            warn "pacman está bloqueado ($lock) pero no hay ningún pacman corriendo:"
+            warn "es un bloqueo huérfano. Quítalo y vuelve a correr el instalador:"
+            warn "    sudo rm $lock"
+            die "base de datos de pacman bloqueada"
+        fi
+        (( i == 1 )) && warn "otro programa está usando pacman (¿actualizaciones automáticas?); espero a que termine…"
+        sleep 2
+        [[ -e $lock ]] || { ok "pacman libre"; return 0; }
+    done
+    die "pacman sigue ocupado tras 3 minutos; espera a que termine y vuelve a correr"
+}
