@@ -35,7 +35,7 @@ EXCLUDES=(
     'local.lua' 'pkg-native.txt' 'pkg-aur.txt' 'hyprpaper.conf'
     'settings/wallpaper.json' 'settings/workspaces.json'
     # generados en cada máquina
-    'settings/dynamic.json' 'settings/hud_active.json' 'settings/shell.json'
+    'settings/dynamic.json' 'settings/hud_active.json' 'settings/shell.json' 'settings/monitors.json'
     # enlaces a TendroSettings (los crea el instalador / su install.sh)
     'settings/init.lua' 'scripts/wallpaper-swww.sh'
     # binarios de compilación de los plugins

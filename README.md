@@ -144,8 +144,10 @@ nuevo `~/.config/hypr/scripts/tendro-firstrun.sh`. Mientras
 tanto el escritorio funciona igual, solo sin esos efectos.
 
 **¿Cómo pongo mis monitores?**
-En `~/.config/hypr/local.lua`; la plantilla trae ejemplos. Ese archivo es solo tuyo y
-las actualizaciones no lo tocan.
+En TendroSettings → **Monitores**: arrastras los monitores para ordenarlos (al soltar se
+pegan al costado más cercano) y eliges resolución, Hz, escala y rotación. Se guarda en
+`~/.config/hypr/settings/monitors.json`, que es solo tuyo. Si prefieres escribirlo a
+mano, usa `~/.config/hypr/local.lua`; la plantilla trae ejemplos.
 
 **¿Cómo lo desinstalo o vuelvo atrás?**
 Copia el respaldo de `~/.local/state/tendro-desktop/backup-<fecha>/` sobre tu home y

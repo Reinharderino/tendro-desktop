@@ -9,9 +9,10 @@
 local M = {}
 
 function M.apply(hl)
-    -- Sin nada acá, cada monitor usa su modo preferido y se ubica solo (regla catch-all
-    -- de hyprland.lua). Para fijar modo/posición, descomenta y ajusta. Los nombres
-    -- (DP-1, HDMI-A-1, eDP-1…) salen de:  hyprctl monitors
+    -- Monitores: lo normal es TendroSettings → Monitores (arrastras los monitores y
+    -- eliges resolución, Hz y escala; se guarda en settings/monitors.json y gana sobre
+    -- lo de acá). Sin nada, cada monitor usa su modo preferido y se ubica solo.
+    -- Si prefieres escribirlo a mano (nombres de:  hyprctl monitors):
     --
     -- hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "0x0", scale = "auto" })
     -- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "2560x0", scale = "auto" })
