@@ -110,51 +110,68 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Keyline reflectante. OJO: borders-plus-plus dibuja HACIA AFUERA del
-            -- borde de Hyprland (lo documenta freeride.lua), así que este anillo
-            -- plata queda por FUERA del trazo teal, no por dentro. Cuesta 1px por
-            -- lado, no los 8 que pedían los tres bordes concéntricos que se
-            -- descartaron.
-            -- natural_rounding = true porque acá SÍ hay esquina que seguir.
-            -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
-            borders_plus_plus = {
-                add_borders      = 1,
-                ["col.border_1"] = PLATA,
-                border_size_1    = 1,
-                natural_rounding = true,
-            },
-
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                -- Mona Sans Condensed en peso medio (ttf-mona-sans). hyprbars
-                -- acepta UN nombre solo: si se desinstala el paquete cae a la
-                -- sans por defecto.
-                bar_text_font = "Mona Sans Condensed Medium",
-                bar_buttons_alignment = "right",
-                bar_blur      = true,
-            },
-
-            -- Sin `shrink`: el encoger/agrandar al enfocar es el movimiento que se
-            -- aplanó en las animaciones globales. Un flash corto informa igual.
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "flash",
-                mouse_focus_animation    = "flash",
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 4,
-                gaps_out         = 6,
-                bg_col           = "rgb(0a1416)",
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Keyline reflectante. OJO: borders-plus-plus dibuja HACIA AFUERA del
+        -- borde de Hyprland (lo documenta freeride.lua), así que este anillo
+        -- plata queda por FUERA del trazo teal, no por dentro. Cuesta 1px por
+        -- lado, no los 8 que pedían los tres bordes concéntricos que se
+        -- descartaron.
+        -- natural_rounding = true porque acá SÍ hay esquina que seguir.
+        -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
+        borders_plus_plus = {
+            add_borders      = 1,
+            ["col.border_1"] = PLATA,
+            border_size_1    = 1,
+            natural_rounding = true,
+        },
+
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            -- Mona Sans Condensed en peso medio (ttf-mona-sans). hyprbars
+            -- acepta UN nombre solo: si se desinstala el paquete cae a la
+            -- sans por defecto.
+            bar_text_font = "Mona Sans Condensed Medium",
+            bar_buttons_alignment = "right",
+            bar_blur      = true,
+        },
+
+        -- Sin `shrink`: el encoger/agrandar al enfocar es el movimiento que se
+        -- aplanó en las animaciones globales. Un flash corto informa igual.
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "flash",
+            mouse_focus_animation    = "flash",
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 4,
+            gaps_out         = 6,
+            bg_col           = "rgb(0a1416)",
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Construcción diferencial: el cuerpo de la prenda y el puño no llevan la
     -- misma costura. Las ventanas en mosaico van a 9 y los diálogos y flotantes

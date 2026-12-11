@@ -120,42 +120,59 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Apagado explícito: un anillo extra le devolvería a la ventana el
-            -- contorno que este tema le quita a propósito. Los plugins son estado
-            -- global del compositor y no se resetean al cambiar de tema — sin esta
-            -- línea, venir de freeride o gore-tex deja sus bordes pegados acá.
-            -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
-            borders_plus_plus = { add_borders = 0 },
-
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                -- Mona Sans Display (ttf-mona-sans). hyprbars acepta UN nombre
-                -- solo: si se desinstala el paquete cae a la sans por defecto.
-                bar_text_font = "Mona Sans Display",
-                bar_buttons_alignment = "right",
-                bar_blur      = true,
-            },
-
-            -- Sin `shrink`: mismo criterio que en los otros dos temas nuevos.
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "flash",
-                mouse_focus_animation    = "flash",
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 6,
-                gaps_out         = 10,
-                bg_col           = "rgb(04060c)",
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Apagado explícito: un anillo extra le devolvería a la ventana el
+        -- contorno que este tema le quita a propósito. Los plugins son estado
+        -- global del compositor y no se resetean al cambiar de tema — sin esta
+        -- línea, venir de freeride o gore-tex deja sus bordes pegados acá.
+        -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
+        borders_plus_plus = { add_borders = 0 },
+
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            -- Mona Sans Display (ttf-mona-sans). hyprbars acepta UN nombre
+            -- solo: si se desinstala el paquete cae a la sans por defecto.
+            bar_text_font = "Mona Sans Display",
+            bar_buttons_alignment = "right",
+            bar_blur      = true,
+        },
+
+        -- Sin `shrink`: mismo criterio que en los otros dos temas nuevos.
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "flash",
+            mouse_focus_animation    = "flash",
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 6,
+            gaps_out         = 10,
+            bg_col           = "rgb(04060c)",
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Video e imagen: no hace falta regla propia. La global `opaque-media` de
     -- hyprland.lua ya los deja a opacidad 1.0, y el borde activo de este tema es

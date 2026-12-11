@@ -109,55 +109,72 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Keyline impresa: 2px de tinta (general.border_size) + 3px de blanco
-            -- + 1px de tinta. El anillo blanco es el passepartout de una lámina
-            -- montada — separa la tarjeta del wallpaper sin sombra extra.
-            -- borders-plus-plus dibuja HACIA AFUERA del borde de Hyprland y apila
-            -- sin gap, así que el trazo doble sólo existe si el del medio contrasta:
-            -- dos bordes del mismo color se leerían como uno solo más grueso.
-            -- No tiene variante active/inactive, así que no compite con la regla
-            -- de este tema (el foco lo marca la sombra pistacho, nunca el trazo).
-            -- OJO el nombre: la capa Lua reescribe los guiones del plugin a
-            -- guiones bajos (`borders-plus-plus` -> `borders_plus_plus`). Con
-            -- guiones tira "unknown config key" aunque `hyprctl getoption
-            -- plugin:borders-plus-plus:add_borders` sí conozca la opción.
-            borders_plus_plus = {
-                add_borders        = 2,
-                ["col.border_1"]   = SURFACE, -- blanco: el aire de la keyline
-                ["col.border_2"]   = INK,
-                border_size_1      = 3,
-                border_size_2      = 1,
-                natural_rounding   = false, -- rounding 0: sin esquinas que seguir
-            },
-
-            -- Title bar = la cabecera blanca de la tarjeta.
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                bar_text_font = "Barlow Condensed",
-                bar_buttons_alignment = "right",
-                bar_blur      = false,
-            },
-
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "shrink",
-                mouse_focus_animation    = "flash",
-                shrink_percentage        = 0.70,
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 4,
-                gaps_out         = 6,
-                bg_col           = "rgb(f2f4f5)", -- --bg del sitio
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Keyline impresa: 2px de tinta (general.border_size) + 3px de blanco
+        -- + 1px de tinta. El anillo blanco es el passepartout de una lámina
+        -- montada — separa la tarjeta del wallpaper sin sombra extra.
+        -- borders-plus-plus dibuja HACIA AFUERA del borde de Hyprland y apila
+        -- sin gap, así que el trazo doble sólo existe si el del medio contrasta:
+        -- dos bordes del mismo color se leerían como uno solo más grueso.
+        -- No tiene variante active/inactive, así que no compite con la regla
+        -- de este tema (el foco lo marca la sombra pistacho, nunca el trazo).
+        -- OJO el nombre: la capa Lua reescribe los guiones del plugin a
+        -- guiones bajos (`borders-plus-plus` -> `borders_plus_plus`). Con
+        -- guiones tira "unknown config key" aunque `hyprctl getoption
+        -- plugin:borders-plus-plus:add_borders` sí conozca la opción.
+        borders_plus_plus = {
+            add_borders        = 2,
+            ["col.border_1"]   = SURFACE, -- blanco: el aire de la keyline
+            ["col.border_2"]   = INK,
+            border_size_1      = 3,
+            border_size_2      = 1,
+            natural_rounding   = false, -- rounding 0: sin esquinas que seguir
+        },
+
+        -- Title bar = la cabecera blanca de la tarjeta.
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            bar_text_font = "Barlow Condensed",
+            bar_buttons_alignment = "right",
+            bar_blur      = false,
+        },
+
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "shrink",
+            mouse_focus_animation    = "flash",
+            shrink_percentage        = 0.70,
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 4,
+            gaps_out         = 6,
+            bg_col           = "rgb(f2f4f5)", -- --bg del sitio
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Botones de hyprbars: cierre pistacho acento, fullscreen azul "despejado"
     -- (--clear). Guard: nil hasta que hyprpm carga el plugin; corre en el reload.

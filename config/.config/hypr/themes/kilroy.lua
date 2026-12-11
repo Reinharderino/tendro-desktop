@@ -106,53 +106,70 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Hairline de dibujo técnico: 1px hueso por fuera de los 3px negros.
-            -- Kilroy es negro sobre negro (surface #1a1a18, borde #000000) y contra
-            -- un wallpaper oscuro el canto de la ventana se pierde. Un solo pelo
-            -- claro recorta la silueta sin meter color — el amarillo sigue siendo
-            -- exclusivo de la sombra, que es lo que marca el foco.
-            -- Uno solo y de 1px a propósito: el tema es utilitario, la keyline
-            -- doble de freeride acá sería decoración.
-            -- OJO el nombre: la capa Lua reescribe los guiones del plugin a
-            -- guiones bajos (`borders-plus-plus` -> `borders_plus_plus`).
-            borders_plus_plus = {
-                add_borders        = 1,
-                ["col.border_1"]   = INK, -- hueso #f4f3ef
-                border_size_1      = 1,
-                natural_rounding   = false,
-            },
-
-            -- Title bar = cabecera de la tarjeta. Negra con texto hueso.
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                -- Saira Condensed (otf-saira, AUR). hyprbars acepta UN nombre
-                -- solo: si se desinstala el paquete esto cae a la sans por
-                -- defecto, no a Fira.
-                bar_text_font = "Saira Condensed",
-                bar_buttons_alignment = "right",
-                bar_blur      = false,
-            },
-
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "shrink",
-                mouse_focus_animation    = "flash",
-                shrink_percentage        = 0.70,
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 4,
-                gaps_out         = 6,
-                bg_col           = "rgb(101010)", -- --bg
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Hairline de dibujo técnico: 1px hueso por fuera de los 3px negros.
+        -- Kilroy es negro sobre negro (surface #1a1a18, borde #000000) y contra
+        -- un wallpaper oscuro el canto de la ventana se pierde. Un solo pelo
+        -- claro recorta la silueta sin meter color — el amarillo sigue siendo
+        -- exclusivo de la sombra, que es lo que marca el foco.
+        -- Uno solo y de 1px a propósito: el tema es utilitario, la keyline
+        -- doble de freeride acá sería decoración.
+        -- OJO el nombre: la capa Lua reescribe los guiones del plugin a
+        -- guiones bajos (`borders-plus-plus` -> `borders_plus_plus`).
+        borders_plus_plus = {
+            add_borders        = 1,
+            ["col.border_1"]   = INK, -- hueso #f4f3ef
+            border_size_1      = 1,
+            natural_rounding   = false,
+        },
+
+        -- Title bar = cabecera de la tarjeta. Negra con texto hueso.
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            -- Saira Condensed (otf-saira, AUR). hyprbars acepta UN nombre
+            -- solo: si se desinstala el paquete esto cae a la sans por
+            -- defecto, no a Fira.
+            bar_text_font = "Saira Condensed",
+            bar_buttons_alignment = "right",
+            bar_blur      = false,
+        },
+
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "shrink",
+            mouse_focus_animation    = "flash",
+            shrink_percentage        = 0.70,
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 4,
+            gaps_out         = 6,
+            bg_col           = "rgb(101010)", -- --bg
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Botones de hyprbars: cierre naranja (accent2), fullscreen amarillo hazard.
     -- El texto va en negro porque los dos acentos son claros (11.2:1 y 6.1:1

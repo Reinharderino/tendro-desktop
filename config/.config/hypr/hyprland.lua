@@ -350,6 +350,18 @@ hl.animation({ leaf = "borderangle", enabled = false })
 hl.animation({ leaf = "fade",        enabled = true, speed = 5, bezier = "default" })
 hl.animation({ leaf = "layers",      enabled = true, speed = 4, bezier = "snappy",   style = "popin 100%" })
 
+-- ¿Está cargado este plugin? Las opciones `plugin:<x>:*` sólo existen con el plugin
+-- cargado; sin él Hyprland marca cada clave como "unknown config key" (máquina recién
+-- instalada, o hyprpm sin compilar tras actualizar Hyprland). El reload que dispara
+-- `hyprpm reload` al cargarlos vuelve a pasar por acá y las aplica.
+local function has_plugin(name)
+    local want = string.gsub(string.lower(name), "[^%w]", "")
+    for _, p in ipairs(hl.get_loaded_plugins()) do
+        if string.gsub(string.lower(p.name or ""), "[^%w]", "") == want then return true end
+    end
+    return false
+end
+
 -- Flash de foco (plugin hyprfocus). Sin estos dos leaves corría con los defaults
 -- del plugin, más lentos que el resto del escritorio. La salida es más rápida que
 -- la entrada: el destello avisa, la vuelta no tiene que contarse.
@@ -770,7 +782,7 @@ if QS and SHELL_CFG.shape == "soft" then pcall(function()   -- nada de acá aden
     try(function() hl.config({ general = { border_size = 1, ["col.inactive_border"] = hex(ink, "1f") } }) end)
     try(function() hl.config({ group = { groupbar = { rounding = 8, height = 22, gaps_in = 4, gaps_out = 4 } } }) end)
 
-    try(function() hl.config({ plugin = { hyprbars = {
+    if has_plugin("hyprbars") then try(function() hl.config({ plugin = { hyprbars = {
         bar_height    = 32,
         bar_color     = hex(surface),
         col           = { text = hex(ink) },
@@ -783,7 +795,7 @@ if QS and SHELL_CFG.shape == "soft" then pcall(function()   -- nada de acá aden
         bar_precedence_over_border = true,  -- el borde de 1 px la rodea, no la corta
         icon_on_hover = true,               -- semáforos lisos; el glifo aparece al pasar
         inactive_button_color = hex(muted, "59"),
-    } } }) end)
+    } } }) end) end
 
     -- Semáforos (cerrar, minimizar al special de SUPER+M, pantalla completa).
     if SOFT_BTNS then
@@ -846,7 +858,7 @@ if QS and SHELL_CFG.shape == "hud" then pcall(function()
         groupbar = { rounding = 0, height = 20, gradients = false },
     } }) end)
 
-    try(function() hl.config({ plugin = { hyprbars = {
+    if has_plugin("hyprbars") then try(function() hl.config({ plugin = { hyprbars = {
         bar_height    = 28,
         bar_color     = hex(surface),
         col           = { text = hex(ink) },
@@ -858,7 +870,7 @@ if QS and SHELL_CFG.shape == "hud" then pcall(function()
         bar_part_of_window = true,
         bar_precedence_over_border = true,
         icon_on_hover = false,
-    } } }) end)
+    } } }) end) end
 
     -- Botones neutros: sin fondo (círculo transparente), glifo en tinta. Primero el de
     -- cerrar: con alineación derecha queda en la punta.
@@ -890,10 +902,10 @@ if QS and SHELL_CFG.shape == "hud" then pcall(function()
     -- Cambio de foco (hyprfocus): destello corto en vez del shrink de algunos temas
     -- (parkrat, kilroy, freeride, valle-nevado), que con speed 9/7 tardaba ~1 s.
     -- Leaves sólo si el plugin está cargado (mismo guard que arriba).
-    try(function() hl.config({ plugin = { hyprfocus = {
+    if has_plugin("hyprfocus") then try(function() hl.config({ plugin = { hyprfocus = {
         keyboard_focus_animation = "flash",
         mouse_focus_animation    = "flash",
-    } } }) end)
+    } } }) end) end
     for _, p in ipairs(hl.get_loaded_plugins()) do
         if p.name == "hyprfocus" then
             try(function() hl.animation({ leaf = "hyprfocusIn",  enabled = true, speed = 1.2, bezier = "hudOut" }) end)
@@ -927,7 +939,7 @@ if QS and SHELL_CFG.shape == "hud" then pcall(function()
             -- (si no, se vería la ventana entera desvaneciéndose encima de la explosión)
             try(function() hl.animation({ leaf = "fadeOut", enabled = false }) end)
             -- el pulso de mosaico reemplaza al destello de hyprfocus (no dos efectos a la vez)
-            try(function() hl.config({ plugin = { hyprfocus = { enable = false } } }) end)
+            if has_plugin("hyprfocus") then try(function() hl.config({ plugin = { hyprfocus = { enable = false } } }) end) end
             try(function() hl.animation({ leaf = "windowsIn", enabled = true, speed = 1.5, bezier = "hudOut", style = "popin 100%" }) end)
         end
     end

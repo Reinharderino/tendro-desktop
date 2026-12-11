@@ -108,43 +108,60 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Apagado explícito: los plugins son estado global del compositor, no
-            -- se resetean al cambiar de tema. Sin esta línea, venir de freeride o
-            -- kilroy deja sus bordes extra pegados acá. Misma trampa que
-            -- appearance.json, que ya documenta hyprland.lua.
-            -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
-            borders_plus_plus = { add_borders = 0 },
-
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                -- Saira Condensed (otf-saira, AUR). hyprbars acepta UN nombre
-                -- solo: si se desinstala el paquete esto cae a la sans por
-                -- defecto, no a Fira.
-                bar_text_font = "Saira Condensed",
-                bar_buttons_alignment = "right",
-                bar_blur      = true,
-            },
-
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "shrink",
-                mouse_focus_animation    = "flash",
-                shrink_percentage        = 0.70,
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 4,
-                gaps_out         = 6,
-                bg_col           = "rgb(120c22)",
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Apagado explícito: los plugins son estado global del compositor, no
+        -- se resetean al cambiar de tema. Sin esta línea, venir de freeride o
+        -- kilroy deja sus bordes extra pegados acá. Misma trampa que
+        -- appearance.json, que ya documenta hyprland.lua.
+        -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
+        borders_plus_plus = { add_borders = 0 },
+
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            -- Saira Condensed (otf-saira, AUR). hyprbars acepta UN nombre
+            -- solo: si se desinstala el paquete esto cae a la sans por
+            -- defecto, no a Fira.
+            bar_text_font = "Saira Condensed",
+            bar_buttons_alignment = "right",
+            bar_blur      = true,
+        },
+
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "shrink",
+            mouse_focus_animation    = "flash",
+            shrink_percentage        = 0.70,
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 4,
+            gaps_out         = 6,
+            bg_col           = "rgb(120c22)",
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Terminales más translúcidos que el resto. Medido contra el wallpaper de
     -- park desenfocado (backdrop p95 rgb(46,30,43)): texto #f2ecff sobre

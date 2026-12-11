@@ -105,43 +105,60 @@ function M.apply(hl)
             },
         },
 
-        plugin = {
-            -- Sin keyline. freeride monta un passepartout blanco para separar la
-            -- tarjeta del wallpaper; acá el fondo YA es casi blanco, así que el
-            -- anillo no separaría nada y sólo comería 4px por lado.
-            -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
-            borders_plus_plus = { add_borders = 0 },
-
-            hyprbars = {
-                bar_height    = 24,
-                bar_color     = SURFACE,
-                col           = { text = INK },
-                bar_text_size = 12,
-                -- Mona Sans Display Condensed (ttf-mona-sans). hyprbars acepta UN
-                -- nombre solo: si se desinstala cae a la sans por defecto.
-                bar_text_font = "Mona Sans Display Condensed",
-                bar_buttons_alignment = "right",
-                bar_blur      = false,
-            },
-
-            -- Sin `shrink`: el encoger/agrandar al enfocar es justo el movimiento
-            -- que se aplanó en las animaciones globales. Un flash corto informa
-            -- igual y no deforma la ventana.
-            hyprfocus = {
-                enable                   = true,
-                keyboard_focus_animation = "flash",
-                mouse_focus_animation    = "flash",
-            },
-
-            hyprexpo = {
-                columns          = 3,
-                gaps_in          = 4,
-                gaps_out         = 6,
-                bg_col           = "rgb(eef1f3)",
-                workspace_method = "center current",
-            },
-        },
     })
+
+    local PLUGINS = {
+        -- Sin keyline. freeride monta un passepartout blanco para separar la
+        -- tarjeta del wallpaper; acá el fondo YA es casi blanco, así que el
+        -- anillo no separaría nada y sólo comería 4px por lado.
+        -- Nombre con guiones bajos: la capa Lua reescribe los guiones.
+        borders_plus_plus = { add_borders = 0 },
+
+        hyprbars = {
+            bar_height    = 24,
+            bar_color     = SURFACE,
+            col           = { text = INK },
+            bar_text_size = 12,
+            -- Mona Sans Display Condensed (ttf-mona-sans). hyprbars acepta UN
+            -- nombre solo: si se desinstala cae a la sans por defecto.
+            bar_text_font = "Mona Sans Display Condensed",
+            bar_buttons_alignment = "right",
+            bar_blur      = false,
+        },
+
+        -- Sin `shrink`: el encoger/agrandar al enfocar es justo el movimiento
+        -- que se aplanó en las animaciones globales. Un flash corto informa
+        -- igual y no deforma la ventana.
+        hyprfocus = {
+            enable                   = true,
+            keyboard_focus_animation = "flash",
+            mouse_focus_animation    = "flash",
+        },
+
+        hyprexpo = {
+            columns          = 3,
+            gaps_in          = 4,
+            gaps_out         = 6,
+            bg_col           = "rgb(eef1f3)",
+            workspace_method = "center current",
+        },
+    }
+
+    -- Opciones de plugins: sólo para los que están cargados. Sin plugin, Hyprland
+    -- marca cada clave como "unknown config key" (pasa en una máquina recién
+    -- instalada, antes de que hyprpm los compile). En el reload tras `hyprpm
+    -- reload` ya están y se aplican.
+    do
+        local loaded = {}
+        for _, p in ipairs(hl.get_loaded_plugins()) do
+            loaded[(string.gsub(string.lower(p.name or ""), "[^%w]", ""))] = true
+        end
+        local plug, any = {}, false
+        for name, cfg in pairs(PLUGINS) do
+            if loaded[(string.gsub(name, "_", ""))] then plug[name] = cfg; any = true end
+        end
+        if any then hl.config({ plugin = plug }) end
+    end
 
     -- Terminales invertidos: superficie oscura dentro de un escritorio blanco.
     -- Un día entero de blanco puro quema la vista, y el terminal es donde más
