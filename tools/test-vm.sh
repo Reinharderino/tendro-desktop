@@ -46,10 +46,22 @@ cd "\$D" && exec ./install.sh $ARGS </dev/tty
 BOOT
 
 # Solo en loopback: la VM (red de usuario) llega a él como 10.0.2.2; la LAN no.
-python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$SERVE" >/dev/null 2>&1 &
+LOG="${XDG_STATE_HOME:-$HOME/.local/state}/tendro-desktop/test-vm-http.log"
+mkdir -p "$(dirname "$LOG")"
+PY=$(command -v python3 || command -v python) || die "falta python3 para servir la copia a la VM"
+( cd "$SERVE" && exec "$PY" -m http.server "$PORT" --bind 127.0.0.1 ) >"$LOG" 2>&1 &
 HTTP_PID=$!
-sleep 0.5
-kill -0 "$HTTP_PID" 2>/dev/null || die "no se pudo abrir el puerto $PORT (¿ocupado? usa PORT=8766)"
+# Que responda de verdad (no basta con que el proceso exista).
+for _ in $(seq 20); do
+    curl -fs "http://127.0.0.1:$PORT/t" >/dev/null && break
+    kill -0 "$HTTP_PID" 2>/dev/null || break
+    sleep 0.25
+done
+curl -fs "http://127.0.0.1:$PORT/t" >/dev/null || {
+    echo "--- $LOG:"; tail -15 "$LOG"
+    die "el servidor no responde en el puerto $PORT (si está ocupado: PORT=8766 $0)"
+}
+say "Servidor listo: http://127.0.0.1:$PORT (la VM lo ve como 10.0.2.2:$PORT) · log: $LOG"
 
 virt-manager -c "$CONN" --show-domain-console "$NAME" &>/dev/null &
 cat <<MSG
