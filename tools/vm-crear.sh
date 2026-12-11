@@ -69,21 +69,25 @@ say "Creando la VM '$NAME' ($CPUS núcleos, $((RAM_MB / 1024)) GB RAM, 2 pantall
 virt-install --connect "$CONN" \
     --name "$NAME" \
     --osinfo archlinux \
-    --boot uefi \
+    --boot uefi,cdrom,hd \
     --cpu host-passthrough \
     --vcpus "$CPUS" --memory "$RAM_MB" \
     --disk "path=$DISK,bus=virtio,discard=unmap" \
-    --cdrom "$VMDIR/$ISO" \
+    --disk "path=$VMDIR/$ISO,device=cdrom,bus=sata,readonly=on" \
+    --import \
     --network user,model=virtio \
     "${VIDEO[@]}" \
     --noautoconsole
+# Con --cdrom, virt-install saca la ISO al primer reinicio y la VM queda sin nada que
+# arrancar; como disco cdrom + --import la ISO queda puesta hasta que la saques tú.
 
 say "Abriendo la consola. Instala CachyOS con GNOME (como un usuario real)."
 virt-manager --connect "$CONN" --show-domain-console "$NAME" &
 cat <<MSG
 
 Cuando termines de instalar y reiniciar dentro de la VM:
-  1. Apaga la VM.
+  1. Apaga la VM y saca la ISO (virt-manager → Detalles → SATA CDROM → Desconectar),
+     o arrancará de nuevo el instalador.
   2. Saca el snapshot base:   virsh -c $CONN snapshot-create-as $NAME limpia "CachyOS recién instalado"
   3. Desde ahí, tools/test-vm.sh vuelve a 'limpia' y prueba el instalador.
 
