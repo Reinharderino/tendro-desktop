@@ -102,7 +102,17 @@ stage_config() {
         [[ $DRY_RUN == 1 ]] || printf '{\n  "mode": "quickshell",\n  "bar": "quickshell",\n  "shape": "hud",\n  "color": "theme"\n}\n' > "$S/shell.json"
         ok "forma hud por defecto (settings/shell.json)"
     fi
-    run install -Dm644 "$REPO/assets/wallpapers/tendro-grid.png" "$DATA/wallpapers/tendro-grid.png"
+    local wp
+    for wp in "$REPO"/assets/wallpapers/*; do
+        run install -Dm644 "$wp" "$DATA/wallpapers/$(basename "$wp")"
+    done
+    # Carpetas del selector de wallpaper (SUPER+SHIFT+B). Sin monitores: los fija el
+    # primer wallpaper que elijas.
+    if [[ ! -f $S/wallpaper.json ]]; then
+        [[ $DRY_RUN == 1 ]] || printf '{\n  "folders": ["%s", "~/Imágenes", "~/Pictures"],\n  "monitors": {}\n}\n' \
+            "$DATA/wallpapers" > "$S/wallpaper.json"
+        ok "selector de wallpaper: $DATA/wallpapers (settings/wallpaper.json)"
+    fi
     if [[ ! -f $HOME/.config/hypr/hyprpaper.conf ]]; then
         [[ $DRY_RUN == 1 ]] || printf 'splash = false\n\nwallpaper {\n    monitor =\n    path = %s\n    fit_mode = cover\n}\n' \
             "$DATA/wallpapers/tendro-grid.png" > "$HOME/.config/hypr/hyprpaper.conf"
@@ -143,19 +153,6 @@ stage_extras() {
     run env HYPRFM_DIR="$DATA/hyprfm" bash "$HOME/.config/hypr/scripts/install-extras.sh" all \
         || warn "falló la compilación de algún extra (ver arriba); el escritorio funciona igual"
 
-    step "Plugins de hyprpm"
-    if command -v hyprpm >/dev/null; then
-        run hyprpm update || warn "hyprpm update falló: suele necesitar la sesión de Hyprland corriendo; repetí 'install.sh --extras' desde Hyprland"
-        local line url
-        while IFS= read -r line; do
-            read -r url plugins <<<"$line"
-            run bash -c "yes | hyprpm add '$url'" || true
-            for p in $plugins; do run hyprpm enable "$p" || warn "no se pudo habilitar $p"; done
-        done < <(grep -vE '^\s*(#|$)' "$REPO/packages/hyprpm.txt")
-    else
-        warn "hyprpm no está instalado (etapa --base)"
-    fi
-
     step "Fuentes cyber (forma hud)"
     local FD="$HOME/.local/share/fonts/tendro-cyber" p
     run mkdir -p "$FD"
@@ -166,11 +163,21 @@ stage_extras() {
     run fc-cache -f "$FD" >/dev/null
     ok "fuentes en $FD"
 
-    step "Tema inicial: $THEME"
-    if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
-        run "$HOME/.config/hypr/scripts/theme.sh" "$THEME" || warn "theme.sh falló; corrélo a mano"
+    # Plugins de hyprpm + hyprmosaic + tema: necesitan la sesión de Hyprland corriendo
+    # (hyprpm compila contra esa versión). Si no está, queda anotado y hyprland.lua
+    # abre tendro-firstrun.sh en una terminal al primer inicio de sesión.
+    step "Plugins y tema inicial"
+    run mkdir -p "$STATE"
+    if [[ $DRY_RUN == 1 ]]; then
+        echo "  [dry-run] escribiría $STATE/firstrun (REPO, THEME)"
     else
-        warn "Hyprland no está corriendo: al entrar a la sesión ejecutá  ~/.config/hypr/scripts/theme.sh $THEME"
+        printf 'REPO=%q\nTHEME=%q\n' "$REPO" "$THEME" > "$STATE/firstrun"
+    fi
+    if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
+        run "$HOME/.config/hypr/scripts/tendro-firstrun.sh" </dev/null \
+            || warn "tendro-firstrun falló; se reintenta al próximo inicio de sesión"
+    else
+        ok "se completa solo al entrar a Hyprland (se abre una terminal; puede pedir sudo)"
     fi
 }
 

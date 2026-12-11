@@ -78,8 +78,11 @@ ahí falla, Hyprland lo ignora y sigue (nunca te deja sin sesión).
 1. Cerrar sesión y elegir **Hyprland** en la pantalla de login (en GDM, el engranaje
    abajo a la derecha; en SDDM, el menú de sesión). Si no tienes pantalla de login,
    escribe `Hyprland` en la consola (TTY) después de entrar con tu usuario.
-2. Si no estaba corriendo durante la instalación: `~/.config/hypr/scripts/theme.sh whiteout`
-   y `hyprpm update` (los plugins de hyprpm necesitan la sesión).
+2. La primera vez se abre sola una terminal **"Tendro: primer arranque"**. Instala los
+   plugins de Hyprland (hyprpm compila contra la versión que corre, por eso espera a
+   la sesión) y aplica el tema. Puede pedir tu contraseña de sudo y tardar unos
+   minutos. Si algo falla, se reintenta en el próximo inicio. A mano:
+   `~/.config/hypr/scripts/tendro-firstrun.sh`.
 3. SUPER+F1 muestra todos los atajos.
 
 ## Para el dueño del rice: actualizar el repo desde tu máquina
@@ -117,6 +120,11 @@ instalador detecta la tarjeta y agrega el ajuste que Quickshell necesita con NVI
 En `--system`: si no tienes gestor de login, ofrece habilitar GDM con el tema hud. Si
 usas otro (SDDM, greetd…), no lo cambia: el tema se instala pero no se usará.
 
+**Me salió "Your config has errors: unknown config key 'plugin...'".**
+Era un aviso de versiones anteriores, cuando faltaban los plugins. Actualiza
+(`git pull && ./install.sh --config`) y corre `~/.config/hypr/scripts/tendro-firstrun.sh`
+dentro de Hyprland.
+
 **Un paquete falló o no existe.**
 El instalador revisa cada paquete antes de instalarlo y salta los que no están en los
 repos o en el AUR, con un aviso. El resto sigue. Puedes volver a correrlo cuando quieras.
@@ -130,8 +138,9 @@ SUPER+F1, o el botón del teclado en la barra. Los más usados: SUPER+SPACE lanz
 SUPER+N dashboard, SUPER+E explorador (hyprfm), SUPER+SHIFT+S captura, SUPER+SHIFT+B wallpaper, SUPER+L bloquear.
 
 **Después de actualizar Hyprland desaparecieron los efectos de ventana.**
-Los plugins se compilan para una versión exacta de Hyprland. Recompílalos:
-`hyprpm update` y `~/.config/hypr/scripts/install-extras.sh hyprmosaic`. Mientras
+Los plugins se compilan para una versión exacta de Hyprland. Recompílalos con
+`hyprpm update` y `~/.config/hypr/scripts/install-extras.sh hyprmosaic`, o corre de
+nuevo `~/.config/hypr/scripts/tendro-firstrun.sh`. Mientras
 tanto el escritorio funciona igual, solo sin esos efectos.
 
 **¿Cómo pongo mis monitores?**
