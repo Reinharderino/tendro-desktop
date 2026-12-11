@@ -31,7 +31,9 @@ SERVE=$(mktemp -d)
 trap 'kill "${HTTP_PID:-0}" 2>/dev/null; rm -rf "$SERVE"' EXIT
 git -C "$REPO" ls-files -co --exclude-standard -z \
     | tar -C "$REPO" --null -T - -czf "$SERVE/tendro-desktop.tar.gz"
-ARGS=$(printf '%q ' "$@")
+# Sin opciones, printf '%q ' igual imprime '' y install.sh lo tomaría como argumento.
+ARGS=""
+(( $# )) && ARGS=$(printf '%q ' "$@")
 cat > "$SERVE/t" <<BOOT
 #!/usr/bin/env bash
 # Lo baja y lo corre la VM: instala la copia local de tendro-desktop.
