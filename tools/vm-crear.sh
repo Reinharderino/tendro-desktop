@@ -5,7 +5,8 @@
 # disposición de monitores. Después se abre la consola para instalar CachyOS.
 #
 # Uso: tools/vm-crear.sh            (o VMDIR=/otra/carpeta tools/vm-crear.sh)
-#      SIN_3D=1 tools/vm-crear.sh   si la consola queda negra (GL del host falla)
+#      SIN_3D=1 tools/vm-crear.sh   sin 3D (GNOME anda; Hyprland no)
+#      GL_SPICE=1 tools/vm-crear.sh 3D directo en la consola (más fluido; falla con NVIDIA)
 set -euo pipefail
 
 NAME="${VM_NAME:-tendro-test}"
@@ -50,11 +51,19 @@ DISK="$VMDIR/$NAME.qcow2"
 say "Disco: $DISK (${DISK_GB} GB, crece a medida que se usa)"
 
 # ── VM ──
-if [[ ${SIN_3D:-0} == 1 ]]; then
+RENDER=$(ls /dev/dri/renderD* 2>/dev/null | head -1 || true)
+if [[ ${SIN_3D:-0} == 1 || -z $RENDER ]]; then
     VIDEO=(--video "virtio,heads=2" --graphics "spice")
-else
-    # virgl: Hyprland necesita OpenGL. heads=2 -> dos monitores virtuales.
+elif [[ ${GL_SPICE:-0} == 1 ]]; then
+    # 3D directo en la ventana de virt-manager: más fluido, pero con NVIDIA falla
+    # ("failed to create EGL image from DMA-BUF") y la consola queda negra.
     VIDEO=(--video "virtio,accel3d=yes,heads=2" --graphics "spice,gl.enable=yes,listen=none")
+else
+    # virgl renderizado por QEMU sin ventana (egl-headless) y entregado a spice ya
+    # dibujado: funciona también con NVIDIA. heads=2 -> dos monitores virtuales.
+    VIDEO=(--video "virtio,accel3d=yes,heads=2"
+           --graphics "egl-headless,gl.rendernode=$RENDER"
+           --graphics "spice")
 fi
 say "Creando la VM '$NAME' ($CPUS núcleos, $((RAM_MB / 1024)) GB RAM, 2 pantallas)…"
 virt-install --connect "$CONN" \
