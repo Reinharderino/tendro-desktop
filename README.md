@@ -143,6 +143,12 @@ Los plugins se compilan para una versión exacta de Hyprland. Recompílalos con
 nuevo `~/.config/hypr/scripts/tendro-firstrun.sh`. Mientras
 tanto el escritorio funciona igual, solo sin esos efectos.
 
+**¿Hay wallpapers animados?**
+Sí. En TendroSettings → Wallpaper → **Descubrir** buscas videos gratis de Pexels (nieve,
+montañas, neón…) y con un clic se descargan a `~/Imágenes/animados` y se aplican. La
+primera vez pide una clave gratis de Pexels, que se guarda en tu llavero. También puedes
+poner tus propios GIF o videos en la galería.
+
 **¿Cómo pongo mis monitores?**
 En TendroSettings → **Monitores**: arrastras los monitores para ordenarlos (al soltar se
 pegan al costado más cercano) y eliges resolución, Hz, escala y rotación. Se guarda en

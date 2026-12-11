@@ -43,8 +43,10 @@ blueman
 bluez
 bluez-utils
 brightnessctl
-# wallpaper (estáticos: hyprpaper; animados: awww)
+# wallpaper (estáticos: hyprpaper; GIF: awww; vídeo: mpvpaper; miniaturas de vídeo: ffmpeg)
 awww
+mpvpaper
+ffmpeg
 # utilidades de los scripts
 libnotify
 jq
