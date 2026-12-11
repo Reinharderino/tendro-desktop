@@ -453,6 +453,7 @@ hl.bind(mainMod .. " + W",         hl.dsp.window.close(),                       
 hl.bind(mainMod .. " + ALT + Q",   hl.dsp.exit(),                                  { description = "Cerrar sesión de Hyprland" })
 hl.bind(mainMod .. " + V",         hl.dsp.window.float({ action = "toggle" }),     { description = "Alternar ventana flotante" })
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen(),                     { description = "Pantalla completa" })
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Maximizar (ocupa el espacio, deja barra y márgenes)" })
 hl.bind(mainMod .. " + M",         hl.dsp.window.move({ workspace = "special" }),  { description = "Minimizar (mover al workspace especial)" })
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.workspace.toggle_special(),             { description = "Mostrar/ocultar ventanas minimizadas" })
 hl.bind(mainMod .. " + P",         hl.dsp.window.pseudo(),                         { description = "Alternar pseudo-tiling (dwindle)" })
