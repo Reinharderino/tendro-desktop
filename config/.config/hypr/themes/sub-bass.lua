@@ -45,11 +45,15 @@ function M.apply(hl)
             -- Forma ESTRUCTURADA, no la cadena "rgba() rgba() 90deg" de hyprlang:
             -- el parser Lua espera { colors = {...}, angle = N }, igual que arma
             -- el gradiente settings/init.lua. Con la cadena legacy no se parsea.
-            active_border = {
-                colors = { BASS, CLIP },
-                angle  = 90,
+            -- Van dentro de `col` (general.col.active_border), igual que los arma
+            -- TendroSettings; sueltas en `general` Hyprland las rechaza.
+            col = {
+                active_border = {
+                    colors = { BASS, CLIP },
+                    angle  = 90,
+                },
+                inactive_border = SURFACE,
             },
-            inactive_border = SURFACE,
 
             -- Sin referencia visual hace falta aire: si dos ventanas sin contorno
             -- se tocan, se leen como una sola.
