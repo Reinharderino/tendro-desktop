@@ -7,10 +7,15 @@
 set -uo pipefail
 STATE="$HOME/.local/state/tendro-desktop"
 MARK="$STATE/firstrun"
-REPO="$HOME/.local/share/tendro/tendro-desktop"
-THEME="whiteout"
+REPO="" THEME=""
 # shellcheck disable=SC1090
-[[ -f $MARK ]] && source "$MARK"      # REPO=… THEME=…
+[[ -f $MARK ]] && source "$MARK"      # REPO=… THEME=… (los deja install.sh)
+# Sin marca (corrido a mano): busca el repo y NO cambia el tema que tengas.
+if [[ -z $REPO || ! -d $REPO ]]; then
+    for d in "${TENDRO_DESKTOP_DIR:-}" "$HOME/.local/share/tendro/tendro-desktop" "$HOME/Proyectos/tendro-desktop"; do
+        [[ -n $d && -f $d/packages/hyprpm.txt ]] && { REPO=$d; break; }
+    done
+fi
 LIST="$REPO/packages/hyprpm.txt"
 fail=0
 
@@ -41,8 +46,10 @@ if [[ -f $SO ]] && ! hyprctl plugins list | grep -q hyprmosaic; then
     hyprctl plugin load "$SO" >/dev/null || warn "no cargó hyprmosaic"
 fi
 
-say "Tema: $THEME"
-"$HOME/.config/hypr/scripts/theme.sh" "$THEME" || warn "theme.sh falló"
+if [[ -n $THEME ]]; then
+    say "Tema: $THEME"
+    "$HOME/.config/hypr/scripts/theme.sh" "$THEME" || warn "theme.sh falló"
+fi
 hyprctl reload >/dev/null
 
 if (( fail == 0 )); then
